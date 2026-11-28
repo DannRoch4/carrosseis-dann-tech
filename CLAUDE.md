@@ -21,6 +21,7 @@ Pipeline grátis: `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub 
 - 1 a 9 slides de conteúdo. Slide 1 sem `rodape` (automático). Slides 2+ recebem o `rodape`.
 - **Último slide é automático** (`config.json` → `slide_final` + `links_pdf[].texto_slide`): pede pra seguir e compartilhar + YouTube Dann Tech, vigiatech (promoções) e DT Boost (programa Windows). Nunca escrever esse slide no `fila.json`.
 - PDF (enviado pelo bot de DM) = todos os slides + página de links clicáveis com URL escondida.
+- Para entregar um link (ex.: vídeo do YouTube) no lugar do PDF: `"link_dm":{"url":"...","botao":"Assistir vídeo","texto":"Pronto... cupom X"}` (botão ≤ 20 caracteres).
 - Marcação: linha em branco = parágrafo; `**negrito**`; `==destaque laranja==`.
 - Fonte encolhe sozinha se o texto não couber, mas manter ≤ 280 caracteres por slide.
 

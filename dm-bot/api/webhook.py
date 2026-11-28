@@ -127,9 +127,15 @@ def tratar_postback(evento: dict):
     perfil = _req("GET", usuario, params={"fields": "username,is_user_follow_business"})
     if perfil.get("is_user_follow_business"):
         post = _post_por_id(post_id) or {}
-        _enviar({"id": usuario}, _botoes(
-            "Pronto, aqui está! 📄 O PDF completo com todos os slides 👇",
-            [{"type": "web_url", "url": _pdf_url(post_id), "title": "Acessar agora"}]))
+        link = post.get("link_dm")  # entrega um link (ex.: vídeo) no lugar do PDF
+        if link:
+            _enviar({"id": usuario}, _botoes(
+                link.get("texto", "Pronto, aqui está! 👇"),
+                [{"type": "web_url", "url": link["url"], "title": link.get("botao", "Acessar agora")[:20]}]))
+        else:
+            _enviar({"id": usuario}, _botoes(
+                "Pronto, aqui está! 📄 O PDF completo com todos os slides 👇",
+                [{"type": "web_url", "url": _pdf_url(post_id), "title": "Acessar agora"}]))
         print("PDF enviado", post_id, perfil.get("username"), post.get("palavra_chave"))
     else:
         _enviar({"id": usuario}, _rapida(
