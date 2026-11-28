@@ -1,7 +1,7 @@
 [
   {
     "id": "001",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "ATALHO",
     "legenda": "Atalhos do Windows que economizam horas: 5 truques de teclado que quase ninguém conhece 👇\n\nComenta \"ATALHO\" que eu te mando o PDF completo no direct.\n\n1. Win + V → histórico da área de transferência\n2. Win + Shift + S → print de parte da tela\n3. Win + . → emojis e símbolos\n4. Ctrl + Shift + Esc → Gerenciador de Tarefas\n5. Win + Ctrl + D → área de trabalho virtual\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda faz tudo no mouse.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows #windows11 #atalhosdoteclado #dicasdewindows #produtividade",
     "rodape": "Comenta ==\"ATALHO\"== pra receber a lista completa.",
@@ -29,6 +29,8 @@
         "titulo": "5/ Win + Ctrl + D",
         "texto": "Cria uma área de trabalho virtual nova.\n\nUma pra trabalho, outra pro resto. Troca com **Win + Ctrl + setas**."
       }
-    ]
+    ],
+    "media_id": "17874835947643799",
+    "postado_em": "2026-11-28T05:18:18+00:00"
   }
 ]
