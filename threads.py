@@ -33,6 +33,10 @@ def esperar(cid):
 
 def legenda(p):  # Threads aceita até 500 caracteres
     t = p["legenda"].split("\n\n#")[0]
+    kw = p.get("palavra_chave")
+    if kw:  # o bot de DM só existe no Instagram: mandar a pessoa pra lá
+        t = "\n\n".join(f'Comenta "{kw}" no meu Instagram @dann.tech que eu te mando no direct 👉 instagram.com/dann.tech'
+                        if bloco.startswith("Comenta") else bloco for bloco in t.split("\n\n"))
     return t if len(t) <= 500 else t[:497] + "..."
 
 
