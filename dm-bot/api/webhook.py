@@ -25,6 +25,11 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler
 
+try:  # o Vercel importa como api.webhook; local, como webhook
+    from api import yt
+except ImportError:
+    import yt
+
 def _limpar_token(v: str) -> str:
     """Tolera valor colado como 'IG_ACCESS_TOKEN=...', com aspas ou espaços."""
     v = v.strip().strip('"').strip("'")
@@ -200,7 +205,9 @@ def tratar_postback(evento: dict):
             "Se puder, me faz uma gentileza: se inscreve no meu canal do YouTube, o Dann Tech. "
             "Lá tem muito mais dica de Windows, PC e Android 🎬\n\n"
             "Obrigado pelo apoio, de verdade! 💙",
-            [{"type": "web_url", "url": YOUTUBE_URL, "title": "Inscrever no YouTube"}]))
+            # /api/yt abre o app do YouTube no celular (fora do navegador do Instagram)
+            [{"type": "web_url", "url": "https://dann-tech-dm-bot.vercel.app/api/yt",
+              "title": "Inscrever no YouTube"}]))
         print("PDF enviado", post_id, perfil.get("username"), post.get("palavra_chave"))
     else:
         _enviar({"id": usuario}, _rapida(
@@ -212,6 +219,8 @@ def tratar_postback(evento: dict):
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if urllib.parse.urlparse(self.path).path.rstrip("/").endswith("/yt"):
+            return yt.responder(self)  # botão do YouTube (abre o app no celular)
         q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
         if q.get("hub.mode", [""])[0] == "subscribe" and \
                 hmac.compare_digest(q.get("hub.verify_token", [""])[0], os.environ.get("VERIFY_TOKEN", "")):
