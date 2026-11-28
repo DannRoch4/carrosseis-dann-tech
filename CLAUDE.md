@@ -2,7 +2,7 @@
 
 Este arquivo é carregado automaticamente em toda sessão do Claude Code aberta nesta pasta. **Seguir à risca.** Em conflito, as regras de segurança vencem; depois, as de economia de tokens.
 
-Pipeline (100% grátis): `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub Actions posta via API oficial do Instagram → `dm-bot` (Vercel) entrega PDF ou link por DM a quem comenta a palavra-chave **e segue** @dann.tech.
+Pipeline (100% grátis): `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub Actions posta via API oficial no Instagram (carrossel + story), Threads e Facebook → `dm-bot` (Vercel) entrega PDF ou link por DM a quem comenta a palavra-chave **e segue** @dann.tech.
 
 ## 1. Economia de tokens (obrigatório, sempre)
 Tudo liga sozinho pelo `.claude/settings.json` do repo (vai no git): plugin caveman, hook do rtk, hooks do graphify, `graphify update .` ao abrir a sessão e statusline com uso de 5h/semanal. PC novo: `powershell -ExecutionPolicy Bypass -File .\setup-pc.ps1` (instala Python, uv, rtk, graphify, node, ccusage, vercel, gh, Chromium e o caveman).
@@ -42,6 +42,8 @@ Tudo liga sozinho pelo `.claude/settings.json` do repo (vai no git): plugin cave
 - Tom: 2ª pessoa, informal ("pra", "você"), sem emoji nos slides.
 - Nicho: Windows, NVIDIA, Android, PC, IA, gadgets. **Fato técnico tem que estar certo.** Produto/review: só afirmar o que o usuário ou a fonte confirmou (preço, loja, specs); na dúvida, perguntar ou omitir.
 - Cupom do canal: `DANNTECH300` (usar quando o post for de produto/oferta).
+- **Assunto do momento** (notícia, bug, lançamento): conferir em 2+ fontes antes de escrever; o que é relato/boato aparece como relato no slide ("tem relato de..."). Nunca divulgar pirataria, build vazada, crack ou site que distribui isso (ex.: "GTA 6 rodando no PC" com versão vazada): no máximo, alertar que é golpe/pirataria.
+- Produto próprio **DT Boost** (https://dtboost.pages.dev/): só afirmar o que está no site; nenhum número de FPS que não foi medido.
 
 ## 4. Legenda com SEO de Instagram (obrigatório)
 O Instagram indexa a legenda na busca: escrever pra quem pesquisa, não só pra quem segue.
@@ -62,6 +64,8 @@ Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te
 
 ## 6. Comandos
 - Preview local: `python render.py 003` → `saida/003/` (slides + PDF).
+- **Antes de todo push do `fila.json`: `python validar.py`** (regras da seção 2–4 + simulação de 14 dias de horários, sem renderizar; sai com erro se algo quebrar).
+- Horário: o cron do GitHub atrasa em hora cheia, então o `postar.yml` dispara 50 e 25 min antes de 07h/12h/21h (Brasília), espera a hora exata e pula se o horário já foi postado. Atraso de até 2h30 ainda posta no horário certo. Não voltar pra cron em hora cheia.
 - Teste sem postar: `python publish.py 003 --dry-run` (precisa de `IMAGE_BASE_URL`).
 - Postar agora: `gh workflow run postar.yml --repo DannRoch4/carrosseis-dann-tech` (posta o próximo `pendente`). Automático: 3 por dia, 07h, 12h e 21h (Brasília), 1 pendente por vez. Manter a fila com ≥ 3 pendentes por dia.
 - Conferir post: `gh run view <id> --repo DannRoch4/carrosseis-dann-tech --log | findstr Publicado`.
@@ -73,7 +77,9 @@ Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te
 ## 7. Arquivos e contas
 - `config.json`: nome, @, avatar (`assets/avatar.jpg`), cores, fonte, `slide_final`, `links_pdf` (YouTube, Insta, vigiatech, DT Boost; URL escondida no PDF).
 - `render.py`: HTML + Playwright → JPEG + PDF. `publish.py`: Graph API (`graph.facebook.com`, login unificado, token de usuário do sistema que não expira).
-- Workflows: `postar.yml` (cron diário), `descobrir-id.yml` (diagnóstico do token), `renovar-token.yml` (só manual).
+- Workflows: `postar.yml` (3x/dia: render → branch `midia` → release → Instagram → Threads → Facebook → marca postado), `insights.yml` (relatório de segunda), `threads.yml` e `facebook.yml` (repostar ids na mão: `gh workflow run facebook.yml -f ids="107 108"`), `descobrir-id.yml` (diagnóstico do token), `renovar-token.yml` (só manual).
+- Secrets do GitHub: `IG_ACCESS_TOKEN`, `IG_USER_ID`, `THREADS_TOKEN`, `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. Threads e Facebook têm `continue-on-error`: se falharem, o Instagram sai igual (conferir no log).
+- **`FB_PAGE_TOKEN` tem que ser token de Página que não expira**: usuário do sistema (Configurações do negócio) com a Página atribuída → gerar token com expiração "Nunca" (`pages_manage_posts`, `pages_read_engagement`, `pages_show_list`) → `GET /<FB_PAGE_ID>?fields=access_token` → conferir "Expira: Nunca" no Depurador de Token → `! gh secret set FB_PAGE_TOKEN`. Token do Graph API Explorer expira em ~1h (aconteceu em 28/11/2026).
 - Repo: https://github.com/DannRoch4/carrosseis-dann-tech (público). Bot: https://dann-tech-dm-bot.vercel.app/api/webhook. App Meta: 1161343639591926. IG_USER_ID: 17841448800615663.
 - `SETUP.md`: configuração e histórico (ler só se o assunto for setup/credenciais).
 
@@ -92,7 +98,8 @@ Toda decisão de conteúdo segue estas regras. Ordem de prioridade: compartilham
 - **Compartilhamento**: legenda e slide final sempre pedem "compartilha com aquele amigo que...", com o perfil de amigo específico do tema.
 - **SEO de busca**: palavra-chave na 1ª linha da legenda + nos slides + 1 hashtag. Termos que o público digita ("PC lento", "Windows 11", "FPS", "internet lenta"), não jargão.
 - **Mix semanal (3/dia)**: ~60% tutorial (lista com PDF), ~25% gadget/oferta com cupom DANNTECH300 (`link_dm`), ~15% IA/prompts. Nunca 2 posts seguidos do mesmo tema.
-- **Reels**: carrossel sozinho não leva a 5k. Cada Short do YouTube vira Reels no mesmo dia (o usuário posta; sugerir legenda com o mesmo padrão SEO + palavra-chave).
+- **Reels**: carrossel sozinho não leva a 5k. **1 Reels por dia** (mín. 4/semana), do mesmo tema de um carrossel do dia. O usuário grava e posta (tela + voz rende mais que texto animado). Roteiros da semana em `roteiros/reels-semana-AAAA-MM-DD.md` (skill `roteirista-de-reels`), com data de cada um pela ordem da fila. CTA do Reels manda comentar no carrossel (o bot só responde post do `fila.json`). Short do YouTube que já existe vira Reels sem regravar (sem marca d'água de outra rede).
+- **Comunidade do YouTube**: não tem API; o usuário posta à mão (capa do carrossel + enquete), 1 por dia.
 - **Primeira hora**: avisar o usuário pra responder comentários na 1ª hora do post (o bot já responde a palavra-chave).
 - **Concorrentes/referência**: @fabianocarvalhojr, @xerifetech, @aloisio. Ver o que viralizou lá e adaptar ao nicho Windows/PC/Android (nunca copiar texto).
 - **Dados**: ler só o último `relatorios/*.md` (gerado toda segunda pelo workflow `insights.yml`; rodar na mão: `gh workflow run insights.yml --repo DannRoch4/carrosseis-dann-tech`). Nunca chamar a API pra isso.
