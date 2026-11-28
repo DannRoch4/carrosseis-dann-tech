@@ -138,10 +138,51 @@ h2{{font-size:52px;font-weight:600;color:#1a1a1a;margin-bottom:44px}}
 </style></head><body>{paginas}{links}</body></html>"""
 
 
+def final_html(cfg: dict) -> str:
+    """Último slide automático de TODO carrossel: seguir + compartilhar + YouTube/promo/programa."""
+    sf = cfg.get("slide_final", {})
+    fonte = cfg.get("fonte", "Inter")
+    pedidos = "".join(
+        f'<div class="pedido"><span class="num">{i}</span><span>{formatar(t)[3:-4]}</span></div>'
+        for i, t in enumerate(sf.get("pedidos", []), 1))
+    cards = "".join(
+        f'<div class="card" style="--c:{l.get("cor", cfg["cor_destaque"])}"><div class="t">{html.escape(l["titulo"])}</div>'
+        f'<div class="d">{html.escape(l["texto_slide"])}</div></div>'
+        for l in cfg.get("links_pdf", []) if l.get("texto_slide"))
+    return f"""<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family={fonte.replace(' ', '+')}:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{W}px;height:{H}px;background:{cfg['cor_fundo']};overflow:hidden}}
+body{{font-family:'{fonte}',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:{cfg['cor_texto']}}}
+.slide{{position:absolute;inset:0;padding:110px 110px;display:flex;flex-direction:column;justify-content:center}}
+.topo{{display:flex;align-items:center;gap:26px;margin-bottom:46px}}
+.avatar{{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none}}
+.vazio{{background:#d9d4ca;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff}}
+.nome{{font-size:38px;font-weight:600;color:#1a1a1a}}
+.usuario{{font-size:33px;color:{cfg['cor_secundaria']}}}
+h2{{font-size:50px;font-weight:600;color:#1a1a1a;margin-bottom:30px}}
+.pedido{{display:flex;align-items:center;gap:24px;font-size:42px;margin-bottom:22px}}
+.num{{flex:none;width:64px;height:64px;border-radius:50%;background:{cfg['cor_destaque']};color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:34px}}
+.hl{{color:{cfg['cor_destaque']};font-weight:600}}
+h3{{font-size:34px;font-weight:600;color:{cfg['cor_secundaria']};margin:34px 0 20px}}
+.card{{background:#fff;border-radius:24px;padding:22px 34px;margin-bottom:16px;border-left:12px solid var(--c);
+  box-shadow:0 4px 18px rgba(0,0,0,.07)}}
+.t{{font-size:36px;font-weight:600;color:#1a1a1a}}
+.d{{font-size:30px;color:var(--c);font-weight:600;margin-top:4px}}
+</style></head><body><div class="slide">
+<div class="topo">{avatar_html(cfg)}<div><div class="nome">{html.escape(cfg['nome'])}</div>
+<div class="usuario">@{html.escape(cfg['usuario'])}</div></div></div>
+<h2>{html.escape(sf.get('titulo', 'Curtiu?'))}</h2>{pedidos}
+<h3>{html.escape(sf.get('subtitulo', 'Mais conteúdo:'))}</h3>{cards}
+</div><script>document.fonts.ready.then(()=>document.body.dataset.pronto='1')</script></body></html>"""
+
+
 async def renderizar(post: dict, cfg: dict) -> list[Path]:
     slides = post["slides"]
-    if not 1 <= len(slides) <= 10:
-        sys.exit(f"Post {post['id']}: precisa ter de 1 a 10 slides (tem {len(slides)}).")
+    if not 1 <= len(slides) <= 9:
+        sys.exit(f"Post {post['id']}: precisa ter de 1 a 9 slides (tem {len(slides)}); o 10º é o final automático.")
     pasta = ROOT / "saida" / post["id"]
     pasta.mkdir(parents=True, exist_ok=True)
     for antigo in pasta.glob("*.jpg"):
@@ -155,6 +196,12 @@ async def renderizar(post: dict, cfg: dict) -> list[Path]:
             await pagina.set_content(slide_html(cfg, slide, rodape), wait_until="networkidle")
             await pagina.wait_for_selector("body[data-pronto='1']", timeout=15000)
             destino = pasta / f"{i:02d}.jpg"
+            await pagina.screenshot(path=str(destino), type="jpeg", quality=92)
+            arquivos.append(destino)
+        if cfg.get("slide_final"):
+            await pagina.set_content(final_html(cfg), wait_until="networkidle")
+            await pagina.wait_for_selector("body[data-pronto='1']", timeout=15000)
+            destino = pasta / f"{len(arquivos) + 1:02d}.jpg"
             await pagina.screenshot(path=str(destino), type="jpeg", quality=92)
             arquivos.append(destino)
         # PDF (o que o bot de DM manda): slides + página final com links clicáveis

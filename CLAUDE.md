@@ -18,7 +18,9 @@ Pipeline grátis: `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub 
  "slides":[{"texto":"gancho..."},{"titulo":"1/ ...","texto":"..."}]}
 ```
 - `id` sequencial com 3 dígitos. `status`: `pendente` | `postado` (o workflow preenche `media_id` e `postado_em`; nunca editar à mão).
-- 2 a 10 slides. Slide 1 sem `rodape` (automático). Slides 2+ recebem o `rodape`.
+- 1 a 9 slides de conteúdo. Slide 1 sem `rodape` (automático). Slides 2+ recebem o `rodape`.
+- **Último slide é automático** (`config.json` → `slide_final` + `links_pdf[].texto_slide`): pede pra seguir e compartilhar + YouTube Dann Tech, vigiatech (promoções) e DT Boost (programa Windows). Nunca escrever esse slide no `fila.json`.
+- PDF (enviado pelo bot de DM) = todos os slides + página de links clicáveis com URL escondida.
 - Marcação: linha em branco = parágrafo; `**negrito**`; `==destaque laranja==`.
 - Fonte encolhe sozinha se o texto não couber, mas manter ≤ 280 caracteres por slide.
 
@@ -27,7 +29,17 @@ Pipeline grátis: `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub 
 - Slides 2+: `titulo` = `N/ Ação curta`; `texto` = 1–3 frases práticas.
 - Tom: 2ª pessoa, informal ("pra", "você"), sem emoji nos slides.
 - Nicho: Windows, NVIDIA, Android, PC, IA. Fatos técnicos precisam estar corretos.
-- Legenda: CTA com a palavra-chave na 1ª linha, resumo, "salva e manda pra um amigo", 3–5 hashtags.
+
+## Legenda com SEO de Instagram (obrigatório)
+O Instagram indexa a legenda na busca: escrever pra quem pesquisa, não só pra quem segue.
+1. **1ª linha (≤125 caracteres, aparece antes do "mais")**: palavra-chave de busca + benefício + curiosidade. Ex.: `Atalhos do Windows que economizam horas: 5 truques que quase ninguém conhece 👇`.
+2. **2º parágrafo**: CTA da palavra-chave → `Comenta "PALAVRA" que eu te mando o PDF completo no direct.`
+3. **Resumo em lista** (1 linha por item, com termos que as pessoas buscam: "Windows 11", "PC lento", "NVIDIA", "Android"…).
+4. **CTA de salvar + compartilhar**: `Salva pra não esquecer e compartilha com aquele amigo que...`.
+5. **Linha do canal**: `Mais dicas de Windows, PC e Android no canal Dann Tech no YouTube.`
+6. **3–5 hashtags** no fim, de nicho e em português (ex.: `#windows #windows11 #dicasdewindows`). Nada de hashtag genérica (#viral, #fyp) nem mais de 5.
+- Palavra-chave principal aparece na 1ª linha, no resumo e em 1 hashtag. Sem enrolação; frases curtas.
+- Gancho do slide 1 e 1ª linha da legenda prometem a mesma coisa (coerência = retenção).
 
 ## Comandos
 - Gerar preview local: `python render.py 002` → `saida/002/`.
