@@ -286,6 +286,9 @@ async def renderizar(post: dict, cfg: dict) -> list[Path]:
     total = len(slides) + (1 if cfg.get("slide_final") else 0)
     if not 1 <= len(slides) <= 9:
         sys.exit(f"Post {post['id']}: precisa ter de 1 a 9 slides (tem {len(slides)}); o 10º é o final automático.")
+    if post.get("palavra_chave") and not post.get("link_dm") and len(post.get("pdf_extra", [])) < 3:
+        sys.exit(f"Post {post['id']}: PDF prometido sem bônus. Adicione 'pdf_extra' (mín. 3 slides que NÃO estão no post) "
+                 "ou use 'link_dm'. Quem segue pra receber tem que ganhar algo a mais.")
     pasta = ROOT / "saida" / post["id"]
     pasta.mkdir(parents=True, exist_ok=True)
     for antigo in pasta.glob("*.jpg"):
@@ -303,14 +306,31 @@ async def renderizar(post: dict, cfg: dict) -> list[Path]:
             destino = pasta / f"{i:02d}.jpg"
             await pagina.screenshot(path=str(destino), type="jpeg", quality=92)
             arquivos.append(destino)
+        # Bônus só do PDF (nunca vão pro Instagram): ficam em saida/<id>/extra/
+        extras = []
+        pasta_extra = pasta / "extra"
+        pasta_extra.mkdir(exist_ok=True)
+        for antigo in pasta_extra.glob("*.jpg"):
+            antigo.unlink()
+        n_extra = len(post.get("pdf_extra", []))
+        for j, slide in enumerate(post.get("pdf_extra", []), 1):
+            slide = {"kicker": "BÔNUS DO PDF", **slide}
+            conteudo = (tech_html(cfg, slide, len(slides) + j, len(slides) + n_extra, None)
+                        if cfg.get("base") == "tech" else slide_html(cfg, slide, None))
+            await pagina.set_content(conteudo, wait_until="networkidle")
+            await pagina.wait_for_selector("body[data-pronto='1']", timeout=15000)
+            destino = pasta_extra / f"{j:02d}.jpg"
+            await pagina.screenshot(path=str(destino), type="jpeg", quality=92)
+            extras.append(destino)
         if cfg.get("slide_final"):
             await pagina.set_content(final_html(cfg), wait_until="networkidle")
             await pagina.wait_for_selector("body[data-pronto='1']", timeout=15000)
             destino = pasta / f"{len(arquivos) + 1:02d}.jpg"
             await pagina.screenshot(path=str(destino), type="jpeg", quality=92)
             arquivos.append(destino)
-        # PDF (o que o bot de DM manda): slides + página final com links clicáveis
-        await pagina.set_content(pdf_html(cfg, arquivos), wait_until="networkidle")
+        # PDF (o que o bot de DM manda): slides + BÔNUS + slide final + página de links clicáveis
+        ordem = arquivos[:len(slides)] + extras + arquivos[len(slides):]
+        await pagina.set_content(pdf_html(cfg, ordem), wait_until="networkidle")
         await pagina.pdf(path=str(pasta / f"{post['id']}.pdf"), width=f"{W}px", height=f"{H}px",
                          print_background=True, margin={"top": "0", "right": "0", "bottom": "0", "left": "0"})
         await nav.close()

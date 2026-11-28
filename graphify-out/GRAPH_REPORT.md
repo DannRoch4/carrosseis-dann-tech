@@ -1,7 +1,7 @@
 # Graph Report - botato rede social  (2026-11-28)
 
 ## Corpus Check
-- 10 files · ~5,121 words
+- 10 files · ~5,570 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f3c63c12`
+- Built from commit: `2061eab7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

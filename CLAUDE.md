@@ -25,12 +25,14 @@ Pipeline (100% grátis): `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → 
 - `palavra_chave`: uma palavra, sem acento, em maiúsculas (o bot ignora acento e caixa).
 - **1 a 9 slides de conteúdo.** Slide 1 sem rodapé (automático); slides 2+ recebem o `rodape`.
 - **Último slide é automático** (`config.json` → `slide_final` + `links_pdf[].texto_slide`): pede pra seguir e compartilhar + YouTube Dann Tech, vigiatech (promoções) e DT Boost (programa do Windows). Nunca escrever esse slide no `fila.json`.
+- **PDF prometido = PDF com bônus (obrigatório).** Todo post com `palavra_chave` sem `link_dm` precisa de `"pdf_extra":[{"titulo":"...","texto":"..."}]` com **mín. 3 (ideal 8–12) slides que NÃO estão no post** e entregam o que a legenda promete ("lista completa" = itens a mais de verdade). `render.py` recusa gerar sem isso. Bônus vão só pro PDF (`saida/<id>/extra/`), nunca pro Instagram.
+- `"layout"` opcional por post (`x`, `grade-ciano`, `terminal-verde`, `gradiente-roxo`, `grade-laranja`, `gradiente-azul`); sem ele, rodízio automático por id (`config.json` → `rotacao`). Foto no slide: `"imagem":"assets/produtos/x.jpg"`.
 - Entrega por DM: sem `link_dm` → PDF (todos os slides + página de links clicáveis com URL escondida). Com `link_dm` → botão com o link (ex.: vídeo do YouTube); `botao` ≤ 20 caracteres.
 - Marcação: linha em branco = parágrafo; `**negrito**`; `==destaque laranja==`.
 - Máximo ~280 caracteres por slide (a fonte encolhe sozinha, mas texto curto retém mais).
 
 ## 3. Texto dos slides
-- Layout atual: "post do X" (fundo creme, avatar + nome + @, texto puro). Outros modelos (perfis @fabianocarvalhojr e @xerifetech) serão adicionados como `"layout"` por post; até lá, só este.
+- Modelos: `x` (claro, "post do X") e tech escuros (`grade`, `terminal`, `gradiente` em várias cores). Cada post usa um modelo diferente (rodízio). Pendentes: modelos de @xerifetech e @aloisio.
 - Slide 1: gancho curto, 2–4 frases, termina com `Aqui estão os N ...:` ou `Olha o que ele faz:`.
 - Slides 2+: `titulo` = `N/ Ação curta`; `texto` = 1–3 frases práticas.
 - Tom: 2ª pessoa, informal ("pra", "você"), sem emoji nos slides.

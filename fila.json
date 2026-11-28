@@ -31,7 +31,58 @@
       }
     ],
     "media_id": "17874835947643799",
-    "postado_em": "2026-11-28T05:18:18+00:00"
+    "postado_em": "2026-11-28T05:18:18+00:00",
+    "pdf_extra": [
+      {
+        "titulo": "6/ Win + E",
+        "texto": "Abre o Explorador de Arquivos direto."
+      },
+      {
+        "titulo": "7/ Win + D",
+        "texto": "Mostra a área de trabalho na hora.\n\nAperta de novo e tudo volta."
+      },
+      {
+        "titulo": "8/ Win + L",
+        "texto": "Bloqueia o PC.\n\nUsa sempre que levantar da mesa."
+      },
+      {
+        "titulo": "9/ Win + setas",
+        "texto": "Encaixa a janela na metade ou no canto da tela.\n\nPerfeito pra trabalhar com 2 janelas lado a lado."
+      },
+      {
+        "titulo": "10/ Win + Shift + setas",
+        "texto": "Joga a janela pro outro monitor com a seta esquerda ou direita."
+      },
+      {
+        "titulo": "11/ Ctrl + Shift + T",
+        "texto": "Reabre a aba que você fechou sem querer no navegador."
+      },
+      {
+        "titulo": "12/ Win + H",
+        "texto": "Ativa a digitação por voz.\n\nFala e o Windows escreve."
+      },
+      {
+        "titulo": "13/ Win + Alt + R",
+        "texto": "Começa a gravar a tela com a Xbox Game Bar.\n\nAperta de novo pra parar."
+      },
+      {
+        "titulo": "14/ Win + Ctrl + Shift + B",
+        "texto": "Reinicia o driver de vídeo.\n\nSalva quando a tela trava ou fica preta."
+      },
+      {
+        "titulo": "15/ Win + X",
+        "texto": "Menu rápido com Gerenciador de Dispositivos, Terminal, Energia e mais."
+      },
+      {
+        "titulo": "16/ Win + R",
+        "texto": "Abre o Executar.\n\nDigita **cmd**, **regedit** ou **msconfig** e vai direto."
+      },
+      {
+        "titulo": "17/ Win + Ctrl + O",
+        "texto": "Abre o teclado virtual na tela."
+      }
+    ],
+    "layout": "x"
   },
   {
     "id": "002",
