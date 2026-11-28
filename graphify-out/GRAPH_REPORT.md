@@ -1,17 +1,17 @@
 # Graph Report - botato rede social  (2026-11-28)
 
 ## Corpus Check
-- 10 files · ~5,570 words
+- 10 files · ~5,699 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 128 nodes · 192 edges · 10 communities (8 shown, 2 thin omitted)
+- 128 nodes · 193 edges · 9 communities (8 shown, 1 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2061eab7`
+- Built from commit: `2c2c2900`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,12 +23,11 @@
 - steps
 - Carrosséis @dann.tech: regras do projeto
 - Falta (só você pode fazer: envolve login e tokens)
-- handler
 - dann-tech-dm-bot
 - steps
 
 ## God Nodes (most connected - your core abstractions)
-1. `renderizar()` - 9 edges
+1. `renderizar()` - 10 edges
 2. `Carrosséis @dann.tech: regras do projeto` - 9 edges
 3. `tech_html()` - 8 edges
 4. `tratar_comentario()` - 8 edges
@@ -46,11 +45,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (10 total, 2 thin omitted)
+## Communities (9 total, 1 thin omitted)
 
 ### Community 0 - "webhook.py"
-Cohesion: 0.15
-Nodes (12): _botoes(), _enviar(), _fila(), _limpar_token(), _meu_id(), _normalizar(), _pdf_url(), _post_por_id() (+4 more)
+Cohesion: 0.12
+Nodes (13): _botoes(), _enviar(), _fila(), handler, _limpar_token(), _meu_id(), _normalizar(), _pdf_url() (+5 more)
 
 ### Community 1 - "render.py"
 Cohesion: 0.17
@@ -83,18 +82,18 @@ Nodes (14): IG_ACCESS_TOKEN, IG_USER_ID, jobs, whoami, name, on, workflow_dispat
 ## Knowledge Gaps
 - **1 isolated node(s):** `dann-tech-dm-bot`
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 64 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `handler` connect `handler` to `webhook.py`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
-- **What connects `dann-tech-dm-bot` to the rest of the system?**
-  _1 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `steps` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
 - **Why does `steps` connect `steps` to `postar.yml`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
+- **What connects `dann-tech-dm-bot` to the rest of the system?**
+  _1 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `webhook.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.12433862433862433 - nodes in this community are weakly interconnected._
 - **Why does `postar` connect `postar.yml` to `steps`?**
   _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **Should `steps` be split into smaller, more focused modules?**
+  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._

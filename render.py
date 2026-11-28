@@ -289,6 +289,10 @@ async def renderizar(post: dict, cfg: dict) -> list[Path]:
     if post.get("palavra_chave") and not post.get("link_dm") and len(post.get("pdf_extra", [])) < 3:
         sys.exit(f"Post {post['id']}: PDF prometido sem bônus. Adicione 'pdf_extra' (mín. 3 slides que NÃO estão no post) "
                  "ou use 'link_dm'. Quem segue pra receber tem que ganhar algo a mais.")
+    if post.get("promessa"):  # nº de itens prometido no post/legenda: o PDF tem que ter TODOS
+        itens = sum(1 for s in slides + post.get("pdf_extra", []) if re.match(r"^\s*\d+\s*/", s.get("titulo", "")))
+        if itens < int(post["promessa"]):
+            sys.exit(f"Post {post['id']}: prometeu {post['promessa']} itens, PDF tem {itens}. Complete o 'pdf_extra'.")
     pasta = ROOT / "saida" / post["id"]
     pasta.mkdir(parents=True, exist_ok=True)
     for antigo in pasta.glob("*.jpg"):
