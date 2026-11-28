@@ -2170,6 +2170,56 @@
     }
   },
   {
+    "id": "111",
+    "status": "pendente",
+    "palavra_chave": "MEMREDUCT",
+    "legenda": "PC com pouca RAM travando? Programa grátis que libera memória no Windows com 1 clique 👇\n\nComenta \"MEMREDUCT\" que eu te mando o link oficial no direct.\n\n• Mem Reduct: grátis, sem propaganda e de código aberto\n• Uso da RAM em % no relógio do Windows\n• Limpar memória com 1 clique ou Ctrl + F1\n• Limpeza automática quando a RAM enche\n• Ajuda PC e notebook com 4 a 8 GB de RAM\n\nSalva pra não esquecer e compartilha com aquele amigo que tem PC lento com pouca memória.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#pclento #memoriaram #windows11 #dicasdewindows",
+    "rodape": "Comenta ==\"MEMREDUCT\"== pra receber o link oficial.",
+    "slides": [
+      {
+        "texto": "Seu PC com pouca RAM vive travando?\n\nTem um programa grátis que libera memória com 1 clique.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ Mem Reduct",
+        "texto": "Grátis, sem propaganda e de código aberto. Mostra quanto da RAM tá em uso e libera a memória parada.",
+        "imagem": "assets/produtos/memreduct.jpg"
+      },
+      {
+        "titulo": "2/ A RAM no relógio",
+        "texto": "O ícone perto do relógio mostra em **%** quanto da RAM tá ocupada. Mudou de cor, é hora de limpar."
+      },
+      {
+        "titulo": "3/ Limpa com 1 clique",
+        "texto": "Abre o programa e clica em **Limpar memória**. Ele devolve a RAM que os programas pegaram e não estão usando."
+      },
+      {
+        "titulo": "4/ Atalho de teclado",
+        "texto": "**Ctrl + F1** limpa a memória sem abrir janela nenhuma. Bom pra usar no meio do jogo."
+      },
+      {
+        "titulo": "5/ Limpeza automática",
+        "texto": "Nas **Definições**, dá pra limpar sozinho quando a RAM passar de uma porcentagem ou a cada X minutos."
+      },
+      {
+        "titulo": "6/ Abre como administrador",
+        "texto": "Algumas limpezas, como a da lista de espera, só funcionam com permissão de administrador."
+      },
+      {
+        "titulo": "7/ O que ele não faz",
+        "texto": "Ele não cria RAM. Ajuda o PC com 4 a 8 GB a respirar, mas se vive no limite, o que resolve é ==upgrade de memória==."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o link oficial do Mem Reduct 👇\n\nBaixa o arquivo setup ou a versão portátil, a que não precisa instalar.",
+      "botoes": [
+        {
+          "url": "https://github.com/henrypp/memreduct/releases",
+          "botao": "Baixar Mem Reduct"
+        }
+      ]
+    }
+  },
+  {
     "id": "030",
     "status": "pendente",
     "palavra_chave": "BACKUP",
@@ -2294,6 +2344,56 @@
         "texto": "O **Luz noturna** do Windows deixa a tela mais quente à noite."
       }
     ]
+  },
+  {
+    "id": "112",
+    "status": "pendente",
+    "palavra_chave": "SHAREX",
+    "legenda": "Como tirar print no Windows 11 melhor que o Print Screen: ShareX grátis grava a tela e copia texto 👇\n\nComenta \"SHAREX\" que eu te mando o link oficial no direct.\n\n• Print de uma área com Ctrl + PrtScn\n• Print com rolagem da página inteira\n• Gravar a tela em vídeo ou GIF\n• Copiar texto de imagem (OCR)\n• Editor com seta, texto e desfoque\n\nSalva pra não esquecer e compartilha com aquele amigo que tira foto da tela com o celular.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#printscreen #windows11 #sharex #dicasdewindows",
+    "rodape": "Comenta ==\"SHAREX\"== pra receber o link oficial.",
+    "slides": [
+      {
+        "texto": "Para de usar o Print Screen do Windows.\n\nEsse programa grátis tira print, grava a tela e copia texto de imagem.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ ShareX",
+        "texto": "Grátis, de código aberto e sem marca d'água. Fica no relógio e funciona por atalho.",
+        "imagem": "assets/produtos/sharex.jpg"
+      },
+      {
+        "titulo": "2/ Print de uma área",
+        "texto": "**Ctrl + PrtScn**, seleciona a área e pronto: o print já vai pra área de transferência."
+      },
+      {
+        "titulo": "3/ Print com rolagem",
+        "texto": "Captura a página inteira rolando sozinho: site, conversa ou planilha num print só."
+      },
+      {
+        "titulo": "4/ Grava a tela",
+        "texto": "**Shift + PrtScn** grava a tela em vídeo e **Ctrl + Shift + PrtScn** em GIF. Bom pra tutorial e pra mostrar um erro pro suporte."
+      },
+      {
+        "titulo": "5/ Copia texto de imagem",
+        "texto": "O **OCR** lê o texto do print e você cola onde quiser. Funciona em print de vídeo e PDF travado."
+      },
+      {
+        "titulo": "6/ Editor de print",
+        "texto": "Seta, texto, número e ==desfoque== antes de mandar. Esconde senha e dado pessoal em 2 segundos."
+      },
+      {
+        "titulo": "7/ Desliga o envio",
+        "texto": "Ele pode mandar o print pra internet. Em **Tarefas pós-captura**, desmarca o envio da imagem pro host."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o link oficial do ShareX 👇\n\nDepois de instalar, vai em Tarefas pós-captura e desmarca o envio da imagem pro host.",
+      "botoes": [
+        {
+          "url": "https://getsharex.com/",
+          "botao": "Baixar ShareX"
+        }
+      ]
+    }
   },
   {
     "id": "055",
