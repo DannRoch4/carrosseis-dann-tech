@@ -24,7 +24,8 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler
 
-HOST = os.environ.get("GRAPH_HOST") or "graph.facebook.com"
+HOST = os.environ.get("GRAPH_HOST") or (  # token "IG..." = login do Instagram; senão login unificado/Facebook
+    "graph.instagram.com" if os.environ.get("IG_ACCESS_TOKEN", "").startswith("IG") else "graph.facebook.com")
 API = f"https://{HOST}/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
 PERFIL = os.environ.get("PERFIL", "dann.tech")
 
