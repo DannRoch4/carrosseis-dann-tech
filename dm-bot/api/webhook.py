@@ -89,13 +89,14 @@ def _enviar(destino: dict, mensagem: dict):
     _req("POST", f"{_meu_id()}/messages", {"recipient": destino, "message": mensagem})
 
 
+def _rapida(texto: str, titulo: str, payload: str) -> dict:
+    """Texto + resposta rápida. Funciona pra quem ainda não segue (template com botão é bloqueado)."""
+    return {"text": texto, "quick_replies": [{"content_type": "text", "title": titulo, "payload": payload}]}
+
+
 def _botoes(texto: str, botoes: list) -> dict:
     return {"attachment": {"type": "template", "payload": {
         "template_type": "button", "text": texto, "buttons": botoes}}}
-
-
-def _botao_ja_sigo(post_id: str) -> dict:
-    return {"type": "postback", "title": "Me envie", "payload": f"PDF:{post_id}"}
 
 
 def tratar_comentario(v: dict):
@@ -110,9 +111,9 @@ def tratar_comentario(v: dict):
             continue
         if _normalizar(chave) in texto.split() or _normalizar(chave) in texto:
             _req("POST", f"{v['id']}/replies", {"message": "Te chamei no direct 📩"})
-            _enviar({"comment_id": v["id"]}, _botoes(
+            _enviar({"comment_id": v["id"]}, _rapida(
                 "Opa, curtiu o conteúdo? 🙌 Toca no botão aqui embaixo que eu já te mando o PDF completo!",
-                [_botao_ja_sigo(post["id"])]))
+                "Me envie", f"PDF:{post['id']}"))
             return
 
 
@@ -131,11 +132,11 @@ def tratar_postback(evento: dict):
             [{"type": "web_url", "url": _pdf_url(post_id), "title": "Acessar agora"}]))
         print("PDF enviado", post_id, perfil.get("username"), post.get("palavra_chave"))
     else:
-        _enviar({"id": usuario}, _botoes(
+        _enviar({"id": usuario}, _rapida(
             "Você já me segue? O PDF é liberado só pra seguidores 😉\n\n"
             f"Entra no perfil @{PERFIL}, toca em Seguir, depois volta aqui e toca no botão abaixo "
             "que eu te mando na hora!",
-            [{"type": "postback", "title": "Seguindo", "payload": f"PDF:{post_id}"}]))
+            "Seguindo", f"PDF:{post_id}"))
 
 
 class handler(BaseHTTPRequestHandler):
