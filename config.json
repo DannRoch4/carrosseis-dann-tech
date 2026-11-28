@@ -47,5 +47,68 @@
       "**Compartilha** com um amigo"
     ],
     "subtitulo": "Mais conteúdo:"
-  }
+  },
+  "temas": {
+    "x": {
+      "base": "x"
+    },
+    "grade-ciano": {
+      "base": "tech",
+      "cor_fundo": "#060A13",
+      "cor_texto": "#CBD5E1",
+      "cor_secundaria": "#94A3B8",
+      "cor_card": "#0F172A",
+      "cor_titulo": "#F8FAFC",
+      "estilo": "grade",
+      "cor_destaque": "#22D3EE"
+    },
+    "terminal-verde": {
+      "base": "tech",
+      "cor_fundo": "#04100A",
+      "cor_texto": "#CBD5E1",
+      "cor_secundaria": "#94A3B8",
+      "cor_card": "#0F172A",
+      "cor_titulo": "#F8FAFC",
+      "estilo": "terminal",
+      "cor_destaque": "#4ADE80"
+    },
+    "gradiente-roxo": {
+      "base": "tech",
+      "cor_fundo": "#1E1B4B",
+      "cor_texto": "#CBD5E1",
+      "cor_secundaria": "#94A3B8",
+      "cor_card": "#0F172A",
+      "cor_titulo": "#F8FAFC",
+      "estilo": "gradiente",
+      "cor_destaque": "#A78BFA"
+    },
+    "grade-laranja": {
+      "base": "tech",
+      "cor_fundo": "#0C0A09",
+      "cor_texto": "#CBD5E1",
+      "cor_secundaria": "#94A3B8",
+      "cor_card": "#0F172A",
+      "cor_titulo": "#F8FAFC",
+      "estilo": "grade",
+      "cor_destaque": "#FB923C"
+    },
+    "gradiente-azul": {
+      "base": "tech",
+      "cor_fundo": "#0C1E3D",
+      "cor_texto": "#CBD5E1",
+      "cor_secundaria": "#94A3B8",
+      "cor_card": "#0F172A",
+      "cor_titulo": "#F8FAFC",
+      "estilo": "gradiente",
+      "cor_destaque": "#38BDF8"
+    }
+  },
+  "rotacao": [
+    "grade-ciano",
+    "terminal-verde",
+    "gradiente-roxo",
+    "x",
+    "grade-laranja",
+    "gradiente-azul"
+  ]
 }

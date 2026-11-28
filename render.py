@@ -55,6 +55,104 @@ def avatar_html(cfg: dict) -> str:
     return f'<div class="avatar vazio">{inicial}</div>'
 
 
+def imagem_html(slide: dict) -> str:
+    """Foto opcional abaixo do texto: "imagem": "assets/produtos/x.jpg"."""
+    caminho = ROOT / slide.get("imagem", "")
+    if not slide.get("imagem") or not caminho.is_file():
+        return ""
+    mime = "image/png" if caminho.suffix.lower() == ".png" else "image/jpeg"
+    return f'<img class="foto" src="data:{mime};base64,{base64.b64encode(caminho.read_bytes()).decode()}">'
+
+
+def tech_html(cfg: dict, slide: dict, i: int, total: int, rodape: str | None) -> str:
+    """Layout escuro "tech": grade neon, título em caixa alta, foto com brilho."""
+    fonte = cfg.get("fonte", "Inter")
+    ac = cfg["cor_destaque"]
+    titulo = slide.get("titulo", "")
+    m = re.match(r"^\s*(\d+)\s*/\s*", titulo)
+    kicker = slide.get("kicker") or (f"DICA {int(m.group(1)):02d}" if m else ("DANN TECH" if i == 1 else ""))
+    titulo = titulo[m.end():] if m else titulo
+    texto = slide.get("texto", "")
+    if i == 1 and not titulo:  # capa: 1º parágrafo vira manchete
+        partes = texto.split("\n\n", 1)
+        titulo, texto = partes[0], (partes[1] if len(partes) > 1 else "")
+    h1 = f'<h1 class="{"capa" if i == 1 else ""}">{formatar(titulo)[3:-4]}</h1>' if titulo else ""
+    estilo = cfg.get("estilo", "grade")
+    extra, barra, fundo_num = "", "", ""
+    if estilo == "terminal":
+        extra = f"""body{{background:{cfg['cor_fundo']}}}
+.slide{{inset:190px 60px 150px;padding:110px 60px 50px;background:#0D1117;border:2px solid {ac}55;border-radius:30px;
+  box-shadow:0 0 80px {ac}22}}
+.barra{{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 28px;
+  border-bottom:1px solid #ffffff18;font-family:'JetBrains Mono',monospace;font-size:24px;color:{cfg['cor_secundaria']}}}
+.barra i{{width:18px;height:18px;border-radius:50%;background:#ff5f57}} .barra i:nth-child(2){{background:#febc2e}}
+.barra i:nth-child(3){{background:#28c840}} .barra span{{margin-left:16px}}
+h1{{font-family:'JetBrains Mono',monospace;text-transform:none;font-weight:800;letter-spacing:-2px;color:{ac}}}
+.corpo{{font-family:'JetBrains Mono',monospace;line-height:1.5}}
+.kicker::before{{content:'$ '}}"""
+        barra = f'<div class="barra"><i></i><i></i><i></i><span>{html.escape(cfg["usuario"])} — bash</span></div>'
+    elif estilo == "gradiente":
+        extra = f"""body{{background:radial-gradient(circle at 100% 0%,{ac}55,transparent 50%),
+  linear-gradient(160deg,{cfg['cor_fundo']} 0%,#020617 70%)}}
+h1{{background:linear-gradient(90deg,#fff,{ac});-webkit-background-clip:text;background-clip:text;color:transparent}}
+.num{{position:absolute;right:40px;bottom:120px;font-size:520px;font-weight:900;line-height:1;color:transparent;
+  -webkit-text-stroke:3px {ac}33;z-index:0}}
+.slide{{z-index:1}}"""
+        fundo_num = f'<div class="num">{i:02d}</div>'
+    base = (f'<div class="rodape">{formatar(rodape)}</div>' if rodape else
+            f'<div class="base"><span>@{html.escape(cfg["usuario"])}</span><span class="arrasta">ARRASTA &rarr;</span></div>')
+    return f"""<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family={fonte.replace(' ', '+')}:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden}}
+body{{font-family:'{fonte}',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:{cfg['cor_texto']};-webkit-font-smoothing:antialiased;
+  background:radial-gradient(circle at 85% 0%,{ac}33,transparent 55%),radial-gradient(circle at 0% 100%,{ac}1f,transparent 50%),
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/60px 60px,{cfg['cor_fundo']}}}
+.topo{{position:absolute;top:70px;left:90px;right:90px;display:flex;align-items:center;gap:22px}}
+.avatar{{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px {ac}}}
+.vazio{{background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff}}
+.nome{{font-size:32px;font-weight:700;color:{cfg['cor_titulo']}}} .usuario{{font-size:26px;color:{cfg['cor_secundaria']}}}
+.cont{{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:28px;color:{cfg['cor_secundaria']}}}
+.slide{{position:absolute;inset:0;padding:210px 90px 180px;display:flex;flex-direction:column;justify-content:center}}
+.kicker{{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:30px;letter-spacing:4px;color:{ac};margin-bottom:22px}}
+.corpo{{font-size:var(--fs);line-height:1.4}}
+h1{{font-size:calc(var(--fs) * 1.6);font-weight:900;text-transform:uppercase;line-height:1.04;color:{cfg['cor_titulo']};margin-bottom:.55em;letter-spacing:-1px}}
+h1.capa{{font-size:calc(var(--fs) * 2.05)}}
+.corpo p+p{{margin-top:.9em}} .corpo b{{color:{cfg['cor_titulo']};font-weight:700}}
+.hl{{color:{ac};font-weight:800}}
+.foto{{display:block;width:100%;max-height:var(--fh);object-fit:cover;border-radius:28px;margin-top:40px;flex:none;
+  border:2px solid {ac};box-shadow:0 0 60px {ac}55}}
+.rodape,.base{{position:absolute;left:90px;right:90px;bottom:70px;font-size:32px;line-height:1.35;color:{cfg['cor_secundaria']}}}
+.base{{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:28px}}
+.arrasta{{color:{ac};font-weight:700}}
+{extra}
+</style></head><body>{fundo_num}
+<div class="topo">{avatar_html(cfg)}<div><div class="nome">{html.escape(cfg['nome'])}</div>
+<div class="usuario">@{html.escape(cfg['usuario'])}</div></div><div class="cont">{i:02d}/{total:02d}</div></div>
+<div class="slide">{barra}<div class="kicker">{html.escape(kicker)}</div>
+<div class="corpo" style="--fs:{cfg.get('tamanho_fonte', 46) - 4}px">{h1}{formatar(texto)}</div>{imagem_html(slide)}</div>{base}
+<script>
+document.fonts.ready.then(()=>{{
+  const s=document.querySelector('.slide'),c=document.querySelector('.corpo');
+  let fs=parseFloat(c.style.getPropertyValue('--fs'));
+  const f=document.querySelector('.foto');let fh=640;
+  if(f){{f.style.setProperty('--fh',fh+'px');while(s.scrollHeight>s.clientHeight&&fh>300){{fh-=10;f.style.setProperty('--fh',fh+'px')}}}}
+  while(s.scrollHeight>s.clientHeight && fs>24){{fs-=1;c.style.setProperty('--fs',fs+'px')}}
+  document.body.dataset.pronto='1';
+}});
+</script></body></html>"""
+
+
+def tema(cfg: dict, post: dict) -> dict:
+    """Mistura as cores do tema do post na config. Sem "layout": rotação por id."""
+    temas = cfg.get("temas", {})
+    rot = cfg.get("rotacao", list(temas) or ["x"])
+    nome = post.get("layout") or rot[(int(post["id"]) - 1) % len(rot)]
+    return {**cfg, **temas.get(nome, {}), "tema_nome": nome}
+
+
 def slide_html(cfg: dict, slide: dict, rodape: str | None) -> str:
     fonte = cfg.get("fonte", "Inter")
     titulo = f'<h1>{formatar(slide["titulo"])}</h1>' if slide.get("titulo") else ""
@@ -71,25 +169,28 @@ body{{font-family:'{fonte}',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
 .topo{{display:flex;align-items:center;gap:26px;margin-bottom:50px}}
 .avatar{{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none}}
 .vazio{{background:#d9d4ca;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:600;color:#fff}}
-.nome{{display:flex;align-items:center;gap:10px;font-size:38px;font-weight:600;color:#1a1a1a}}
+.nome{{display:flex;align-items:center;gap:10px;font-size:38px;font-weight:600;color:{cfg.get('cor_titulo','#1a1a1a')}}}
 .selo{{width:36px;height:36px}} .bandeira{{width:40px;height:29px;margin-left:4px}}
 .usuario{{font-size:33px;color:{cfg['cor_secundaria']};margin-top:2px}}
 .corpo{{font-size:var(--fs);line-height:1.45}}
-.corpo h1{{font-size:calc(var(--fs) * 1.12);font-weight:500;color:#1a1a1a;margin-bottom:.6em;line-height:1.3}}
+.corpo h1{{font-size:calc(var(--fs) * 1.12);font-weight:500;color:{cfg.get('cor_titulo','#1a1a1a')};margin-bottom:.6em;line-height:1.3}}
 .corpo p+p{{margin-top:1.05em}}
 .corpo b{{font-weight:700}}
+.foto{{display:block;width:100%;max-height:var(--fh);object-fit:cover;border-radius:28px;margin-top:40px;flex:none}}
 .hl{{color:{cfg['cor_destaque']};font-weight:600}}
 .rodape{{position:absolute;left:110px;right:110px;bottom:95px;font-size:38px;line-height:1.35}}
 </style></head><body><div class="slide">
 <div class="topo">{avatar_html(cfg)}<div><div class="nome">{html.escape(cfg['nome'])}{nome_extra}</div>
 <div class="usuario">@{html.escape(cfg['usuario'])}</div></div></div>
-<div class="corpo" style="--fs:{cfg.get('tamanho_fonte', 46)}px">{titulo}{formatar(slide.get('texto', ''))}</div>
+<div class="corpo" style="--fs:{cfg.get('tamanho_fonte', 46)}px">{titulo}{formatar(slide.get('texto', ''))}</div>{imagem_html(slide)}
 </div>{rod}
 <script>
 // diminui a fonte até o texto caber no slide
 document.fonts.ready.then(()=>{{
   const s=document.querySelector('.slide'),c=document.querySelector('.corpo');
   let fs=parseFloat(c.style.getPropertyValue('--fs'));
+  const f=document.querySelector('.foto');let fh=620;
+  if(f){{f.style.setProperty('--fh',fh+'px');while(s.scrollHeight>s.clientHeight&&fh>300){{fh-=10;f.style.setProperty('--fh',fh+'px')}}}}
   while(s.scrollHeight>s.clientHeight && fs>26){{fs-=1;c.style.setProperty('--fs',fs+'px')}}
   document.body.dataset.pronto='1';
 }});
@@ -125,13 +226,13 @@ body{{font-family:'{fonte}',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
 .topo{{display:flex;align-items:center;gap:26px;margin-bottom:56px}}
 .avatar{{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none}}
 .vazio{{background:#d9d4ca;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff}}
-.nome{{font-size:38px;font-weight:600;color:#1a1a1a}}
+.nome{{font-size:38px;font-weight:600;color:{cfg.get('cor_titulo','#1a1a1a')}}}
 .usuario{{font-size:33px;color:{cfg['cor_secundaria']}}}
-h2{{font-size:52px;font-weight:600;color:#1a1a1a;margin-bottom:44px}}
+h2{{font-size:52px;font-weight:600;color:{cfg.get('cor_titulo','#1a1a1a')};margin-bottom:44px}}
 .card{{display:flex;align-items:center;justify-content:space-between;gap:24px;text-decoration:none;color:inherit;
-  background:#fff;border-radius:28px;padding:28px 40px;margin-bottom:20px;border-left:14px solid var(--c);
+  background:{cfg.get('cor_card','#fff')};border-radius:28px;padding:28px 40px;margin-bottom:20px;border-left:14px solid var(--c);
   box-shadow:0 4px 18px rgba(0,0,0,.07)}}
-.t{{font-size:38px;font-weight:600;color:#1a1a1a}}
+.t{{font-size:38px;font-weight:600;color:{cfg.get('cor_titulo','#1a1a1a')}}}
 .d{{font-size:29px;color:{cfg['cor_secundaria']};margin-top:6px}}
 .seta{{font-size:52px;font-weight:700;color:var(--c)}}
 .toque{{font-size:28px;color:{cfg['cor_secundaria']};margin-top:18px;text-align:center}}
@@ -159,17 +260,17 @@ body{{font-family:'{fonte}',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
 .topo{{display:flex;align-items:center;gap:26px;margin-bottom:46px}}
 .avatar{{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none}}
 .vazio{{background:#d9d4ca;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff}}
-.nome{{font-size:38px;font-weight:600;color:#1a1a1a}}
+.nome{{font-size:38px;font-weight:600;color:{cfg.get('cor_titulo','#1a1a1a')}}}
 .usuario{{font-size:33px;color:{cfg['cor_secundaria']}}}
-h2{{font-size:50px;font-weight:600;color:#1a1a1a;margin-bottom:30px}}
+h2{{font-size:50px;font-weight:600;color:{cfg.get('cor_titulo','#1a1a1a')};margin-bottom:30px}}
 .pedido{{display:flex;align-items:center;gap:24px;font-size:42px;margin-bottom:22px}}
 .num{{flex:none;width:64px;height:64px;border-radius:50%;background:{cfg['cor_destaque']};color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:34px}}
 .hl{{color:{cfg['cor_destaque']};font-weight:600}}
 h3{{font-size:34px;font-weight:600;color:{cfg['cor_secundaria']};margin:34px 0 20px}}
-.card{{background:#fff;border-radius:24px;padding:22px 34px;margin-bottom:16px;border-left:12px solid var(--c);
+.card{{background:{cfg.get('cor_card','#fff')};border-radius:24px;padding:22px 34px;margin-bottom:16px;border-left:12px solid var(--c);
   box-shadow:0 4px 18px rgba(0,0,0,.07)}}
-.t{{font-size:36px;font-weight:600;color:#1a1a1a}}
+.t{{font-size:36px;font-weight:600;color:{cfg.get('cor_titulo','#1a1a1a')}}}
 .d{{font-size:30px;color:var(--c);font-weight:600;margin-top:4px}}
 </style></head><body><div class="slide">
 <div class="topo">{avatar_html(cfg)}<div><div class="nome">{html.escape(cfg['nome'])}</div>
@@ -180,7 +281,9 @@ h3{{font-size:34px;font-weight:600;color:{cfg['cor_secundaria']};margin:34px 0 2
 
 
 async def renderizar(post: dict, cfg: dict) -> list[Path]:
+    cfg = tema(cfg, post)
     slides = post["slides"]
+    total = len(slides) + (1 if cfg.get("slide_final") else 0)
     if not 1 <= len(slides) <= 9:
         sys.exit(f"Post {post['id']}: precisa ter de 1 a 9 slides (tem {len(slides)}); o 10º é o final automático.")
     pasta = ROOT / "saida" / post["id"]
@@ -193,7 +296,9 @@ async def renderizar(post: dict, cfg: dict) -> list[Path]:
         pagina = await nav.new_page(viewport={"width": W, "height": H})
         for i, slide in enumerate(slides, 1):
             rodape = post.get("rodape") if i > 1 else None
-            await pagina.set_content(slide_html(cfg, slide, rodape), wait_until="networkidle")
+            conteudo = (tech_html(cfg, slide, i, total, rodape) if cfg.get("base") == "tech"
+                        else slide_html(cfg, slide, rodape))
+            await pagina.set_content(conteudo, wait_until="networkidle")
             await pagina.wait_for_selector("body[data-pronto='1']", timeout=15000)
             destino = pasta / f"{i:02d}.jpg"
             await pagina.screenshot(path=str(destino), type="jpeg", quality=92)
@@ -226,7 +331,7 @@ def main():
         print("Nada para gerar.")
         return
     arquivos = asyncio.run(renderizar(post, cfg))
-    print(f"Post {post['id']}: {len(arquivos)} slides em saida/{post['id']}/")
+    print(f"Post {post['id']}: {len(arquivos)} slides em saida/{post['id']}/ (tema {tema(cfg, post)['tema_nome']})")
     saida_gh = os.environ.get("GITHUB_OUTPUT")
     if saida_gh:
         with open(saida_gh, "a", encoding="utf-8") as f:
