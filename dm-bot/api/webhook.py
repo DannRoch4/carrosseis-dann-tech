@@ -19,6 +19,7 @@ import hashlib
 import hmac
 import json
 import os
+import random
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -122,6 +123,48 @@ def tratar_comentario(v: dict):
                 f"Opa, curtiu o conteúdo? 🙌 Toca no botão aqui embaixo que eu já te mando {oque}!",
                 "Me envie", f"PDF:{post['id']}"))
             return
+        if not v.get("parent_id"):  # só comentário principal, nunca resposta em thread
+            resposta = _resposta_por_regra(v.get("text", ""), texto)
+            if resposta:
+                _req("POST", f"{v['id']}/replies", {"message": resposta})
+                print("Resposta automática", post["id"], resposta[:30])
+        return
+
+
+# Respostas automáticas pra comentário sem palavra-chave. Só texto fixo (grátis, sem IA).
+# Dúvida (com "?") e qualquer coisa fora das regras ficam sem resposta: o dono responde.
+_NAO_RECEBI = ("NAO RECEBI", "NAO CHEGOU", "NAO VEIO", "CADE O PDF", "CADE O LINK", "NAO MANDOU", "NADA AINDA")
+_GOSTEI = ("FUNCIONOU", "DEU CERTO", "VALEU", "OBRIGADO", "OBRIGADA", "BRIGADO", "SALVOU", "AJUDOU",
+           "MUITO BOM", "MUITO UTIL", "TOP", "SHOW", "SENSACIONAL", "MASSA", "PERFEITO")
+_RESPOSTAS = {
+    "nao_recebi": [
+        "Te mandei no direct! Se não apareceu, me segue e toca em \"Me envie\" lá na conversa 📩",
+        "Já tá no seu direct! Só chega pra quem me segue: segue e toca em \"Me envie\" na conversa 😉",
+    ],
+    "marcou": [
+        "Manda pra ele comentar a palavra do post que eu mando o PDF pra ele também 😉",
+        "Boa! Se ele comentar a palavra do post, recebe o PDF no direct também 📩",
+    ],
+    "gostei": [
+        "Aí sim! Valeu demais 🙌 Compartilha com aquele amigo que precisa disso também",
+        "Que bom que ajudou! Conta aqui depois se melhorou aí 🙌",
+        "Valeu! Salva o post que amanhã tem mais 😉",
+    ],
+}
+
+
+def _resposta_por_regra(bruto: str, texto: str) -> str:
+    if "?" in bruto:
+        return ""
+    if any(f in texto for f in _NAO_RECEBI):
+        grupo = "nao_recebi"
+    elif "@" in bruto and len(texto.split()) <= 6:
+        grupo = "marcou"
+    elif any(f in texto.split() or (" " in f and f in texto) for f in _GOSTEI):
+        grupo = "gostei"
+    else:
+        return ""
+    return random.choice(_RESPOSTAS[grupo])
 
 
 def tratar_postback(evento: dict):
