@@ -40,31 +40,23 @@ for p in pend:
     if p.get("rodape") is None: avisos.append(f"{i}: sem rodape")
     if p.get("media_id") or p.get("postado_em"): erros.append(f"{i}: pendente com media_id/postado_em")
 
-# simula os horários: disparos 50 e 25 min antes, com atraso aleatório até 40 min
-BRT = timezone(timedelta(hours=-3))
-def decide(agora, postados):
-    hoje = agora.replace(minute=0, second=0, microsecond=0)
-    slots = [hoje.replace(hour=h) + timedelta(days=d) for d in (0, 1) for h in (7, 12, 21)]
-    alvo = next(s for s in slots if agora <= s + timedelta(minutes=150))
-    if (alvo - agora).total_seconds() > 3600: return None
-    if any(t >= alvo - timedelta(minutes=30) for t in postados): return None
-    return max(alvo, agora)
+# simula os horários com a mesma função do workflow: cron de 15 em 15 min, GitHub pula 80%
 import random
+from horario import BRT, decidir
 random.seed(1)
 ult = max((datetime.fromisoformat(p["postado_em"]) for p in f if p.get("postado_em")), default=datetime.now(BRT))
 postados, falhas = [ult.astimezone(BRT)], []
-dia = postados[0].replace(hour=0, minute=0, second=0, microsecond=0)
-for d in range(14):
-    for h in (7, 12, 21):
+inicio = postados[0].replace(minute=7, second=0, microsecond=0)
+for i in range(14 * 96):
+    agora = inicio + timedelta(minutes=15 * i)
+    if random.random() < 0.8 or agora <= postados[-1]: continue
+    alvo = decidir(agora, postados, (7, 12, 21))
+    if alvo: postados.append(max(alvo, agora) + timedelta(minutes=3))
+dia = inicio.replace(hour=0, minute=0)
+for d in range(1, 13):
+    for h, ate in ((7, 4), (12, 8), (21, 9)):
         alvo = dia.replace(hour=h) + timedelta(days=d)
-        if alvo <= postados[0]: continue
-        fim = None
-        for antes in (50, 25):  # concorrência: um depois do outro
-            ini = alvo - timedelta(minutes=antes) + timedelta(minutes=random.randint(0, 40))
-            if fim and ini < fim: ini = fim
-            t = decide(ini, postados)
-            if t: postados.append(t + timedelta(minutes=3)); fim = t + timedelta(minutes=3)
-        n = sum(1 for t in postados if alvo - timedelta(minutes=30) <= t <= alvo + timedelta(hours=3))
+        n = sum(1 for t in postados if alvo - timedelta(minutes=30) <= t < alvo + timedelta(hours=ate))
         if n != 1: falhas.append(f"{alvo:%d/%m %Hh}: {n} posts")
 # Reels (reels.json): entrega aponta pra post do fila.json com a mesma palavra-chave
 rp = Path("reels.json")

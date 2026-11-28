@@ -2,14 +2,14 @@ name: Postar Reels
 
 on:
   schedule:
-    # 1 por dia às 18h de Brasília (21h UTC). Dispara 50 e 25 min antes e espera a hora exata,
-    # igual ao postar.yml. O 2º disparo vê que o dia já foi postado e só procura Shorts novos.
-    - cron: "10,35 20 * * *"
+    # 1 por dia às 18h de Brasília. O cron do GitHub atrasa e pula disparos: tenta a cada
+    # 15 min das 17h às 23h; horario.py decide e ignora o resto.
+    - cron: "7,22,37,52 20-23,0-1 * * *"
   workflow_dispatch:
     inputs:
       modo:
         description: "agora = posta já | agendado = respeita o horário e pula se já postou (usado pelo cron-job.org)"
-        default: agora
+        default: agora  # testar = envia o vídeo e confere, sem publicar
 
 permissions:
   contents: write
@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # run na fila precisa ver o "postado" do run anterior
 
       - uses: actions/setup-python@v5
         with:
@@ -39,33 +41,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python reels.py baixar
 
-      - name: Esperar 18h de Brasília
+      - name: Testar envio sem publicar
+        if: inputs.modo == 'testar'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python publish.py --conferir 107
+          python reels.py testar
+
+      - name: Decidir o horário
         id: hora
+        if: inputs.modo != 'testar'
         env:
           EVENTO: ${{ github.event_name == 'schedule' && 'schedule' || (inputs.modo == 'agendado' && 'schedule' || github.event_name) }}
+        run: python horario.py reels.json 18
+
+      - name: Esperar 18h de Brasília
+        if: steps.hora.outputs.go == 'true' && steps.hora.outputs.alvo != ''
+        env:
+          ALVO: ${{ steps.hora.outputs.alvo }}
         run: |
-          python - <<'PY'
-          import json, os, time
-          from datetime import datetime, timedelta, timezone
-          BRT = timezone(timedelta(hours=-3))
-          def sai(go):
-              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                  f.write(f"go={'true' if go else 'false'}\n")
-              raise SystemExit
-          if os.environ["EVENTO"] != "schedule":
-              sai(True)
-          agora = datetime.now(BRT)
-          alvo = agora.replace(hour=18, minute=0, second=0, microsecond=0)
-          espera = (alvo - agora).total_seconds()
-          if espera > 3600 or espera < -9000:
-              print("fora da janela das 18h"); sai(False)
-          reels = json.load(open("reels.json", encoding="utf-8"))
-          if any(r.get("postado_em") and datetime.fromisoformat(r["postado_em"]) >= alvo - timedelta(minutes=30) for r in reels):
-              print("Reels de hoje já foi postado"); sai(False)
-          if espera > 0:
-              print(f"esperando {espera/60:.0f} min"); time.sleep(espera)
-          sai(True)
-          PY
+          E=$(( ALVO - $(date +%s) ))
+          if [ "$E" -gt 0 ]; then echo "esperando ${E}s"; sleep "$E"; fi
 
       - name: Publicar Reels
         if: steps.hora.outputs.go == 'true'

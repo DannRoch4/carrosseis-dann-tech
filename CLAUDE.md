@@ -5,11 +5,11 @@ Este arquivo é carregado automaticamente em toda sessão do Claude Code aberta 
 Pipeline (100% grátis): `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub Actions posta via API oficial no Instagram (carrossel + story), Threads e Facebook → `dm-bot` (Vercel) entrega PDF ou link por DM a quem comenta a palavra-chave **e segue** @dann.tech.
 
 ## 1. Economia de tokens (obrigatório, sempre)
-Tudo liga sozinho pelo `.claude/settings.json` do repo (vai no git): plugin caveman, hook do rtk, hooks do graphify, `graphify update .` ao abrir a sessão e statusline com uso de 5h/semanal. PC novo: `powershell -ExecutionPolicy Bypass -File .\setup-pc.ps1` (instala Python, uv, rtk, graphify, node, ccusage, vercel, gh, Chromium e o caveman).
+Tudo liga sozinho pelo `.claude/settings.json` do repo (vai no git): plugin caveman, hook do rtk, hooks do graphify, `graphify update .` ao abrir a sessão. PC novo: `powershell -ExecutionPolicy Bypass -File .\setup-pc.ps1` (instala Python, uv, rtk, graphify, node, ccusage, vercel, gh, Chromium e o caveman).
 - **caveman**: ativo via hook do plugin. Respostas curtas, diretas, em português com acentos. Sem saudação, sem recapitular, sem oferecer ajuda no fim.
 - **rtk**: o hook reescreve os comandos da ferramenta Bash (`git status` → `rtk git status`) e comprime a saída. Preferir a ferramenta Bash à PowerShell pra shell. `rtk bypass <cmd>` só se a saída vier vazia, truncada ou ilegível. JSON grande: `rtk json fila.json --keys-only`. Economia: `rtk gain`.
 - **graphify** (mapa do código em `graphify-out/`): antes do 1º grep/Read de código, `graphify query "<pergunta>"`, `graphify explain "<símbolo>"`, `graphify path "<A>" "<B>"` ou `graphify section "<título>"` (texto de uma seção de .md sem abrir o arquivo). `GRAPH_REPORT.md` só pra visão geral. Abrir só as linhas que o grafo apontou (`Read` com offset/limit). Subagente que explora código recebe esta regra no prompt. Grafo atualiza sozinho ao abrir a sessão e a cada commit (git hook); depois de mudar código na sessão: `graphify update .` (sem LLM). Diff grande em `graph.json` é normal.
-- **Statusline** (`.claude/statusline.js`): ccusage + barras de % do limite de 5h e semanal (dados do próprio Claude Code). Sem dados de limite, mostra o custo do bloco de 5h.
+- **Statusline**: `ccusage statusline --visual-burn-rate emoji`, configurada só no `~/.claude/settings.json` do usuário (vale pra todo projeto; o repo não sobrescreve).
 - **Criar carrossel = só editar `fila.json`.** Não ler `render.py`, `publish.py`, `dm-bot/`, workflows nem `SETUP.md` para isso.
 - Não abrir imagens de `saida/` nem prints sem necessidade: cada imagem custa muitos tokens. Conferir visual só do slide que mudou de layout.
 - Não reler arquivo recém-editado. Agrupar comandos relacionados numa chamada só.
@@ -67,7 +67,7 @@ Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te
 ## 6. Comandos
 - Preview local: `python render.py 003` → `saida/003/` (slides + PDF).
 - **Antes de todo push do `fila.json`: `python validar.py`** (regras da seção 2–4 + simulação de 14 dias de horários, sem renderizar; sai com erro se algo quebrar).
-- Horário: o cron do GitHub atrasa em hora cheia, então o `postar.yml` dispara 50 e 25 min antes de 07h/12h/21h (Brasília), espera a hora exata e pula se o horário já foi postado. Atraso de até 2h30 ainda posta no horário certo. Não voltar pra cron em hora cheia.
+- Horário: o cron do GitHub atrasa horas e pula disparos, então `postar.yml` tenta a cada 15 min e `horario.py` decide: horário (07h/12h/21h de Brasília) sem post é publicado mesmo atrasado, até o próximo assumir. `publish.py` não repete post com a mesma legenda. Gatilho externo (cron-job.org) sempre com `modo=agendado` (o padrão `agora` posta na hora). `python publish.py --conferir <id>` e `gh workflow run reels.yml -f modo=testar` checam sem publicar.
 - Teste sem postar: `python publish.py 003 --dry-run` (precisa de `IMAGE_BASE_URL`).
 - Postar agora: `gh workflow run postar.yml --repo DannRoch4/carrosseis-dann-tech` (posta o próximo `pendente`). Automático: 3 por dia, 07h, 12h e 21h (Brasília), 1 pendente por vez. Manter a fila com ≥ 3 pendentes por dia.
 - Conferir post: `gh run view <id> --repo DannRoch4/carrosseis-dann-tech --log | findstr Publicado`.

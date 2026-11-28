@@ -67,6 +67,13 @@ def esperar_url(url: str):
     sys.exit(f"Imagem não está pública: {url}")
 
 
+def ja_publicado(usuario: str, legenda: str):
+    """Mídia recente com a mesma legenda (run anterior publicou e não conseguiu marcar)."""
+    dados = chamar("GET", f"{usuario}/media", fields="id,caption,permalink,timestamp", limit=25)
+    return next((m for m in dados.get("data", [])
+                 if (m.get("caption") or "").strip() == legenda.strip()), None)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -88,6 +95,13 @@ def main():
         for host, caminho, campos in testes:
             r = requests.get(f"https://{host}/{v}/{caminho}", params={"fields": campos, "access_token": tok}, timeout=30)
             print(host, caminho, "->", r.status_code, r.text[:400])
+        return
+
+    if sys.argv[1] == "--conferir":  # só lê: o post já está no Instagram?
+        fila = json.loads((ROOT / "fila.json").read_text(encoding="utf-8"))
+        post = next(p for p in fila if p["id"] == sys.argv[2])
+        achado = ja_publicado(os.environ["IG_USER_ID"], post["legenda"])
+        print("Já no Instagram:", achado["id"] if achado else "não encontrado")
         return
 
     post_id = sys.argv[1]
@@ -115,6 +129,17 @@ def main():
         usuario = chamar("GET", "me", fields="user_id")["user_id"]
     if not usuario:
         sys.exit("Defina IG_USER_ID (id da conta do Instagram).")
+    antigo = ja_publicado(usuario, post["legenda"])
+    if antigo:
+        quando = datetime.strptime(antigo["timestamp"], "%Y-%m-%dT%H:%M:%S%z").isoformat()
+        post.update(status="postado", media_id=antigo["id"], permalink=antigo.get("permalink"),
+                    postado_em=quando)
+        fila_path.write_text(json.dumps(fila, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("repetido=true\n")
+        print(f"Já estava no Instagram (media_id={antigo['id']}): só marquei como postado.")
+        return
     for u in urls:
         esperar_url(u)
 

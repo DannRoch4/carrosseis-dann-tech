@@ -107,45 +107,86 @@ def pronto(r: dict, posts: dict, tem: set) -> bool:
             and bool(p.get("link_dm") or p.get("pdf_url")))
 
 
-def postar():
+def processar(cont: str) -> str:
+    """Espera o container. Retorna "" se pronto, ou o motivo da falha."""
+    from publish import chamar
+    for _ in range(60):  # vídeo demora mais que imagem pra processar
+        st = chamar("GET", cont, fields="status_code,status")
+        if st.get("status_code") == "FINISHED":
+            return ""
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            return str(st.get("status"))
+        time.sleep(10)
+    return "não terminou de processar a tempo"
+
+
+def enviar(r: dict, usuario: str) -> str:
+    """Container pronto pra publicar: upload direto e, se falhar, por link da release."""
     import requests
     from publish import API, chamar
 
-    reels, posts, tem = ler(), fila(), assets()
-    r = next((x for x in reels if pronto(x, posts, tem)), None)
-    if not r:
-        print("Nenhum Reels pronto (pendente + vídeo na release + entrega disponível).")
-        return
-    tok, usuario = os.environ["IG_ACCESS_TOKEN"], os.environ["IG_USER_ID"]
+    tok = os.environ["IG_ACCESS_TOKEN"]
+    nome = f"{r['youtube_id']}.mp4"
+    base = dict(media_type="REELS", caption=r["legenda"], share_to_feed="true")
     with tempfile.TemporaryDirectory() as d:
-        gh("release", "download", TAG, "-p", f"{r['youtube_id']}.mp4", "-D", d)
-        video = Path(d) / f"{r['youtube_id']}.mp4"
-        cont = chamar("POST", f"{usuario}/media", media_type="REELS", upload_type="resumable",
-                      caption=r["legenda"], share_to_feed="true")["id"]
+        gh("release", "download", TAG, "-p", nome, "-D", d)
+        video = Path(d) / nome
+        cont = chamar("POST", f"{usuario}/media", upload_type="resumable", **base)["id"]
         up = requests.post(f"https://rupload.facebook.com/ig-api-upload/{API.rsplit('/', 1)[1]}/{cont}",
                            headers={"Authorization": f"OAuth {tok}", "offset": "0",
                                     "file_size": str(video.stat().st_size)},
                            data=video.read_bytes(), timeout=300)
-        if up.status_code >= 400:
-            sys.exit(f"Upload do vídeo falhou: {up.status_code} {up.text[:300]}")
-    for _ in range(60):  # vídeo demora mais que imagem pra processar
-        st = chamar("GET", cont, fields="status_code,status").get("status_code")
-        if st == "FINISHED":
-            break
-        if st in ("ERROR", "EXPIRED"):
-            sys.exit(f"Reels {r['id']} falhou no processamento: {chamar('GET', cont, fields='status')}")
-        time.sleep(10)
-    else:
-        sys.exit(f"Reels {r['id']} não terminou de processar a tempo.")
-    media_id = chamar("POST", f"{usuario}/media_publish", creation_id=cont)["id"]
-    r.update(status="postado", media_id=media_id,
-             postado_em=datetime.now(timezone.utc).isoformat(timespec="seconds"))
-    gravar(reels)
-    print(f"Reels publicado! {r['id']} media_id={media_id}")
+    erro = f"{up.status_code} {up.text[:300]}" if up.status_code >= 400 else processar(cont)
+    if not erro:
+        print("Envio direto ok.")
+        return cont
+    print("Envio direto falhou:", erro)
+    repo = os.environ.get("GITHUB_REPOSITORY", "DannRoch4/carrosseis-dann-tech")
+    url = f"https://github.com/{repo}/releases/download/{TAG}/{nome}"
+    cont = chamar("POST", f"{usuario}/media", video_url=url, **base)["id"]
+    erro = processar(cont)
+    if erro:
+        sys.exit(f"Reels {r['id']} falhou também por link: {erro}")
+    print("Envio por link ok.")
+    return cont
+
+
+def postar(testar: bool = False):
+    from publish import chamar, ja_publicado
+
+    reels, posts, tem = ler(), fila(), assets()
+    prontos = [x for x in reels if pronto(x, posts, tem)]
+    if not prontos:
+        print("Nenhum Reels pronto (pendente + vídeo na release + entrega disponível).")
+        return
+    usuario = os.environ["IG_USER_ID"]
+    erro = None
+    for r in prontos[:3]:  # vídeo recusado não trava a fila: tenta o próximo
+        antigo = None if testar else ja_publicado(usuario, r["legenda"])
+        if antigo:
+            media_id = antigo["id"]
+        else:
+            try:
+                cont = enviar(r, usuario)
+            except SystemExit as e:
+                erro = e
+                print(e)
+                continue
+            if testar:
+                print(f"Teste ok: {r['id']} pronto pra publicar (nada foi publicado).")
+                return
+            media_id = chamar("POST", f"{usuario}/media_publish", creation_id=cont)["id"]
+        r.update(status="postado", media_id=media_id,
+                 postado_em=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        gravar(reels)
+        print(f"Reels publicado! {r['id']} media_id={media_id}")
+        return
+    sys.exit(erro)
 
 
 if __name__ == "__main__":
-    acoes = {"novos": novos, "baixar": baixar, "postar": postar}
+    acoes = {"novos": novos, "baixar": baixar, "postar": postar,
+             "testar": lambda: postar(testar=True)}
     if len(sys.argv) < 2 or sys.argv[1] not in acoes:
         sys.exit(__doc__)
     acoes[sys.argv[1]]()

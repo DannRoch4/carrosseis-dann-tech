@@ -2,12 +2,9 @@ name: Postar carrossel
 
 on:
   schedule:
-    # 3 por dia: 07h, 12h e 21h de Brasília (UTC-3). O cron do GitHub atrasa muito em hora
-    # cheia, então dispara 2 vezes antes (50 e 25 min) e o job espera até o horário exato.
-    # O 2º disparo vê que o horário já foi postado e não faz nada.
-    - cron: "10,35 9 * * *"  # 07h
-    - cron: "10,35 14 * * *" # 12h
-    - cron: "10,35 23 * * *" # 21h
+    # O cron do GitHub atrasa horas e pula disparos: tenta a cada 15 min o dia todo.
+    # horario.py decide; quase todo run sai em segundos sem fazer nada.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       modo:
@@ -24,44 +21,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # run na fila precisa ver o "postado" do run anterior
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # Agendado: acha o horário (07h/12h/21h de Brasília), pula se já foi postado e
-      # espera até a hora exata. Manual (workflow_dispatch): posta na hora.
-      - name: Esperar o horário de Brasília
+      # Agendado: posta o horário (07h/12h/21h de Brasília) que ainda não foi postado,
+      # mesmo atrasado. Manual (workflow_dispatch modo=agora): posta na hora.
+      - name: Decidir o horário
         id: hora
         env:
           EVENTO: ${{ github.event_name == 'schedule' && 'schedule' || (inputs.modo == 'agendado' && 'schedule' || github.event_name) }}
-        run: |
-          python - <<'PY'
-          import json, os, time
-          from datetime import datetime, timedelta, timezone
-          BRT = timezone(timedelta(hours=-3))
-          def sai(go):
-              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                  f.write(f"go={'true' if go else 'false'}\n")
-              raise SystemExit
-          if os.environ["EVENTO"] != "schedule":
-              sai(True)
-          agora = datetime.now(BRT)
-          hoje = agora.replace(minute=0, second=0, microsecond=0)
-          slots = [hoje.replace(hour=h) + timedelta(days=d) for d in (0, 1) for h in (7, 12, 21)]
-          alvo = next(s for s in slots if agora <= s + timedelta(minutes=150))
-          espera = (alvo - agora).total_seconds()
-          print("agora", agora.strftime("%d/%m %H:%M"), "| horário", alvo.strftime("%d/%m %H:%M"))
-          if espera > 3600:
-              print("fora da janela de um horário, nada a fazer"); sai(False)
-          fila = json.load(open("fila.json", encoding="utf-8"))
-          limite = alvo - timedelta(minutes=30)
-          if any(p.get("postado_em") and datetime.fromisoformat(p["postado_em"]) >= limite for p in fila):
-              print("esse horário já foi postado"); sai(False)
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"alvo={int(alvo.timestamp())}\n")  # a espera é logo antes de publicar
-          sai(True)
-          PY
+        run: python horario.py fila.json 7 12 21
 
       - name: Instalar dependências
         if: steps.hora.outputs.go == 'true'
@@ -118,6 +91,7 @@ jobs:
           if [ "$E" -gt 0 ]; then echo "esperando ${E}s"; sleep "$E"; fi
 
       - name: Publicar no Instagram
+        id: pub
         if: steps.render.outputs.id != ''
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -126,7 +100,7 @@ jobs:
         run: python publish.py ${{ steps.render.outputs.id }}
 
       - name: Postar no Threads (se THREADS_TOKEN existir)
-        if: steps.render.outputs.id != ''
+        if: steps.render.outputs.id != '' && steps.pub.outputs.repetido != 'true'
         continue-on-error: true
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
@@ -134,7 +108,7 @@ jobs:
         run: test -z "$THREADS_TOKEN" || python threads.py ${{ steps.render.outputs.id }}
 
       - name: Postar no Facebook (se FB_PAGE_TOKEN existir)
-        if: steps.render.outputs.id != ''
+        if: steps.render.outputs.id != '' && steps.pub.outputs.repetido != 'true'
         continue-on-error: true
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
