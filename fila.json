@@ -2296,6 +2296,69 @@
     ]
   },
   {
+    "id": "055",
+    "status": "pendente",
+    "palavra_chave": "PRESENTE",
+    "promessa": 12,
+    "legenda": "Presentes de Natal tech: 12 ideias de gadgets úteis pra presentear quem gosta de tecnologia 👇\n\nComenta \"PRESENTE\" que eu te mando o PDF com os 12 no direct.\n\n• Presente de Natal tecnologia\n• Gadgets úteis pra presentear\n• Fone, powerbank e smartwatch\n• Presente pra gamer\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda não comprou o presente de Natal.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#presentedenatal #natal #gadgets #tecnologia",
+    "rodape": "Comenta ==\"PRESENTE\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Ainda sem ideia de presente de Natal?\n\nGadget útil sempre agrada quem gosta de tecnologia.\n\nAqui estão 7 das 12 ideias:"
+      },
+      {
+        "titulo": "1/ Fone Bluetooth",
+        "texto": "Pra quem anda de ônibus ou faz academia. Com ANC é ainda melhor."
+      },
+      {
+        "titulo": "2/ Powerbank",
+        "texto": "Pra quem vive com o celular descarregando na rua."
+      },
+      {
+        "titulo": "3/ Smartwatch ou smartband",
+        "texto": "Passos, sono e notificação no pulso."
+      },
+      {
+        "titulo": "4/ Caixa de som Bluetooth",
+        "texto": "Pra festa e churrasco. Prefira com resistência à água."
+      },
+      {
+        "titulo": "5/ Carregador GaN",
+        "texto": "Pequeno, potente e carrega celular e notebook."
+      },
+      {
+        "titulo": "6/ Mouse e teclado sem fio",
+        "texto": "Pra quem trabalha ou estuda no PC."
+      },
+      {
+        "titulo": "7/ Controle",
+        "texto": "Pra quem joga no PC ou no celular."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Lâmpada inteligente",
+        "texto": "Muda de cor e liga pelo celular ou pela Alexa."
+      },
+      {
+        "titulo": "9/ SSD externo",
+        "texto": "Backup rápido e cabe no bolso."
+      },
+      {
+        "titulo": "10/ Leitor digital",
+        "texto": "Pra quem lê muito: bateria dura semanas."
+      },
+      {
+        "titulo": "11/ Suporte de celular e notebook",
+        "texto": "Barato e muda a rotina de quem trabalha em casa."
+      },
+      {
+        "titulo": "12/ Ofertas",
+        "texto": "No vigiatech.vercel.app eu reúno as promoções tech do dia."
+      }
+    ]
+  },
+  {
     "id": "032",
     "status": "pendente",
     "palavra_chave": "MONITOR",
@@ -2730,6 +2793,69 @@
       {
         "titulo": "12/ Proteção pra crianças",
         "texto": "O **1.1.1.3** da Cloudflare bloqueia malware e conteúdo adulto."
+      }
+    ]
+  },
+  {
+    "id": "070",
+    "status": "pendente",
+    "palavra_chave": "AMIGOSECRETO",
+    "promessa": 12,
+    "legenda": "Amigo secreto tech: 12 ideias de presente barato e útil pra quem gosta de tecnologia 👇\n\nComenta \"AMIGOSECRETO\" que eu te mando o PDF com os 12 no direct.\n\n• Amigo secreto barato\n• Presente tech útil\n• Acessórios de celular e PC\n• Ideias de presente de Natal\n\nSalva pra não esquecer e compartilha com aquele amigo que tirou alguém difícil no amigo secreto.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#amigosecreto #presentedenatal #gadgets #tecnologia",
+    "rodape": "Comenta ==\"AMIGOSECRETO\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Tirou alguém no amigo secreto e não sabe o que dar?\n\nAcessório tech barato agrada quase todo mundo.\n\nAqui estão 7 das 12 ideias:"
+      },
+      {
+        "titulo": "1/ Suporte de celular",
+        "texto": "Pra mesa ou pro carro. Barato e usado todo dia."
+      },
+      {
+        "titulo": "2/ Cabo bom",
+        "texto": "Cabo USB-C reforçado. Todo mundo tem um cabo quebrado em casa."
+      },
+      {
+        "titulo": "3/ Mousepad grande",
+        "texto": "Muda o visual da mesa de quem trabalha ou joga."
+      },
+      {
+        "titulo": "4/ Fita de LED",
+        "texto": "Deixa quarto e setup com outra cara."
+      },
+      {
+        "titulo": "5/ Capinha e película",
+        "texto": "Se você sabe o modelo do celular, acerta em cheio."
+      },
+      {
+        "titulo": "6/ Organizador de cabos",
+        "texto": "Pra quem tem a mesa bagunçada."
+      },
+      {
+        "titulo": "7/ Pendrive ou cartão de memória",
+        "texto": "Sempre útil."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Fone com fio bom",
+        "texto": "Pra quem não quer depender de bateria."
+      },
+      {
+        "titulo": "9/ Lâmpada inteligente",
+        "texto": "Muda de cor pelo celular."
+      },
+      {
+        "titulo": "10/ Ring light pequeno",
+        "texto": "Pra quem faz vídeo e chamada."
+      },
+      {
+        "titulo": "11/ Carregador veicular",
+        "texto": "Pra quem dirige muito."
+      },
+      {
+        "titulo": "12/ Ofertas",
+        "texto": "No vigiatech.vercel.app eu reúno ofertas tech atualizadas toda hora."
       }
     ]
   },
@@ -3176,6 +3302,47 @@
     }
   },
   {
+    "id": "079",
+    "status": "pendente",
+    "palavra_chave": "ACHADOS",
+    "legenda": "Achados tech de Natal mais vendidos: ofertas de celular, cabo, fone e PC atualizadas toda hora 👇\n\nComenta \"ACHADOS\" que eu te mando o link das ofertas no direct.\n\n• Presente de Natal barato\n• Ofertas da Shopee e do AliExpress\n• Acessórios de celular e PC\n• Promoções tech do dia\n\nSalva pra não esquecer e compartilha com aquele amigo que deixa o presente de Natal pra última hora.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#natal #promocao #ofertas #tecnologia",
+    "rodape": "Comenta ==\"ACHADOS\"== pra receber o link das ofertas.",
+    "slides": [
+      {
+        "texto": "Presente de Natal tech sem cair em oferta furada?\n\nEu separo os achados mais vendidos e com desconto.\n\nOlha como funciona:"
+      },
+      {
+        "titulo": "1/ Mais vendidos",
+        "texto": "Só entram produtos com muitas vendas e nota alta."
+      },
+      {
+        "titulo": "2/ Com desconto",
+        "texto": "Ranqueados por desconto, avaliação e preço."
+      },
+      {
+        "titulo": "3/ Atualiza toda hora",
+        "texto": "O preço e o desconto são atualizados o tempo todo."
+      },
+      {
+        "titulo": "4/ Direto na loja",
+        "texto": "A compra é feita na Shopee ou no AliExpress, sem pagar nada a mais."
+      },
+      {
+        "titulo": "5/ Confira o prazo",
+        "texto": "Antes de pagar, veja o prazo de entrega na página da loja."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui estão os achados tech com desconto, atualizados toda hora 👇",
+      "botoes": [
+        {
+          "url": "https://vigiatech.vercel.app/",
+          "botao": "Ver ofertas"
+        }
+      ]
+    }
+  },
+  {
     "id": "048",
     "status": "pendente",
     "palavra_chave": "GRAVAR",
@@ -3569,69 +3736,6 @@
       {
         "titulo": "12/ Estabilize",
         "texto": "Encoste o cotovelo no corpo ou numa parede. Menos tremida."
-      }
-    ]
-  },
-  {
-    "id": "055",
-    "status": "pendente",
-    "palavra_chave": "PRESENTE",
-    "promessa": 12,
-    "legenda": "Presentes de Natal tech: 12 ideias de gadgets úteis pra presentear quem gosta de tecnologia 👇\n\nComenta \"PRESENTE\" que eu te mando o PDF com os 12 no direct.\n\n• Presente de Natal tecnologia\n• Gadgets úteis pra presentear\n• Fone, powerbank e smartwatch\n• Presente pra gamer\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda não comprou o presente de Natal.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#presentedenatal #natal #gadgets #tecnologia",
-    "rodape": "Comenta ==\"PRESENTE\"== pra receber os 12 no PDF.",
-    "slides": [
-      {
-        "texto": "Ainda sem ideia de presente de Natal?\n\nGadget útil sempre agrada quem gosta de tecnologia.\n\nAqui estão 7 das 12 ideias:"
-      },
-      {
-        "titulo": "1/ Fone Bluetooth",
-        "texto": "Pra quem anda de ônibus ou faz academia. Com ANC é ainda melhor."
-      },
-      {
-        "titulo": "2/ Powerbank",
-        "texto": "Pra quem vive com o celular descarregando na rua."
-      },
-      {
-        "titulo": "3/ Smartwatch ou smartband",
-        "texto": "Passos, sono e notificação no pulso."
-      },
-      {
-        "titulo": "4/ Caixa de som Bluetooth",
-        "texto": "Pra festa e churrasco. Prefira com resistência à água."
-      },
-      {
-        "titulo": "5/ Carregador GaN",
-        "texto": "Pequeno, potente e carrega celular e notebook."
-      },
-      {
-        "titulo": "6/ Mouse e teclado sem fio",
-        "texto": "Pra quem trabalha ou estuda no PC."
-      },
-      {
-        "titulo": "7/ Controle",
-        "texto": "Pra quem joga no PC ou no celular."
-      }
-    ],
-    "pdf_extra": [
-      {
-        "titulo": "8/ Lâmpada inteligente",
-        "texto": "Muda de cor e liga pelo celular ou pela Alexa."
-      },
-      {
-        "titulo": "9/ SSD externo",
-        "texto": "Backup rápido e cabe no bolso."
-      },
-      {
-        "titulo": "10/ Leitor digital",
-        "texto": "Pra quem lê muito: bateria dura semanas."
-      },
-      {
-        "titulo": "11/ Suporte de celular e notebook",
-        "texto": "Barato e muda a rotina de quem trabalha em casa."
-      },
-      {
-        "titulo": "12/ Ofertas",
-        "texto": "No vigiatech.vercel.app eu reúno as promoções tech do dia."
       }
     ]
   },
@@ -4408,69 +4512,6 @@
     ]
   },
   {
-    "id": "070",
-    "status": "pendente",
-    "palavra_chave": "AMIGOSECRETO",
-    "promessa": 12,
-    "legenda": "Amigo secreto tech: 12 ideias de presente barato e útil pra quem gosta de tecnologia 👇\n\nComenta \"AMIGOSECRETO\" que eu te mando o PDF com os 12 no direct.\n\n• Amigo secreto barato\n• Presente tech útil\n• Acessórios de celular e PC\n• Ideias de presente de Natal\n\nSalva pra não esquecer e compartilha com aquele amigo que tirou alguém difícil no amigo secreto.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#amigosecreto #presentedenatal #gadgets #tecnologia",
-    "rodape": "Comenta ==\"AMIGOSECRETO\"== pra receber os 12 no PDF.",
-    "slides": [
-      {
-        "texto": "Tirou alguém no amigo secreto e não sabe o que dar?\n\nAcessório tech barato agrada quase todo mundo.\n\nAqui estão 7 das 12 ideias:"
-      },
-      {
-        "titulo": "1/ Suporte de celular",
-        "texto": "Pra mesa ou pro carro. Barato e usado todo dia."
-      },
-      {
-        "titulo": "2/ Cabo bom",
-        "texto": "Cabo USB-C reforçado. Todo mundo tem um cabo quebrado em casa."
-      },
-      {
-        "titulo": "3/ Mousepad grande",
-        "texto": "Muda o visual da mesa de quem trabalha ou joga."
-      },
-      {
-        "titulo": "4/ Fita de LED",
-        "texto": "Deixa quarto e setup com outra cara."
-      },
-      {
-        "titulo": "5/ Capinha e película",
-        "texto": "Se você sabe o modelo do celular, acerta em cheio."
-      },
-      {
-        "titulo": "6/ Organizador de cabos",
-        "texto": "Pra quem tem a mesa bagunçada."
-      },
-      {
-        "titulo": "7/ Pendrive ou cartão de memória",
-        "texto": "Sempre útil."
-      }
-    ],
-    "pdf_extra": [
-      {
-        "titulo": "8/ Fone com fio bom",
-        "texto": "Pra quem não quer depender de bateria."
-      },
-      {
-        "titulo": "9/ Lâmpada inteligente",
-        "texto": "Muda de cor pelo celular."
-      },
-      {
-        "titulo": "10/ Ring light pequeno",
-        "texto": "Pra quem faz vídeo e chamada."
-      },
-      {
-        "titulo": "11/ Carregador veicular",
-        "texto": "Pra quem dirige muito."
-      },
-      {
-        "titulo": "12/ Ofertas",
-        "texto": "No vigiatech.vercel.app eu reúno ofertas tech atualizadas toda hora."
-      }
-    ]
-  },
-  {
     "id": "071",
     "status": "pendente",
     "palavra_chave": "APPDATA",
@@ -4907,47 +4948,6 @@
         "texto": "Quase toda IA grátis limita o uso por dia. Alterne entre elas."
       }
     ]
-  },
-  {
-    "id": "079",
-    "status": "pendente",
-    "palavra_chave": "ACHADOS",
-    "legenda": "Achados tech de Natal mais vendidos: ofertas de celular, cabo, fone e PC atualizadas toda hora 👇\n\nComenta \"ACHADOS\" que eu te mando o link das ofertas no direct.\n\n• Presente de Natal barato\n• Ofertas da Shopee e do AliExpress\n• Acessórios de celular e PC\n• Promoções tech do dia\n\nSalva pra não esquecer e compartilha com aquele amigo que deixa o presente de Natal pra última hora.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#natal #promocao #ofertas #tecnologia",
-    "rodape": "Comenta ==\"ACHADOS\"== pra receber o link das ofertas.",
-    "slides": [
-      {
-        "texto": "Presente de Natal tech sem cair em oferta furada?\n\nEu separo os achados mais vendidos e com desconto.\n\nOlha como funciona:"
-      },
-      {
-        "titulo": "1/ Mais vendidos",
-        "texto": "Só entram produtos com muitas vendas e nota alta."
-      },
-      {
-        "titulo": "2/ Com desconto",
-        "texto": "Ranqueados por desconto, avaliação e preço."
-      },
-      {
-        "titulo": "3/ Atualiza toda hora",
-        "texto": "O preço e o desconto são atualizados o tempo todo."
-      },
-      {
-        "titulo": "4/ Direto na loja",
-        "texto": "A compra é feita na Shopee ou no AliExpress, sem pagar nada a mais."
-      },
-      {
-        "titulo": "5/ Confira o prazo",
-        "texto": "Antes de pagar, veja o prazo de entrega na página da loja."
-      }
-    ],
-    "link_dm": {
-      "texto": "Pronto, aqui estão os achados tech com desconto, atualizados toda hora 👇",
-      "botoes": [
-        {
-          "url": "https://vigiatech.vercel.app/",
-          "botao": "Ver ofertas"
-        }
-      ]
-    }
   },
   {
     "id": "080",
@@ -5449,6 +5449,47 @@
         "texto": "SSDs aguentam centenas de terabytes gravados. O risco é em uso contínuo por muito tempo."
       }
     ]
+  },
+  {
+    "id": "098",
+    "status": "pendente",
+    "palavra_chave": "MEGA",
+    "legenda": "Como apostar na Mega da Virada pelo celular no app Loterias CAIXA (rápido e fácil) 👇\n\nComenta \"MEGA\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Mega da Virada aposta online\n• App Loterias CAIXA\n• Apostar pelo celular\n\nSalva pra não esquecer e compartilha com aquele amigo que sempre esquece de apostar na Mega da Virada.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#megadavirada #loteria #caixa #celular",
+    "rodape": "Comenta ==\"MEGA\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Dá pra apostar na Mega da Virada sem sair de casa.\n\nDireto no celular, pelo app oficial.\n\nOlha como:"
+      },
+      {
+        "titulo": "1/ App oficial",
+        "texto": "Use o app **Loterias CAIXA** ou o site loteriasonline.caixa.gov.br."
+      },
+      {
+        "titulo": "2/ Maior de 18",
+        "texto": "Precisa ter 18 anos ou mais e fazer cadastro com CPF."
+      },
+      {
+        "titulo": "3/ Não acumula",
+        "texto": "Se ninguém acertar os 6, o prêmio é dividido entre quem acertar 5."
+      },
+      {
+        "titulo": "4/ Cuidado com golpe",
+        "texto": "Não aposte por link de WhatsApp nem por site que não seja o oficial."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro como fazer a aposta."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo de como apostar na Mega da Virada pelo celular 👇\n\nBoa sorte! 🍀",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/shorts/zyv89rvRvCs",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
   },
   {
     "id": "089",
@@ -5954,47 +5995,6 @@
         "texto": "Abra o Terminal pelo **Win + X**. Alguns programas pedem o modo administrador."
       }
     ]
-  },
-  {
-    "id": "098",
-    "status": "pendente",
-    "palavra_chave": "MEGA",
-    "legenda": "Como apostar na Mega da Virada pelo celular no app Loterias CAIXA (rápido e fácil) 👇\n\nComenta \"MEGA\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Mega da Virada aposta online\n• App Loterias CAIXA\n• Apostar pelo celular\n\nSalva pra não esquecer e compartilha com aquele amigo que sempre esquece de apostar na Mega da Virada.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#megadavirada #loteria #caixa #celular",
-    "rodape": "Comenta ==\"MEGA\"== pra receber o vídeo no direct.",
-    "slides": [
-      {
-        "texto": "Dá pra apostar na Mega da Virada sem sair de casa.\n\nDireto no celular, pelo app oficial.\n\nOlha como:"
-      },
-      {
-        "titulo": "1/ App oficial",
-        "texto": "Use o app **Loterias CAIXA** ou o site loteriasonline.caixa.gov.br."
-      },
-      {
-        "titulo": "2/ Maior de 18",
-        "texto": "Precisa ter 18 anos ou mais e fazer cadastro com CPF."
-      },
-      {
-        "titulo": "3/ Não acumula",
-        "texto": "Se ninguém acertar os 6, o prêmio é dividido entre quem acertar 5."
-      },
-      {
-        "titulo": "4/ Cuidado com golpe",
-        "texto": "Não aposte por link de WhatsApp nem por site que não seja o oficial."
-      },
-      {
-        "titulo": "5/ Passo a passo",
-        "texto": "No vídeo eu mostro como fazer a aposta."
-      }
-    ],
-    "link_dm": {
-      "texto": "Pronto, aqui está o vídeo de como apostar na Mega da Virada pelo celular 👇\n\nBoa sorte! 🍀",
-      "botoes": [
-        {
-          "url": "https://www.youtube.com/shorts/zyv89rvRvCs",
-          "botao": "Assistir vídeo"
-        }
-      ]
-    }
   },
   {
     "id": "099",
