@@ -62,11 +62,16 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     if sys.argv[1] == "--whoami":
-        if HOST == "graph.instagram.com":
-            print(chamar("GET", "me", fields="user_id,username"))
-        else:  # procura a conta do Instagram ligada ao token
-            print(chamar("GET", "me", fields="id,name"))
-            print(chamar("GET", "me/accounts", fields="name,instagram_business_account{id,username}"))
+        tok = os.environ["IG_ACCESS_TOKEN"]
+        print("prefixo do token:", tok[:4], "tamanho:", len(tok))
+        v = os.environ.get("GRAPH_VERSION", "v23.0")
+        testes = [("graph.instagram.com", "me", "user_id,username,account_type"),
+                  ("graph.facebook.com", "me", "id,name"),
+                  ("graph.facebook.com", "me/accounts", "name,instagram_business_account{id,username}"),
+                  ("graph.facebook.com", "me", "instagram_business_account{id,username}")]
+        for host, caminho, campos in testes:
+            r = requests.get(f"https://{host}/{v}/{caminho}", params={"fields": campos, "access_token": tok}, timeout=30)
+            print(host, caminho, "->", r.status_code, r.text[:400])
         return
 
     post_id = sys.argv[1]
