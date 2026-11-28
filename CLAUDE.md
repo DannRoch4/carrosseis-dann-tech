@@ -75,3 +75,16 @@ Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te
 - Nunca escrever token, app secret ou PAT em arquivo do repo, commit, log ou resposta. Só em GitHub Secrets / env da Vercel. Se o usuário colar um token no chat, avisar para gerar outro.
 - O repo é público (o Instagram baixa as imagens do raw do GitHub): nada privado aqui.
 - **Publicar, apagar post ou mandar DM manual só com confirmação explícita do usuário** para aquele post.
+
+## 9. Crescimento: meta 5k seguidores (SEO + engajamento)
+Toda decisão de conteúdo segue estas regras. Ordem de prioridade: compartilhamentos > salvamentos > comentários > curtidas (é o que o algoritmo mais empurra para não seguidores).
+- **Temas que crescem**: dor concreta + resultado rápido ("PC lento", "ganhar FPS", "internet caindo", "Windows 11 escondido", "IA pra resolver X", "gadget barato que faz Y"). Evitar notícia genérica. Repetir o formato do post que mais trouxe seguidores (ver insights).
+- **Gancho do slide 1**: dor ou número + promessa (ex.: "Seu PC está lento à toa"). Máx. 12 palavras na manchete. O slide 2 entrega valor já (nada de introdução).
+- **Carrossel**: 7–9 slides de conteúdo (mais tempo de tela = mais alcance). Palavra-chave de comentário em todo post (comentário = sinal forte + DM = conversa).
+- **Compartilhamento**: legenda e slide final sempre pedem "compartilha com aquele amigo que...", com o perfil de amigo específico do tema.
+- **SEO de busca**: palavra-chave na 1ª linha da legenda + nos slides + 1 hashtag. Termos que o público digita ("PC lento", "Windows 11", "FPS", "internet lenta"), não jargão.
+- **Mix semanal (3/dia)**: ~60% tutorial (lista com PDF), ~25% gadget/oferta com cupom DANNTECH300 (`link_dm`), ~15% IA/prompts. Nunca 2 posts seguidos do mesmo tema.
+- **Reels**: carrossel sozinho não leva a 5k. Cada Short do YouTube vira Reels no mesmo dia (o usuário posta; sugerir legenda com o mesmo padrão SEO + palavra-chave).
+- **Primeira hora**: avisar o usuário pra responder comentários na 1ª hora do post (o bot já responde a palavra-chave).
+- **Concorrentes/referência**: @fabianocarvalhojr, @xerifetech, @aloisio. Ver o que viralizou lá e adaptar ao nicho Windows/PC/Android (nunca copiar texto).
+- **Medir toda semana** (com `instagram_manage_insights`): alcance, salvamentos, compartilhamentos e seguidores por post; dobrar o que funciona, cortar o que não funciona; ajustar horários pelo pico dos seguidores.
