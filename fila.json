@@ -86,7 +86,7 @@
   },
   {
     "id": "002",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "OCULOS",
     "link_dm": {
       "texto": "Pronto, aqui está o link do óculos Vision Armor 👇\n\n🎟️ Usa o cupom DANNTECH300 na finalização da compra.\n\nE se quiser ver ele funcionando, o vídeo tá no segundo botão.",
@@ -127,6 +127,8 @@
         "texto": "O modelo é o **Vision Armor**.\n\nNa compra, usa o cupom:\n\n==DANNTECH300=="
       }
     ],
-    "layout": "terminal-verde"
+    "layout": "terminal-verde",
+    "media_id": "18032186444859890",
+    "postado_em": "2026-11-28T05:39:56+00:00"
   }
 ]
