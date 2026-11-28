@@ -23,6 +23,15 @@ def legenda(p):  # o bot de DM só existe no Instagram: mandar a pessoa pra lá
     return "\n\n".join(blocos)
 
 
+if sys.argv[1:] == ["check"]:  # testa o token sem publicar: gh workflow run facebook.yml -f ids=check
+    pg = requests.get(f"{API}/{PAGE}", params={"fields": "name", "access_token": TOK}, timeout=30).json()
+    dbg = requests.get(f"{API}/debug_token", params={"input_token": TOK, "access_token": TOK}, timeout=30).json().get("data", {})
+    exp = dbg.get("expires_at")
+    print("Página:", pg.get("name") or pg.get("error", {}).get("message"))
+    print("tipo:", dbg.get("type"), "| válido:", dbg.get("is_valid"), "| expira:", "nunca" if exp == 0 else exp)
+    print("permissões:", dbg.get("scopes"))
+    sys.exit(0 if pg.get("name") and dbg.get("is_valid") else 1)
+
 fila = {p["id"]: p for p in json.loads((ROOT / "fila.json").read_text(encoding="utf-8"))}
 for pid in sys.argv[1:]:
     fotos = []
