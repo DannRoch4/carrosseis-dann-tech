@@ -1,7 +1,7 @@
 # Graph Report - botato rede social  (2026-11-28)
 
 ## Corpus Check
-- 10 files · ~5,796 words
+- 10 files · ~7,142 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4a4ced12`
+- Built from commit: `9100c8e6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,17 +29,17 @@
 ## God Nodes (most connected - your core abstractions)
 1. `renderizar()` - 10 edges
 2. `Carrosséis @dann.tech: regras do projeto` - 9 edges
-3. `tratar_comentario()` - 8 edges
-4. `tratar_postback()` - 8 edges
-5. `tech_html()` - 8 edges
-6. `steps` - 8 edges
-7. `formatar()` - 7 edges
-8. `avatar_html()` - 7 edges
+3. `steps` - 8 edges
+4. `tratar_comentario()` - 8 edges
+5. `tratar_postback()` - 8 edges
+6. `tech_html()` - 8 edges
+7. `avatar_html()` - 7 edges
+8. `formatar()` - 7 edges
 9. `pdf_html()` - 7 edges
 10. `main()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `renderizar()` --calls--> `sys`  [EXTRACTED]
+- `main()` --calls--> `sys`  [EXTRACTED]
   render.py →   _Bridges community 1 → community 2_
 
 ## Import Cycles

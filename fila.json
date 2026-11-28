@@ -130,5 +130,250 @@
     "layout": "terminal-verde",
     "media_id": "18032186444859890",
     "postado_em": "2026-11-28T05:39:56+00:00"
+  },
+  {
+    "id": "003",
+    "status": "pendente",
+    "palavra_chave": "TURBO",
+    "promessa": 20,
+    "legenda": "Windows 11 mais rápido: 20 configurações que deixam o PC voando sem gastar nada 👇\n\nComenta \"TURBO\" que eu te mando o PDF com as 20 no direct.\n\n• Apps da inicialização\n• Modo de energia no máximo\n• Efeitos visuais desligados\n• Agendamento de GPU\n• Modo de Jogo e drivers em dia\n\nSalva pra não esquecer e compartilha com aquele amigo que reclama de PC lento.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #pclento #otimizacao #dicasdewindows #windows",
+    "rodape": "Comenta ==\"TURBO\"== pra receber as 20 no PDF.",
+    "slides": [
+      {
+        "texto": "Seu Windows 11 está lento à toa.\n\nSão configurações que já estão aí, só desligadas.\n\nAqui estão 8 das 20 que eu uso:"
+      },
+      {
+        "titulo": "1/ Corte apps da inicialização",
+        "texto": "**Configurações > Aplicativos > Inicialização**.\n\nDesliga tudo que não precisa abrir junto com o Windows."
+      },
+      {
+        "titulo": "2/ Modo de energia no máximo",
+        "texto": "**Sistema > Energia e bateria > Modo de energia**: Melhor desempenho."
+      },
+      {
+        "titulo": "3/ Tire os efeitos visuais",
+        "texto": "Pesquise **Ajustar a aparência e o desempenho do Windows** e marque **Ajustar para obter melhor desempenho**."
+      },
+      {
+        "titulo": "4/ Ative o Sensor de Armazenamento",
+        "texto": "**Sistema > Armazenamento**.\n\nEle apaga lixo e temporários sozinho."
+      },
+      {
+        "titulo": "5/ Apps em segundo plano",
+        "texto": "Em **Aplicativos instalados > Opções avançadas**, coloque **Nunca** nos apps que não precisam rodar escondidos."
+      },
+      {
+        "titulo": "6/ Agendamento de GPU",
+        "texto": "**Sistema > Tela > Elementos gráficos**: ative o agendamento de GPU acelerado por hardware."
+      },
+      {
+        "titulo": "7/ Modo de Jogo",
+        "texto": "**Jogos > Modo de Jogo**: ativado.\n\nO Windows prioriza o jogo aberto."
+      },
+      {
+        "titulo": "8/ Drivers em dia",
+        "texto": "**Windows Update > Opções avançadas > Atualizações opcionais**.\n\nDriver velho deixa o PC lento."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "9/ Sem transparência",
+        "texto": "**Personalização > Cores**: desative os efeitos de transparência."
+      },
+      {
+        "titulo": "10/ Sem dicas e sugestões",
+        "texto": "**Sistema > Notificações > Configurações adicionais**: desmarque as dicas do Windows."
+      },
+      {
+        "titulo": "11/ Limpe os temporários",
+        "texto": "**Sistema > Armazenamento > Arquivos temporários** e remova."
+      },
+      {
+        "titulo": "12/ Otimize as unidades",
+        "texto": "Abra **Desfragmentar e Otimizar Unidades**.\n\nNo SSD ele faz o TRIM, que é o certo."
+      },
+      {
+        "titulo": "13/ Remova o bloatware",
+        "texto": "**Aplicativos > Aplicativos instalados**: desinstale o que veio de fábrica e você não usa."
+      },
+      {
+        "titulo": "14/ Repare o sistema",
+        "texto": "No Terminal como administrador:\n\n**sfc /scannow**"
+      },
+      {
+        "titulo": "15/ Repare a imagem do Windows",
+        "texto": "Ainda como administrador:\n\n**DISM /Online /Cleanup-Image /RestoreHealth**"
+      },
+      {
+        "titulo": "16/ Pesquisa mais leve",
+        "texto": "**Privacidade e segurança > Pesquisando no Windows**: use o modo **Clássico**."
+      },
+      {
+        "titulo": "17/ Desempenho Máximo escondido",
+        "texto": "No Terminal:\n\n**powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61**\n\nDepois escolha o plano em Opções de Energia."
+      },
+      {
+        "titulo": "18/ Desligue a hibernação",
+        "texto": "Se não usa: **powercfg /h off** como administrador.\n\nLibera vários GB do disco."
+      },
+      {
+        "titulo": "19/ Teste a memória RAM",
+        "texto": "Pesquise **Diagnóstico de Memória do Windows** e reinicie pra testar."
+      },
+      {
+        "titulo": "20/ Reinicie de verdade",
+        "texto": "Desligar com a Inicialização rápida não limpa tudo.\n\n**Reiniciar** limpa. Faça isso pelo menos 1 vez por semana."
+      }
+    ]
+  },
+  {
+    "id": "004",
+    "status": "pendente",
+    "palavra_chave": "FPS",
+    "promessa": 14,
+    "legenda": "Painel de Controle NVIDIA: 14 ajustes pra ganhar FPS e diminuir input lag 👇\n\nComenta \"FPS\" que eu te mando o PDF com os 14 no direct.\n\n• Modo de baixa latência no Ultra\n• Energia em desempenho máximo\n• G-SYNC e Hz do monitor\n• Cache de shader maior\n• NVIDIA Reflex e DLSS\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no PC.\n\nMais dicas de PC gamer e NVIDIA no canal Dann Tech no YouTube.\n\n#nvidia #pcgamer #fps #geforce #dicasdepc",
+    "rodape": "Comenta ==\"FPS\"== pra receber os 14 no PDF.",
+    "slides": [
+      {
+        "texto": "Sua placa NVIDIA está entregando menos do que pode.\n\nO Painel de Controle tem ajustes que quase ninguém mexe.\n\nAqui estão 7 dos 14:"
+      },
+      {
+        "titulo": "1/ Baixa latência no Ultra",
+        "texto": "**Painel de Controle NVIDIA > Gerenciar configurações 3D > Modo de baixa latência**: Ultra."
+      },
+      {
+        "titulo": "2/ Energia no máximo",
+        "texto": "**Modo de gerenciamento de energia**: Preferir desempenho máximo."
+      },
+      {
+        "titulo": "3/ Hz do monitor",
+        "texto": "**Alterar resolução**: confira se a taxa de atualização está no máximo do seu monitor."
+      },
+      {
+        "titulo": "4/ G-SYNC ligado",
+        "texto": "**Configurar G-SYNC**: ative se o seu monitor for compatível.\n\nAcaba com o tearing."
+      },
+      {
+        "titulo": "5/ Texturas em desempenho",
+        "texto": "**Filtragem de texturas - Qualidade**: Alto desempenho."
+      },
+      {
+        "titulo": "6/ Cache de shader maior",
+        "texto": "**Tamanho do cache de sombreador**: 10 GB ou mais.\n\nMenos travadinhas ao carregar."
+      },
+      {
+        "titulo": "7/ NVIDIA Reflex no jogo",
+        "texto": "Nos jogos que têm, ative **Reflex: Ativado + Boost**."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ DLSS no jogo",
+        "texto": "Use **DLSS Qualidade** ou **Equilibrado**.\n\nMais FPS quase sem perder imagem."
+      },
+      {
+        "titulo": "9/ Driver pelo NVIDIA App",
+        "texto": "Atualize o driver pelo **NVIDIA App**.\n\nJogos novos ganham otimização no driver."
+      },
+      {
+        "titulo": "10/ Cor completa",
+        "texto": "**Alterar resolução > Usar configurações de cor NVIDIA**: Faixa dinâmica de saída **Completa**."
+      },
+      {
+        "titulo": "11/ Limite de FPS",
+        "texto": "**Taxa de quadros máxima**: 3 FPS abaixo dos Hz do monitor, se usa G-SYNC."
+      },
+      {
+        "titulo": "12/ Otimização em threads",
+        "texto": "**Otimização em threads**: Automático."
+      },
+      {
+        "titulo": "13/ FPS em segundo plano",
+        "texto": "**Taxa de quadros máxima em segundo plano**: 30.\n\nEconomiza GPU com o jogo minimizado."
+      },
+      {
+        "titulo": "14/ Overlay e gravação",
+        "texto": "**Alt + Z** abre o overlay do NVIDIA App.\n\nMostra FPS e grava os melhores momentos."
+      }
+    ]
+  },
+  {
+    "id": "005",
+    "status": "pendente",
+    "palavra_chave": "CHROME",
+    "promessa": 16,
+    "legenda": "Atalhos do Google Chrome: 16 truques de teclado pra navegar 2x mais rápido 👇\n\nComenta \"CHROME\" que eu te mando o PDF com os 16 no direct.\n\n• Reabrir aba fechada\n• Pular direto pra aba certa\n• Gerenciador de Tarefas do Chrome\n• Colar sem formatação\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com 50 abas abertas.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#googlechrome #atalhosdoteclado #produtividade #dicasdepc #chrome",
+    "rodape": "Comenta ==\"CHROME\"== pra receber os 16 no PDF.",
+    "slides": [
+      {
+        "texto": "Você usa o Chrome o dia inteiro e ainda faz tudo no mouse.\n\nCom esses atalhos você navega bem mais rápido.\n\nAqui estão 7 dos 16:"
+      },
+      {
+        "titulo": "1/ Ctrl + L",
+        "texto": "Vai direto pra barra de endereço."
+      },
+      {
+        "titulo": "2/ Ctrl + Shift + T",
+        "texto": "Reabre a aba que você fechou sem querer."
+      },
+      {
+        "titulo": "3/ Ctrl + 1 a 8",
+        "texto": "Pula direto pra aba daquela posição.\n\n**Ctrl + 9** vai pra última."
+      },
+      {
+        "titulo": "4/ Shift + Esc",
+        "texto": "Abre o Gerenciador de Tarefas do Chrome.\n\nMostra qual aba está pesando."
+      },
+      {
+        "titulo": "5/ Ctrl + Shift + V",
+        "texto": "Cola sem formatação."
+      },
+      {
+        "titulo": "6/ Ctrl + Enter",
+        "texto": "Digita só o nome do site e ele completa com **www** e **.com**."
+      },
+      {
+        "titulo": "7/ Ctrl + Shift + N",
+        "texto": "Abre uma janela anônima."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Ctrl + Tab",
+        "texto": "Vai pra próxima aba.\n\n**Ctrl + Shift + Tab** volta."
+      },
+      {
+        "titulo": "9/ Ctrl + W",
+        "texto": "Fecha a aba atual."
+      },
+      {
+        "titulo": "10/ Ctrl + H",
+        "texto": "Abre o histórico."
+      },
+      {
+        "titulo": "11/ Ctrl + J",
+        "texto": "Abre os downloads."
+      },
+      {
+        "titulo": "12/ Ctrl + D",
+        "texto": "Salva a página nos favoritos."
+      },
+      {
+        "titulo": "13/ Ctrl + Shift + B",
+        "texto": "Mostra ou esconde a barra de favoritos."
+      },
+      {
+        "titulo": "14/ Ctrl + Shift + Delete",
+        "texto": "Abre a limpeza de dados de navegação."
+      },
+      {
+        "titulo": "15/ Ctrl + 0",
+        "texto": "Volta o zoom pro tamanho normal."
+      },
+      {
+        "titulo": "16/ Espaço / Shift + Espaço",
+        "texto": "Rola a página pra baixo e pra cima."
+      }
+    ]
   }
 ]

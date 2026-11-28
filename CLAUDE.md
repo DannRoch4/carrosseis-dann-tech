@@ -60,7 +60,7 @@ Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te
 ## 6. Comandos
 - Preview local: `python render.py 003` → `saida/003/` (slides + PDF).
 - Teste sem postar: `python publish.py 003 --dry-run` (precisa de `IMAGE_BASE_URL`).
-- Postar agora: `gh workflow run postar.yml --repo DannRoch4/carrosseis-dann-tech` (posta o próximo `pendente`). Automático: todo dia 19h (Brasília), 1 por vez.
+- Postar agora: `gh workflow run postar.yml --repo DannRoch4/carrosseis-dann-tech` (posta o próximo `pendente`). Automático: 3 por dia, 07h, 12h e 21h (Brasília), 1 pendente por vez. Manter a fila com ≥ 3 pendentes por dia.
 - Conferir post: `gh run view <id> --repo DannRoch4/carrosseis-dann-tech --log | findstr Publicado`.
 - Logs do bot: `vercel logs dann-tech-dm-bot.vercel.app --since 10m` (filtrar).
 

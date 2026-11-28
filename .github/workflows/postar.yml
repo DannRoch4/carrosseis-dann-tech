@@ -2,7 +2,10 @@ name: Postar carrossel
 
 on:
   schedule:
-    - cron: "0 22 * * *" # todo dia 19h (Brasília, UTC-3)
+    # 3 por dia, horário de Brasília (UTC-3). O GitHub pode atrasar alguns minutos.
+    - cron: "0 10 * * *" # 07h
+    - cron: "0 15 * * *" # 12h
+    - cron: "0 0 * * *"  # 21h
   workflow_dispatch:
 
 permissions:
