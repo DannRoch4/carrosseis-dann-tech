@@ -46,8 +46,10 @@ def main():
     linhas.sort(reverse=True)
 
     hoje = date.today().isoformat()
+    seg = conta.get("followers_count") or 0
+    meta = next((m for m in (5000, 10000, 15000, 20000, 30000, 50000, 75000, 100000) if seg < m), 100000)
     out = [f"# Relatório {hoje} @{conta.get('username')}",
-           f"Seguidores: **{conta.get('followers_count')}** | Posts: {conta.get('media_count')} | Meta: 5000", "",
+           f"Seguidores: **{seg}** | Posts: {conta.get('media_count')} | Próxima meta: {meta} (faltam {max(meta - seg, 0)})", "",
            "Score = compart×3 + salv×2 + coment + seguidores×5. Maior primeiro.", "",
            "| score | data UTC | fila | modelo | alcance | views | curt | coment | salv | compart | seguiu | 1ª linha |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]

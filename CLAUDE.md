@@ -65,7 +65,7 @@ Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te
 - Conferir post: `gh run view <id> --repo DannRoch4/carrosseis-dann-tech --log | findstr Publicado`.
 - Logs do bot: `vercel logs dann-tech-dm-bot.vercel.app --since 10m` (filtrar).
 - **GitHub CLI (`gh`)**: necessário pros comandos acima (postar agora, conferir post, insights, logs de execução, configurar o repo). Em PC novo: instalar (`winget install GitHub.cli` ou o zip de github.com/cli/cli/releases) e rodar `gh auth login --web` (o usuário confirma o código em github.com/login/device). Sem `gh`, usar o site do GitHub. Neste PC (Administrador) as ferramentas estão em versão portátil, fora do PATH: `%LOCALAPPDATA%\gh-portable\bin\gh.exe` e `%LOCALAPPDATA%\node-portable\node-v22.11.0-win-x64` (node, npx, `vercel`, `ccusage`). O `dm-bot` já está ligado ao projeto da Vercel (`dm-bot/.vercel`, que não vai pro git); em outro PC: `vercel login` + `vercel link --yes --project dann-tech-dm-bot`.
-- Calendário: `calendario.html` (GitHub Pages: https://dannroch4.github.io/carrosseis-dann-tech/calendario.html) lê o `fila.json` do `main` e marca ✅ sozinho quando o workflow muda o status pra `postado`. Não precisa editar. Plano de crescimento: `PLANO-5K.md`.
+- Calendário: `calendario.html` (GitHub Pages: https://dannroch4.github.io/carrosseis-dann-tech/calendario.html) lê o `fila.json` do `main` e marca ✅ sozinho quando o workflow muda o status pra `postado`. Não precisa editar. Plano de crescimento: `PLANO-CRESCIMENTO.md` (metas 5k → 100k).
 
 ## 7. Arquivos e contas
 - `config.json`: nome, @, avatar (`assets/avatar.jpg`), cores, fonte, `slide_final`, `links_pdf` (YouTube, Insta, vigiatech, DT Boost; URL escondida no PDF).
@@ -79,7 +79,9 @@ Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te
 - O repo é público (o Instagram baixa as imagens do raw do GitHub): nada privado aqui.
 - **Publicar, apagar post ou mandar DM manual só com confirmação explícita do usuário** para aquele post.
 
-## 9. Crescimento: meta 5k seguidores (SEO + engajamento)
+## 9. Crescimento: metas 5k, 10k, 15k, 20k, 30k, 50k, 75k, 100k (SEO + engajamento)
+- Marcos, datas e o que muda em cada fase: `PLANO-CRESCIMENTO.md`. O relatório semanal mostra a próxima meta e quanto falta.
+- **Skills do projeto** (`.claude/skills/`, carregam sozinhas): `dna-dann-tech` (voz, em todo texto publicado), `cacador-de-virais` (análise do relatório), `fabrica-de-ganchos`, `roteirista-de-reels`, `estrategista-de-conteudo` (semana/fila).
 Toda decisão de conteúdo segue estas regras. Ordem de prioridade: compartilhamentos > salvamentos > comentários > curtidas (é o que o algoritmo mais empurra para não seguidores).
 - **Temas que crescem**: dor concreta + resultado rápido ("PC lento", "ganhar FPS", "internet caindo", "Windows 11 escondido", "IA pra resolver X", "gadget barato que faz Y"). Evitar notícia genérica. Repetir o formato do post que mais trouxe seguidores (ver insights).
 - **Gancho do slide 1**: dor ou número + promessa (ex.: "Seu PC está lento à toa"). Máx. 12 palavras na manchete. O slide 2 entrega valor já (nada de introdução).
