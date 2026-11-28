@@ -1,0 +1,33 @@
+name: Renovar token do Instagram
+
+# O token de longa duração vence em 60 dias. Renovar toda segunda mantém ele vivo.
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GH_TOKEN: ${{ secrets.GH_PAT }}
+      # Opcional: só se o bot de DM estiver na Vercel
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Renovar e salvar (GitHub + Vercel)
+        run: |
+          NOVO=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$TOKEN" | jq -r .access_token)
+          echo "::add-mask::$NOVO"
+          test -n "$NOVO" && test "$NOVO" != "null"
+          gh secret set IG_ACCESS_TOKEN --body "$NOVO" --repo "$GITHUB_REPOSITORY"
+          if [ -n "$VERCEL_TOKEN" ]; then
+            cd dm-bot
+            npx --yes vercel@latest env rm IG_ACCESS_TOKEN production --yes --token "$VERCEL_TOKEN" || true
+            printf "%s" "$NOVO" | npx --yes vercel@latest env add IG_ACCESS_TOKEN production --token "$VERCEL_TOKEN"
+            npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+          fi

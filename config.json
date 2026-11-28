@@ -1,0 +1,20 @@
+{
+  "nome": "Dann Tech",
+  "usuario": "dann.tech",
+  "avatar": "assets/avatar.jpg",
+  "verificado": false,
+  "bandeira_brasil": true,
+  "cor_fundo": "#FAF8F3",
+  "cor_texto": "#2B2B2B",
+  "cor_secundaria": "#6B6B6B",
+  "cor_destaque": "#E2572B",
+  "fonte": "Inter",
+  "tamanho_fonte": 46,
+  "links_pdf_titulo": "Curtiu? Tem muito mais aqui:",
+  "links_pdf": [
+    {"titulo": "Inscreva-se no canal Dann Tech", "descricao": "Tutoriais de Windows, NVIDIA e Android no YouTube", "url": "https://www.youtube.com/channel/UCDdaJ7XIoqfCI-aYctIG4Qw/?sub_confirmation=1", "cor": "#FF0033"},
+    {"titulo": "Segue no Instagram", "descricao": "Dica nova todo dia", "url": "https://www.instagram.com/dann.tech/", "cor": "#D62976"},
+    {"titulo": "Promoções tech do dia", "descricao": "Promoções de tecnologia atualizadas", "url": "https://vigiatech.vercel.app/", "cor": "#E2572B"},
+    {"titulo": "DT Boost: otimize o seu Windows", "descricao": "Programa pra deixar o PC mais rápido", "url": "https://dtboost.pages.dev/", "cor": "#2B6BE2"}
+  ]
+}

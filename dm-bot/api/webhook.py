@@ -1,0 +1,152 @@
+"""Bot de DM: comentou a palavra-chave -> recebe DM -> se seguir @, recebe o PDF.
+
+Fluxo:
+  1. Webhook "comments": comentário com a palavra-chave de um post da fila.json
+     -> responde o comentário em público e manda DM (private reply) com botão "Já sigo".
+  2. Webhook "messaging_postbacks": pessoa toca no botão
+     -> checa is_user_follow_business
+     -> segue: manda link do PDF | não segue: pede pra seguir e tocar de novo.
+
+Variáveis de ambiente (Vercel):
+  VERIFY_TOKEN      texto qualquer, igual ao configurado no painel da Meta
+  APP_SECRET        "Instagram app secret" do app na Meta (valida a assinatura)
+  IG_ACCESS_TOKEN   mesmo token usado no GitHub
+  IG_USER_ID        id da conta (python publish.py --whoami)
+  REPO_RAW_URL      https://raw.githubusercontent.com/USUARIO/REPO/main
+  PERFIL            dann.tech
+"""
+import hashlib
+import hmac
+import json
+import os
+import unicodedata
+import urllib.parse
+import urllib.request
+from http.server import BaseHTTPRequestHandler
+
+API = f"https://graph.instagram.com/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
+PERFIL = os.environ.get("PERFIL", "dann.tech")
+
+
+def _req(metodo: str, caminho: str, corpo: dict | None = None, params: dict | None = None) -> dict:
+    url = f"{API}/{caminho}"
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    dados = json.dumps(corpo).encode() if corpo is not None else None
+    r = urllib.request.Request(url, data=dados, method=metodo, headers={
+        "Authorization": f"Bearer {os.environ['IG_ACCESS_TOKEN']}",
+        "Content-Type": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(r, timeout=20) as resp:
+            return json.loads(resp.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        print("Erro API", caminho, e.read().decode(errors="replace"))
+        return {}
+
+
+def _normalizar(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return "".join(c for c in s.upper() if c.isalnum() or c.isspace())
+
+
+def _fila() -> list:
+    url = os.environ["REPO_RAW_URL"].rstrip("/") + "/fila.json"
+    with urllib.request.urlopen(url, timeout=15) as r:
+        return json.loads(r.read())
+
+
+def _post_por_id(post_id: str) -> dict | None:
+    return next((p for p in _fila() if p["id"] == post_id), None)
+
+
+def _pdf_url(post_id: str) -> str:
+    return f"{os.environ['REPO_RAW_URL'].rstrip('/')}/saida/{post_id}/{post_id}.pdf"
+
+
+def _enviar(destino: dict, mensagem: dict):
+    _req("POST", f"{os.environ['IG_USER_ID']}/messages", {"recipient": destino, "message": mensagem})
+
+
+def _botoes(texto: str, botoes: list) -> dict:
+    return {"attachment": {"type": "template", "payload": {
+        "template_type": "button", "text": texto, "buttons": botoes}}}
+
+
+def _botao_ja_sigo(post_id: str) -> dict:
+    return {"type": "postback", "title": "Já sigo, manda o PDF", "payload": f"PDF:{post_id}"}
+
+
+def tratar_comentario(v: dict):
+    autor = v.get("from", {})
+    if autor.get("id") == os.environ["IG_USER_ID"]:
+        return  # comentário meu
+    texto = _normalizar(v.get("text", ""))
+    media_id = v.get("media", {}).get("id")
+    for post in _fila():
+        chave = post.get("palavra_chave")
+        if not chave or post.get("media_id") != media_id:
+            continue
+        if _normalizar(chave) in texto.split() or _normalizar(chave) in texto:
+            _req("POST", f"{v['id']}/replies", {"message": "Te chamei no direct 📩"})
+            _enviar({"comment_id": v["id"]}, _botoes(
+                f"Opa! Aqui é o @{PERFIL} 👋\n\nO PDF completo é exclusivo pra quem me segue. "
+                "Toca no botão abaixo que eu confiro e te mando na hora.",
+                [_botao_ja_sigo(post["id"])]))
+            return
+
+
+def tratar_postback(evento: dict):
+    payload = (evento.get("postback") or {}).get("payload") \
+        or ((evento.get("message") or {}).get("quick_reply") or {}).get("payload", "")
+    if not payload.startswith("PDF:"):
+        return
+    post_id = payload[4:]
+    usuario = evento["sender"]["id"]
+    perfil = _req("GET", usuario, params={"fields": "username,is_user_follow_business"})
+    if perfil.get("is_user_follow_business"):
+        post = _post_por_id(post_id) or {}
+        _enviar({"id": usuario}, _botoes(
+            "Valeu por seguir! 🙌 Aqui está o seu PDF:",
+            [{"type": "web_url", "url": _pdf_url(post_id), "title": "Baixar PDF"}]))
+        print("PDF enviado", post_id, perfil.get("username"), post.get("palavra_chave"))
+    else:
+        _enviar({"id": usuario}, _botoes(
+            f"Ainda não te achei nos seguidores 👀\n\nSegue o @{PERFIL} e toca no botão de novo.",
+            [{"type": "web_url", "url": f"https://www.instagram.com/{PERFIL}/", "title": f"Seguir @{PERFIL}"},
+             _botao_ja_sigo(post_id)]))
+
+
+class handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        if q.get("hub.mode", [""])[0] == "subscribe" and \
+                hmac.compare_digest(q.get("hub.verify_token", [""])[0], os.environ.get("VERIFY_TOKEN", "")):
+            self._responder(200, q.get("hub.challenge", [""])[0])
+        else:
+            self._responder(403, "proibido")
+
+    def do_POST(self):
+        corpo = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        assinatura = self.headers.get("X-Hub-Signature-256", "")
+        esperado = "sha256=" + hmac.new(os.environ["APP_SECRET"].encode(), corpo, hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(assinatura, esperado):
+            return self._responder(401, "assinatura inválida")
+        try:
+            dados = json.loads(corpo)
+            for entrada in dados.get("entry", []):
+                for mudanca in entrada.get("changes", []):
+                    if mudanca.get("field") == "comments":
+                        tratar_comentario(mudanca.get("value", {}))
+                for evento in entrada.get("messaging", []):
+                    if not (evento.get("message") or {}).get("is_echo"):
+                        tratar_postback(evento)
+        except Exception as e:  # nunca devolver erro pra Meta, senão ela reenvia em loop
+            print("Falha ao processar:", repr(e))
+        self._responder(200, "ok")
+
+    def _responder(self, codigo: int, texto: str):
+        self.send_response(codigo)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(texto.encode())

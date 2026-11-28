@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+.vercel/
+graphify-out/cache/

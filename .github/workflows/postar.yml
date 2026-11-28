@@ -1,0 +1,56 @@
+name: Postar carrossel
+
+on:
+  schedule:
+    - cron: "0 22 * * *" # todo dia 19h (Brasília, UTC-3)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: postar
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Gerar slides do próximo pendente
+        id: render
+        run: python render.py --proximo
+
+      - name: Subir imagens pro repo (link público)
+        if: steps.render.outputs.id != ''
+        id: push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add saida
+          git diff --cached --quiet || git commit -m "slides ${{ steps.render.outputs.id }}"
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar no Instagram
+        if: steps.render.outputs.id != ''
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.push.outputs.sha }}
+        run: python publish.py ${{ steps.render.outputs.id }}
+
+      - name: Marcar como postado
+        if: steps.render.outputs.id != ''
+        run: |
+          git add fila.json
+          git diff --cached --quiet || git commit -m "postado ${{ steps.render.outputs.id }}"
+          git push

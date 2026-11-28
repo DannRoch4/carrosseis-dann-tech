@@ -1,0 +1,110 @@
+"""Publica um carrossel já gerado (saida/<id>/*.jpg) no Instagram via API oficial.
+
+Uso:
+  python publish.py 001              # publica e marca como "postado" na fila.json
+  python publish.py 001 --dry-run    # só mostra o que faria
+  python publish.py --whoami         # mostra o IG_USER_ID da conta do token
+
+Variáveis de ambiente:
+  IG_ACCESS_TOKEN   token do Instagram (Instagram API com login do Instagram)
+  IG_USER_ID        id da conta (descubra com --whoami)
+  IMAGE_BASE_URL    URL pública da raiz do repo, ex.:
+                    https://raw.githubusercontent.com/USUARIO/REPO/<commit>
+  GRAPH_VERSION     opcional, padrão v23.0
+"""
+import json
+import os
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parent
+API = f"https://graph.instagram.com/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
+
+
+def chamar(metodo: str, caminho: str, **params) -> dict:
+    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
+    r = requests.request(metodo, f"{API}/{caminho}", params=params if metodo == "GET" else None,
+                         data=params if metodo != "GET" else None, timeout=60)
+    dados = r.json()
+    if r.status_code >= 400 or "error" in dados:
+        sys.exit(f"Erro da API em {caminho}: {dados.get('error', dados)}")
+    return dados
+
+
+def esperar_pronto(container_id: str):
+    for _ in range(30):
+        status = chamar("GET", container_id, fields="status_code").get("status_code")
+        if status == "FINISHED":
+            return
+        if status in ("ERROR", "EXPIRED"):
+            sys.exit(f"Container {container_id} falhou: {status}")
+        time.sleep(5)
+    sys.exit(f"Container {container_id} não ficou pronto a tempo.")
+
+
+def esperar_url(url: str):
+    """O raw do GitHub pode demorar alguns segundos depois do push."""
+    for _ in range(12):
+        if requests.head(url, timeout=20).status_code == 200:
+            return
+        time.sleep(5)
+    sys.exit(f"Imagem não está pública: {url}")
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    if sys.argv[1] == "--whoami":
+        print(chamar("GET", "me", fields="user_id,username"))
+        return
+
+    post_id = sys.argv[1]
+    dry = "--dry-run" in sys.argv
+    fila_path = ROOT / "fila.json"
+    fila = json.loads(fila_path.read_text(encoding="utf-8"))
+    post = next((p for p in fila if p["id"] == post_id), None)
+    if post is None:
+        sys.exit(f"Post {post_id} não está na fila.json")
+    if post.get("status") == "postado":
+        sys.exit(f"Post {post_id} já foi postado (media_id {post.get('media_id')}). Nada feito.")
+
+    imagens = sorted((ROOT / "saida" / post_id).glob("*.jpg"))
+    if not imagens:
+        sys.exit(f"Sem imagens em saida/{post_id}. Rode: python render.py {post_id}")
+    base = os.environ["IMAGE_BASE_URL"].rstrip("/")
+    urls = [f"{base}/saida/{post_id}/{img.name}" for img in imagens]
+
+    if dry:
+        print("Legenda:\n" + post["legenda"] + "\n\nImagens:\n" + "\n".join(urls))
+        return
+
+    usuario = os.environ["IG_USER_ID"]
+    for u in urls:
+        esperar_url(u)
+
+    if len(urls) == 1:
+        cont = chamar("POST", f"{usuario}/media", image_url=urls[0], caption=post["legenda"])["id"]
+    else:
+        filhos = []
+        for u in urls:
+            c = chamar("POST", f"{usuario}/media", image_url=u, is_carousel_item="true")["id"]
+            esperar_pronto(c)
+            filhos.append(c)
+        cont = chamar("POST", f"{usuario}/media", media_type="CAROUSEL",
+                      children=",".join(filhos), caption=post["legenda"])["id"]
+    esperar_pronto(cont)
+    media_id = chamar("POST", f"{usuario}/media_publish", creation_id=cont)["id"]
+
+    post["status"] = "postado"
+    post["media_id"] = media_id
+    post["postado_em"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    fila_path.write_text(json.dumps(fila, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Publicado! media_id={media_id}")
+
+
+if __name__ == "__main__":
+    main()
