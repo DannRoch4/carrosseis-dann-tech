@@ -196,8 +196,10 @@ def tratar_postback(evento: dict):
                 "Pronto, aqui está! 📄 O PDF completo com todos os slides 👇",
                 [{"type": "web_url", "url": _pdf_url(post_id), "title": "Acessar agora"}]))
         _enviar({"id": usuario}, _botoes(
-            "Mais uma coisa: tem muito mais dica de Windows, PC e Android lá no meu canal do YouTube 🎬\n\n"
-            "Se inscreve lá também que me ajuda demais! 🙏",
+            "Valeu demais por me seguir aqui! 🙏\n\n"
+            "Se puder, me faz uma gentileza: se inscreve no meu canal do YouTube, o Dann Tech. "
+            "Lá tem muito mais dica de Windows, PC e Android 🎬\n\n"
+            "Obrigado pelo apoio, de verdade! 💙",
             [{"type": "web_url", "url": YOUTUBE_URL, "title": "Inscrever no YouTube"}]))
         print("PDF enviado", post_id, perfil.get("username"), post.get("palavra_chave"))
     else:
