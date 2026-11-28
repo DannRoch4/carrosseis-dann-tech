@@ -66,6 +66,25 @@ for d in range(14):
             if t: postados.append(t + timedelta(minutes=3)); fim = t + timedelta(minutes=3)
         n = sum(1 for t in postados if alvo - timedelta(minutes=30) <= t <= alvo + timedelta(hours=3))
         if n != 1: falhas.append(f"{alvo:%d/%m %Hh}: {n} posts")
+# Reels (reels.json): entrega aponta pra post do fila.json com a mesma palavra-chave
+rp = Path("reels.json")
+reels = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else []
+por_id = {p["id"]: p for p in f}
+for k, n in Counter(r["id"] for r in reels).items():
+    if n > 1: erros.append(f"reels: id repetido {k}")
+for r in reels:
+    if r["status"] != "pendente": continue
+    alvo = por_id.get(r.get("entrega", ""))
+    if not alvo: erros.append(f"{r['id']}: entrega {r.get('entrega')!r} não existe no fila.json"); continue
+    if r.get("palavra_chave") != alvo.get("palavra_chave"):
+        erros.append(f"{r['id']}: palavra_chave {r.get('palavra_chave')} ≠ {alvo.get('palavra_chave')} do post {alvo['id']}")
+    if f'"{r.get("palavra_chave")}"' not in r.get("legenda", ""): erros.append(f"{r['id']}: legenda sem a palavra-chave")
+    if len(r.get("legenda", "")) > 2200: erros.append(f"{r['id']}: legenda >2200")
+    if len(r.get("legenda", "").split("\n")[0]) > 125: avisos.append(f"{r['id']}: 1ª linha da legenda >125")
+rasc = sum(1 for r in reels if r["status"] == "rascunho")
+if rasc: avisos.append(f"reels: {rasc} Short(s) novo(s) em rascunho esperando texto")
+print(f"reels pendentes: {sum(1 for r in reels if r['status'] == 'pendente')}")
+
 print(f"pendentes: {len(pend)} | erros: {len(erros)} | avisos: {len(avisos)}")
 for e in erros: print("ERRO", e)
 for a in avisos: print("aviso", a)

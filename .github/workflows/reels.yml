@@ -1,0 +1,83 @@
+name: Postar Reels
+
+on:
+  schedule:
+    # 1 por dia às 18h de Brasília (21h UTC). Dispara 50 e 25 min antes e espera a hora exata,
+    # igual ao postar.yml. O 2º disparo vê que o dia já foi postado e só procura Shorts novos.
+    - cron: "10,35 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: reels
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install requests yt-dlp
+
+      - name: Procurar Shorts novos (viram rascunho)
+        continue-on-error: true
+        run: python reels.py novos
+
+      - name: Guardar vídeos que faltam na release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python reels.py baixar
+
+      - name: Esperar 18h de Brasília
+        id: hora
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import json, os, time
+          from datetime import datetime, timedelta, timezone
+          BRT = timezone(timedelta(hours=-3))
+          def sai(go):
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write(f"go={'true' if go else 'false'}\n")
+              raise SystemExit
+          if os.environ["EVENTO"] != "schedule":
+              sai(True)
+          agora = datetime.now(BRT)
+          alvo = agora.replace(hour=18, minute=0, second=0, microsecond=0)
+          espera = (alvo - agora).total_seconds()
+          if espera > 3600 or espera < -9000:
+              print("fora da janela das 18h"); sai(False)
+          reels = json.load(open("reels.json", encoding="utf-8"))
+          if any(r.get("postado_em") and datetime.fromisoformat(r["postado_em"]) >= alvo - timedelta(minutes=30) for r in reels):
+              print("Reels de hoje já foi postado"); sai(False)
+          if espera > 0:
+              print(f"esperando {espera/60:.0f} min"); time.sleep(espera)
+          sai(True)
+          PY
+
+      - name: Publicar Reels
+        if: steps.hora.outputs.go == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: python reels.py postar
+
+      - name: Salvar reels.json
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reels.json
+          git diff --cached --quiet && exit 0
+          git commit -m "reels: atualizado"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

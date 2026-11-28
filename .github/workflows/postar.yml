@@ -152,4 +152,6 @@ jobs:
           PY
           git add fila.json
           git diff --cached --quiet || git commit -m "postado ${{ steps.render.outputs.id }}"
-          git push
+          # o reels.yml também faz push no main: rebase antes pra não ser rejeitado
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

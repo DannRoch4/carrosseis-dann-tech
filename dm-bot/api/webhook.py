@@ -75,9 +75,15 @@ def _normalizar(s: str) -> str:
 
 
 def _fila() -> list:
-    url = os.environ["REPO_RAW_URL"].rstrip("/") + "/fila.json"
-    with urllib.request.urlopen(url, timeout=15) as r:
-        return json.loads(r.read())
+    base = os.environ["REPO_RAW_URL"].rstrip("/")
+    with urllib.request.urlopen(base + "/fila.json", timeout=15) as r:
+        posts = json.loads(r.read())
+    try:  # Reels (reels.json): entregam o mesmo que o post do fila.json em "entrega"
+        with urllib.request.urlopen(base + "/reels.json", timeout=15) as r:
+            posts += [x for x in json.loads(r.read()) if x.get("media_id")]
+    except Exception as e:
+        print("reels.json indisponível:", repr(e))
+    return posts
 
 
 def _post_por_id(post_id: str) -> dict | None:
@@ -116,6 +122,8 @@ def tratar_comentario(v: dict):
             continue
         if _normalizar(chave) in texto.split() or _normalizar(chave) in texto:
             _req("POST", f"{v['id']}/replies", {"message": "Te chamei no direct 📩"})
+            if post.get("entrega"):  # Reels: entrega o post do fila.json ligado a ele
+                post = _post_por_id(post["entrega"]) or post
             link = post.get("link_dm") or {}
             urls = [b.get("url", "") for b in (link.get("botoes") or [link])]
             oque = ("o vídeo" if any("youtu" in u for u in urls) else "o link") if link else "o PDF completo"
