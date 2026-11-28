@@ -131,6 +131,26 @@ def main():
     esperar_pronto(cont)
     media_id = chamar("POST", f"{usuario}/media_publish", creation_id=cont)["id"]
 
+    # Story divulgando o post (falha aqui não derruba o post)
+    story = ROOT / "saida" / post_id / "story" / "story.jpg"
+    if story.is_file():
+        try:
+            url = f"{base}/saida/{post_id}/story/story.jpg"
+            esperar_url(url)
+            tok = os.environ["IG_ACCESS_TOKEN"]
+            c = requests.post(f"{API}/{usuario}/media", data={"media_type": "STORIES", "image_url": url,
+                                                              "access_token": tok}, timeout=60).json()["id"]
+            for _ in range(20):
+                if requests.get(f"{API}/{c}", params={"fields": "status_code", "access_token": tok},
+                                timeout=30).json().get("status_code") == "FINISHED":
+                    break
+                time.sleep(5)
+            sid = requests.post(f"{API}/{usuario}/media_publish", data={"creation_id": c, "access_token": tok},
+                                timeout=60).json().get("id")
+            print(f"Story publicado: {sid}")
+        except Exception as e:
+            print("Story falhou (post ok):", repr(e))
+
     post["status"] = "postado"
     post["media_id"] = media_id
     post["postado_em"] = datetime.now(timezone.utc).isoformat(timespec="seconds")

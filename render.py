@@ -282,6 +282,22 @@ h3{{font-size:34px;font-weight:600;color:{cfg['cor_secundaria']};margin:34px 0 2
 </div><script>document.fonts.ready.then(()=>document.body.dataset.pronto='1')</script></body></html>"""
 
 
+def story_html(cfg: dict, capa: Path, kw: str) -> str:
+    """Story 1080x1920 que divulga o post novo (a API não aceita sticker de link)."""
+    ac = cfg["cor_destaque"] if cfg.get("base") == "tech" else "#22D3EE"
+    b64 = base64.b64encode(capa.read_bytes()).decode()
+    chamada = f'Comenta <b style="color:{ac}">"{html.escape(kw)}"</b> no post e recebe o PDF' if kw else "Corre lá ver 👆"
+    return f"""<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&display=block" rel="stylesheet">
+<style>*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#F8FAFC;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:56px;background:radial-gradient(circle at 50% 0%,{ac}44,transparent 55%),#060A13}}
+h1{{font-size:96px;font-weight:900;letter-spacing:-2px}} img{{width:860px;border-radius:36px;box-shadow:0 0 0 4px {ac},0 0 90px {ac}66}}
+p{{font-size:52px;font-weight:600;text-align:center;max-width:900px;line-height:1.3}}</style></head>
+<body><h1>NOVO POST 🔥</h1><img src="data:image/jpeg;base64,{b64}"><p>{chamada}</p>
+<script>document.fonts.ready.then(()=>document.body.dataset.pronto='1')</script></body></html>"""
+
+
 async def renderizar(post: dict, cfg: dict) -> list[Path]:
     cfg = tema(cfg, post)
     slides = post["slides"]
@@ -334,6 +350,13 @@ async def renderizar(post: dict, cfg: dict) -> list[Path]:
             destino = pasta / f"{len(arquivos) + 1:02d}.jpg"
             await pagina.screenshot(path=str(destino), type="jpeg", quality=92)
             arquivos.append(destino)
+        # Story (vertical) divulgando o post: saida/<id>/story/story.jpg
+        (pasta / "story").mkdir(exist_ok=True)
+        await pagina.set_viewport_size({"width": 1080, "height": 1920})
+        await pagina.set_content(story_html(cfg, arquivos[0], post.get("palavra_chave", "")), wait_until="networkidle")
+        await pagina.wait_for_selector("body[data-pronto='1']", timeout=15000)
+        await pagina.screenshot(path=str(pasta / "story" / "story.jpg"), type="jpeg", quality=90)
+        await pagina.set_viewport_size({"width": W, "height": H})
         # PDF (o que o bot de DM manda): slides + BÔNUS + slide final + página de links clicáveis
         ordem = arquivos[:len(slides)] + extras + arquivos[len(slides):]
         await pagina.set_content(pdf_html(cfg, ordem), wait_until="networkidle")
