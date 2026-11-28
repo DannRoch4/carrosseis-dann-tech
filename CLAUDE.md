@@ -1,61 +1,74 @@
-# Carrosséis @dann.tech: CLAUDE.md
+# Carrosséis @dann.tech: regras do projeto
 
-Pipeline grátis: `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub Actions posta via API oficial do Instagram → `dm-bot` manda PDF por DM a quem comenta a palavra-chave e segue o perfil.
+Este arquivo é carregado automaticamente em toda sessão do Claude Code aberta nesta pasta. **Seguir à risca.** Em conflito, as regras de segurança vencem; depois, as de economia de tokens.
 
-## Economia de tokens (obrigatório)
-- **caveman**: plugin já ativo via hook. Respostas curtas, em português com acentos.
-- **rtk**: já filtra a saída do shell via hook (`rtk hook claude`). Não prefixar comandos. Usar `rtk bypass <cmd>` só se a saída vier inútil. Para JSON grande: `rtk json fila.json --keys-only`.
-- Mapa do código: **graphify**. Antes de abrir arquivo, consultar `graphify-out/GRAPH_REPORT.md` ou `graphify query "<pergunta>"` / `graphify explain "<símbolo>"`. Após mudar código, rodar `graphify update .`.
-- **Criar carrossel = só editar `fila.json`.** Não ler `render.py`, `publish.py`, `dm-bot/` nem os workflows para isso.
-- Não abrir imagens de `saida/` sem o usuário pedir (cada imagem custa muitos tokens).
-- Não reler arquivo recém-editado.
+Pipeline (100% grátis): `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub Actions posta via API oficial do Instagram → `dm-bot` (Vercel) entrega PDF ou link por DM a quem comenta a palavra-chave **e segue** @dann.tech.
 
-## Formato de um carrossel (`fila.json`, array)
+## 1. Economia de tokens (obrigatório, sempre)
+- **caveman**: ativo via hook do plugin. Respostas curtas, diretas, em português com acentos. Sem saudação, sem recapitular, sem oferecer ajuda no fim.
+- **rtk**: já comprime a saída do shell via hook (`rtk hook claude`). Rodar comandos normalmente, sem prefixo. `rtk bypass <cmd>` só se a saída vier vazia, truncada ou ilegível. JSON grande: `rtk json fila.json --keys-only`.
+- **graphify** (mapa do código): antes de abrir qualquer arquivo de código, consultar `graphify-out/GRAPH_REPORT.md`, `graphify query "<pergunta>"` ou `graphify explain "<símbolo>"`. Abrir só o trecho necessário (`Read` com offset/limit). Depois de mudar código: `graphify update .` (não usa LLM).
+- **Criar carrossel = só editar `fila.json`.** Não ler `render.py`, `publish.py`, `dm-bot/`, workflows nem `SETUP.md` para isso.
+- Não abrir imagens de `saida/` nem prints sem necessidade: cada imagem custa muitos tokens. Conferir visual só do slide que mudou de layout.
+- Não reler arquivo recém-editado. Agrupar comandos relacionados numa chamada só.
+- Logs da Vercel: filtrar (só POST / "Erro" / "PDF enviado"); nunca despejar o log inteiro.
+
+## 2. Formato de um carrossel (`fila.json`, array)
 ```json
-{"id":"002","status":"pendente","palavra_chave":"PALAVRA",
- "legenda":"Comenta \"PALAVRA\" e eu te mando no direct.\n\n...\n\n#tag",
+{"id":"003","status":"pendente","palavra_chave":"PALAVRA",
+ "legenda":"...(ver seção 4)...",
  "rodape":"Comenta ==\"PALAVRA\"== pra receber o PDF completo.",
- "slides":[{"texto":"gancho..."},{"titulo":"1/ ...","texto":"..."}]}
+ "slides":[{"texto":"gancho..."},{"titulo":"1/ ...","texto":"..."}],
+ "link_dm":{"url":"https://...","botao":"Assistir vídeo","texto":"Pronto, aqui está 👇\n\n🎟️ Cupom X"}}
 ```
-- `id` sequencial com 3 dígitos. `status`: `pendente` | `postado` (o workflow preenche `media_id` e `postado_em`; nunca editar à mão).
-- 1 a 9 slides de conteúdo. Slide 1 sem `rodape` (automático). Slides 2+ recebem o `rodape`.
-- **Último slide é automático** (`config.json` → `slide_final` + `links_pdf[].texto_slide`): pede pra seguir e compartilhar + YouTube Dann Tech, vigiatech (promoções) e DT Boost (programa Windows). Nunca escrever esse slide no `fila.json`.
-- PDF (enviado pelo bot de DM) = todos os slides + página de links clicáveis com URL escondida.
-- Para entregar um link (ex.: vídeo do YouTube) no lugar do PDF: `"link_dm":{"url":"...","botao":"Assistir vídeo","texto":"Pronto... cupom X"}` (botão ≤ 20 caracteres).
+- `id`: sequencial, 3 dígitos. `status`: `pendente` | `postado`. `media_id` e `postado_em` são preenchidos pelo workflow: **nunca editar à mão**.
+- `palavra_chave`: uma palavra, sem acento, em maiúsculas (o bot ignora acento e caixa).
+- **1 a 9 slides de conteúdo.** Slide 1 sem rodapé (automático); slides 2+ recebem o `rodape`.
+- **Último slide é automático** (`config.json` → `slide_final` + `links_pdf[].texto_slide`): pede pra seguir e compartilhar + YouTube Dann Tech, vigiatech (promoções) e DT Boost (programa do Windows). Nunca escrever esse slide no `fila.json`.
+- Entrega por DM: sem `link_dm` → PDF (todos os slides + página de links clicáveis com URL escondida). Com `link_dm` → botão com o link (ex.: vídeo do YouTube); `botao` ≤ 20 caracteres.
 - Marcação: linha em branco = parágrafo; `**negrito**`; `==destaque laranja==`.
-- Fonte encolhe sozinha se o texto não couber, mas manter ≤ 280 caracteres por slide.
+- Máximo ~280 caracteres por slide (a fonte encolhe sozinha, mas texto curto retém mais).
 
-## Estilo do texto (referência: carrosséis "estilo post do X")
-- Slide 1: gancho curto e direto, 2–4 frases curtas, termina com `Aqui estão os N ...:`.
+## 3. Texto dos slides
+- Layout atual: "post do X" (fundo creme, avatar + nome + @, texto puro). Outros modelos (perfis @fabianocarvalhojr e @xerifetech) serão adicionados como `"layout"` por post; até lá, só este.
+- Slide 1: gancho curto, 2–4 frases, termina com `Aqui estão os N ...:` ou `Olha o que ele faz:`.
 - Slides 2+: `titulo` = `N/ Ação curta`; `texto` = 1–3 frases práticas.
 - Tom: 2ª pessoa, informal ("pra", "você"), sem emoji nos slides.
-- Nicho: Windows, NVIDIA, Android, PC, IA. Fatos técnicos precisam estar corretos.
+- Nicho: Windows, NVIDIA, Android, PC, IA, gadgets. **Fato técnico tem que estar certo.** Produto/review: só afirmar o que o usuário ou a fonte confirmou (preço, loja, specs); na dúvida, perguntar ou omitir.
+- Cupom do canal: `DANNTECH300` (usar quando o post for de produto/oferta).
 
-## Legenda com SEO de Instagram (obrigatório)
+## 4. Legenda com SEO de Instagram (obrigatório)
 O Instagram indexa a legenda na busca: escrever pra quem pesquisa, não só pra quem segue.
-1. **1ª linha (≤125 caracteres, aparece antes do "mais")**: palavra-chave de busca + benefício + curiosidade. Ex.: `Atalhos do Windows que economizam horas: 5 truques que quase ninguém conhece 👇`.
-2. **2º parágrafo**: CTA da palavra-chave → `Comenta "PALAVRA" que eu te mando o PDF completo no direct.`
-3. **Resumo em lista** (1 linha por item, com termos que as pessoas buscam: "Windows 11", "PC lento", "NVIDIA", "Android"…).
-4. **CTA de salvar + compartilhar**: `Salva pra não esquecer e compartilha com aquele amigo que...`.
-5. **Linha do canal**: `Mais dicas de Windows, PC e Android no canal Dann Tech no YouTube.`
-6. **3–5 hashtags** no fim, de nicho e em português (ex.: `#windows #windows11 #dicasdewindows`). Nada de hashtag genérica (#viral, #fyp) nem mais de 5.
-- Palavra-chave principal aparece na 1ª linha, no resumo e em 1 hashtag. Sem enrolação; frases curtas.
-- Gancho do slide 1 e 1ª linha da legenda prometem a mesma coisa (coerência = retenção).
+1. **1ª linha (≤125 caracteres, antes do "mais")**: palavra-chave de busca + benefício + curiosidade. Ex.: `Atalhos do Windows que economizam horas: 5 truques que quase ninguém conhece 👇`.
+2. **CTA da palavra-chave**: `Comenta "PALAVRA" que eu te mando o PDF completo no direct.` (ou "o vídeo completo + cupom").
+3. **Resumo em lista**, 1 linha por item, com termos que as pessoas buscam ("Windows 11", "PC lento", "NVIDIA", "Android", nome do produto).
+4. **Salvar + compartilhar**: `Salva pra não esquecer e compartilha com aquele amigo que...`.
+5. **Canal**: `Mais dicas de Windows, PC e Android no canal Dann Tech no YouTube.`
+6. **3–5 hashtags** de nicho, em português. Proibido #viral, #fyp, #explore e mais de 5.
+- Palavra-chave principal na 1ª linha, no resumo e em 1 hashtag. Gancho do slide 1 e 1ª linha da legenda prometem a mesma coisa.
 
-## Comandos
-- Gerar preview local: `python render.py 002` → `saida/002/`.
-- Testar publicação sem postar: `python publish.py 002 --dry-run` (precisa de `IMAGE_BASE_URL`).
-- Postar agora: GitHub → Actions → "Postar carrossel" → Run workflow. Automático todo dia 19h (Brasília), 1 pendente por vez.
+## 5. Bot de DM (`dm-bot/api/webhook.py`)
+Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te chamei no direct 📩" → DM com resposta rápida **Me envie** → checa `is_user_follow_business` → segue: botão com PDF/link | não segue: pede pra tocar no nome no topo da conversa, seguir e tocar em **Seguindo** (checa de novo).
+- Para quem não segue, o Instagram bloqueia botão/template ("só poderá enviar mídia se essa pessoa seguir você"): usar só texto + `quick_replies`. Link no texto abre o navegador, não o app.
+- Não existe API para fazer alguém seguir. Não tentar.
+- O bot lê o `fila.json` do GitHub (`main`) a cada evento: post novo funciona sem redeploy. Mudou o código do bot → `cd dm-bot && vercel deploy --prod --yes`.
+- A conta precisa estar inscrita: `subscribed_apps` com `comments,messages,messaging_postbacks` (já feito).
 
-## Arquivos
-- `config.json`: nome, @, avatar (`assets/avatar.jpg`), cores, fonte, `links_pdf` (botões da última página do PDF: YouTube, Insta, vigiatech, DT Boost).
-- `render.py`: HTML + Playwright → JPEG + PDF.
-- `publish.py`: Graph API via `graph.facebook.com` (login unificado, token de usuário do sistema, não expira; precisa `IG_USER_ID`), carrossel até 10 imagens.
-- `.github/workflows/postar.yml`: cron diário. `descobrir-id.yml`: mostra o IG_USER_ID. `renovar-token.yml`: só manual (token atual não expira).
-- `dm-bot/api/webhook.py` (+ `pyproject.toml` com entrypoint): webhook em https://dann-tech-dm-bot.vercel.app/api/webhook (comentário → DM com botão → checa `is_user_follow_business` → link do PDF).
-- `SETUP.md`: passo a passo de configuração (só ler se o usuário pedir ajuda no setup).
+## 6. Comandos
+- Preview local: `python render.py 003` → `saida/003/` (slides + PDF).
+- Teste sem postar: `python publish.py 003 --dry-run` (precisa de `IMAGE_BASE_URL`).
+- Postar agora: `gh workflow run postar.yml --repo DannRoch4/carrosseis-dann-tech` (posta o próximo `pendente`). Automático: todo dia 19h (Brasília), 1 por vez.
+- Conferir post: `gh run view <id> --repo DannRoch4/carrosseis-dann-tech --log | findstr Publicado`.
+- Logs do bot: `vercel logs dann-tech-dm-bot.vercel.app --since 10m` (filtrar).
 
-## Regras de segurança
-- Nunca escrever token, app secret ou PAT em arquivo do repo. Só em GitHub Secrets / env da Vercel.
+## 7. Arquivos e contas
+- `config.json`: nome, @, avatar (`assets/avatar.jpg`), cores, fonte, `slide_final`, `links_pdf` (YouTube, Insta, vigiatech, DT Boost; URL escondida no PDF).
+- `render.py`: HTML + Playwright → JPEG + PDF. `publish.py`: Graph API (`graph.facebook.com`, login unificado, token de usuário do sistema que não expira).
+- Workflows: `postar.yml` (cron diário), `descobrir-id.yml` (diagnóstico do token), `renovar-token.yml` (só manual).
+- Repo: https://github.com/DannRoch4/carrosseis-dann-tech (público). Bot: https://dann-tech-dm-bot.vercel.app/api/webhook. App Meta: 1161343639591926. IG_USER_ID: 17841448800615663.
+- `SETUP.md`: configuração e histórico (ler só se o assunto for setup/credenciais).
+
+## 8. Segurança (inegociável)
+- Nunca escrever token, app secret ou PAT em arquivo do repo, commit, log ou resposta. Só em GitHub Secrets / env da Vercel. Se o usuário colar um token no chat, avisar para gerar outro.
 - O repo é público (o Instagram baixa as imagens do raw do GitHub): nada privado aqui.
-- Nunca publicar, apagar post ou mandar DM manualmente sem o usuário confirmar.
+- **Publicar, apagar post ou mandar DM manual só com confirmação explícita do usuário** para aquele post.

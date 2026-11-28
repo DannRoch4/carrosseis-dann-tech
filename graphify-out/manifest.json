@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "dm-bot/api/webhook.py": {
-    "mtime": 1795842724.070983,
-    "seen": 1795842869.396537,
-    "ast_hash": "a77ffcaca3be0de2d561f255b8d43f12",
+    "mtime": 1795843603.6135614,
+    "seen": 1795843797.9156823,
+    "ast_hash": "fdda65beaa9b5c5ca2bc0dc685b90675",
     "semantic_hash": ""
   },
   "fila.json": {
-    "mtime": 1795842849.3256972,
-    "seen": 1795842869.396543,
-    "ast_hash": "ab918e7f6e08524d35020f41d02a94a9",
+    "mtime": 1795843760.1601186,
+    "seen": 1795843797.9156866,
+    "ast_hash": "dd0471e93d4f9a47171a4f953c90b2c4",
     "semantic_hash": ""
   },
   "publish.py": {
@@ -36,15 +36,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795842867.4329176,
-    "seen": 1795842869.3965483,
-    "ast_hash": "b2c719990325ffa825e7ff879c71449f",
+    "mtime": 1795843796.104754,
+    "seen": 1795843797.9156914,
+    "ast_hash": "c9c66f2edb0f3fb83d98306aa4c4610f",
     "semantic_hash": ""
   },
   "SETUP.md": {
-    "mtime": 1795838839.323242,
-    "seen": 1795838840.7685559,
-    "ast_hash": "1ff8e0223c5130df1eb818396d0b5c81",
+    "mtime": 1795843482.0408247,
+    "seen": 1795843797.9156926,
+    "ast_hash": "0d3bcc668d944d3ec55925300b209d37",
     "semantic_hash": ""
   },
   "requirements.txt": {
@@ -54,45 +54,45 @@
     "semantic_hash": ""
   },
   "saida/001/001.pdf": {
-    "mtime": 1795842854.8670304,
-    "seen": 1795842869.3965564,
-    "ast_hash": "b9a8ea50f771342a3d897fdbf451210b",
+    "mtime": 1795843101.6026495,
+    "seen": 1795843797.9156954,
+    "ast_hash": "ce5438174777b0965199cfaef95548e0",
     "semantic_hash": ""
   },
   "saida/001/01.jpg": {
-    "mtime": 1795842850.849786,
-    "seen": 1795842869.3965619,
-    "ast_hash": "f0a729ab8e00849727864b8e8cf9e77f",
+    "mtime": 1795843101.6036494,
+    "seen": 1795843797.9157004,
+    "ast_hash": "0e4d0441395ac167fa084da20f50d40e",
     "semantic_hash": ""
   },
   "saida/001/02.jpg": {
-    "mtime": 1795842851.396822,
-    "seen": 1795842869.396565,
-    "ast_hash": "0cfa1c43c68df7122e5fe745a4928d89",
+    "mtime": 1795843101.605156,
+    "seen": 1795843797.915702,
+    "ast_hash": "42e30047ccc1674eb9ec2a08ac12710e",
     "semantic_hash": ""
   },
   "saida/001/03.jpg": {
-    "mtime": 1795842851.9341693,
-    "seen": 1795842869.3965673,
-    "ast_hash": "ccc21610b90b5ea872ea2e050e0a3202",
+    "mtime": 1795843101.6061583,
+    "seen": 1795843797.915703,
+    "ast_hash": "0157f7c29ef1e322a7950263f33a338c",
     "semantic_hash": ""
   },
   "saida/001/04.jpg": {
-    "mtime": 1795842852.475399,
-    "seen": 1795842869.3965695,
-    "ast_hash": "930f766355723c5edfd31e2de058ac7f",
+    "mtime": 1795843101.6071625,
+    "seen": 1795843797.9157043,
+    "ast_hash": "a214d0ac9bbaa0ef4c5ccaeca511f3d5",
     "semantic_hash": ""
   },
   "saida/001/05.jpg": {
-    "mtime": 1795842853.0090563,
-    "seen": 1795842869.396572,
-    "ast_hash": "3c137ff4fe9124c0bed4596600c946aa",
+    "mtime": 1795843101.6081638,
+    "seen": 1795843797.9157057,
+    "ast_hash": "a39ec15620af74ed81967f0e255ceeb5",
     "semantic_hash": ""
   },
   "saida/001/06.jpg": {
-    "mtime": 1795842853.542642,
-    "seen": 1795842869.3965747,
-    "ast_hash": "d3ba8e5bbbe8e29aff82d2ae6cee8c1b",
+    "mtime": 1795843101.6101627,
+    "seen": 1795843797.9157069,
+    "ast_hash": "618aafaa885a135e51128288fe48f4c5",
     "semantic_hash": ""
   },
   "assets/avatar.jpg": {
@@ -114,9 +114,51 @@
     "semantic_hash": ""
   },
   "saida/001/07.jpg": {
-    "mtime": 1795842854.0943866,
-    "seen": 1795842869.3965771,
-    "ast_hash": "f9673de7d9cb38e4a9b0c90e61fbe651",
+    "mtime": 1795843101.617202,
+    "seen": 1795843797.9157078,
+    "ast_hash": "bcae53b3da0244cea15dbb1154a716bf",
+    "semantic_hash": ""
+  },
+  "saida/002/002.pdf": {
+    "mtime": 1795843760.170159,
+    "seen": 1795843797.9156969,
+    "ast_hash": "712d25008a651b3f98e137df99b596ff",
+    "semantic_hash": ""
+  },
+  "saida/002/01.jpg": {
+    "mtime": 1795843760.177215,
+    "seen": 1795843797.9157093,
+    "ast_hash": "52ebed4d6d1c266a084e72cb1e38238a",
+    "semantic_hash": ""
+  },
+  "saida/002/02.jpg": {
+    "mtime": 1795843760.1842132,
+    "seen": 1795843797.9157112,
+    "ast_hash": "210ccd26367577041c06ad541b8637a9",
+    "semantic_hash": ""
+  },
+  "saida/002/03.jpg": {
+    "mtime": 1795843760.1892133,
+    "seen": 1795843797.9157126,
+    "ast_hash": "8e9b074ad251ca6c7943b01819c92a37",
+    "semantic_hash": ""
+  },
+  "saida/002/04.jpg": {
+    "mtime": 1795843760.1962702,
+    "seen": 1795843797.9157138,
+    "ast_hash": "136f9fc71a9cdaeb4a9b10d607bd3a74",
+    "semantic_hash": ""
+  },
+  "saida/002/05.jpg": {
+    "mtime": 1795843760.2022698,
+    "seen": 1795843797.9157147,
+    "ast_hash": "07912e2365b427cf068dbb243532e3ef",
+    "semantic_hash": ""
+  },
+  "saida/002/06.jpg": {
+    "mtime": 1795843760.2032714,
+    "seen": 1795843797.9157162,
+    "ast_hash": "bcae53b3da0244cea15dbb1154a716bf",
     "semantic_hash": ""
   }
 }
