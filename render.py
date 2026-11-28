@@ -61,7 +61,9 @@ def imagem_html(slide: dict) -> str:
     if not slide.get("imagem") or not caminho.is_file():
         return ""
     mime = "image/png" if caminho.suffix.lower() == ".png" else "image/jpeg"
-    return f'<img class="foto" src="data:{mime};base64,{base64.b64encode(caminho.read_bytes()).decode()}">'
+    foco = html.escape(slide.get("foco", "center"), quote=True)  # ex.: "center 80%" mostra mais a parte de baixo
+    return (f'<img class="foto" style="object-position:{foco}" '
+            f'src="data:{mime};base64,{base64.b64encode(caminho.read_bytes()).decode()}">')
 
 
 def tech_html(cfg: dict, slide: dict, i: int, total: int, rodape: str | None) -> str:

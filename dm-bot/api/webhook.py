@@ -131,9 +131,10 @@ def tratar_postback(evento: dict):
         post = _post_por_id(post_id) or {}
         link = post.get("link_dm")  # entrega um link (ex.: vídeo) no lugar do PDF
         if link:
+            botoes = link.get("botoes") or [{"url": link["url"], "botao": link.get("botao", "Acessar agora")}]
             _enviar({"id": usuario}, _botoes(
                 link.get("texto", "Pronto, aqui está! 👇"),
-                [{"type": "web_url", "url": link["url"], "title": link.get("botao", "Acessar agora")[:20]}]))
+                [{"type": "web_url", "url": b["url"], "title": b.get("botao", "Acessar agora")[:20]} for b in botoes[:3]]))
         else:
             _enviar({"id": usuario}, _botoes(
                 "Pronto, aqui está! 📄 O PDF completo com todos os slides 👇",

@@ -1,17 +1,17 @@
 # Graph Report - botato rede social  (2026-11-28)
 
 ## Corpus Check
-- 10 files · ~5,699 words
+- 10 files · ~5,796 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 128 nodes · 193 edges · 9 communities (8 shown, 1 thin omitted)
+- 128 nodes · 194 edges · 9 communities (8 shown, 1 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2c2c2900`
+- Built from commit: `4a4ced12`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,9 +29,9 @@
 ## God Nodes (most connected - your core abstractions)
 1. `renderizar()` - 10 edges
 2. `Carrosséis @dann.tech: regras do projeto` - 9 edges
-3. `tech_html()` - 8 edges
-4. `tratar_comentario()` - 8 edges
-5. `tratar_postback()` - 8 edges
+3. `tratar_comentario()` - 8 edges
+4. `tratar_postback()` - 8 edges
+5. `tech_html()` - 8 edges
 6. `steps` - 8 edges
 7. `formatar()` - 7 edges
 8. `avatar_html()` - 7 edges
@@ -52,7 +52,7 @@ Cohesion: 0.12
 Nodes (13): _botoes(), _enviar(), _fila(), handler, _limpar_token(), _meu_id(), _normalizar(), _pdf_url() (+5 more)
 
 ### Community 1 - "render.py"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (10): avatar_html(), final_html(), formatar(), imagem_html(), main(), pdf_html(), renderizar(), slide_html() (+2 more)
 
 ### Community 2 - "publish.py"

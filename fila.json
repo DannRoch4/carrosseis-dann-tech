@@ -89,32 +89,44 @@
     "status": "pendente",
     "palavra_chave": "OCULOS",
     "link_dm": {
-      "url": "https://www.youtube.com/shorts/di8D9eE2V6A",
-      "botao": "Assistir vídeo",
-      "texto": "Pronto, aqui está o vídeo completo do óculos 👇\n\n🎟️ Na compra, usa o cupom DANNTECH300."
+      "texto": "Pronto, aqui está o link do óculos Vision Armor 👇\n\n🎟️ Usa o cupom DANNTECH300 na finalização da compra.\n\nE se quiser ver ele funcionando, o vídeo tá no segundo botão.",
+      "botoes": [
+        {
+          "url": "https://usebepro.com.br/produtos/oculos-inteligentes-vision-armor-32gb-com-ia-camera-8mp-traducao-simultanea-audio-open-ear-e-bluetooth-5-4-preto-1tsgc/",
+          "botao": "Comprar com cupom"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/di8D9eE2V6A",
+          "botao": "Assistir vídeo"
+        }
+      ]
     },
-    "legenda": "Óculos inteligente com IA que tira foto e traduz: testei o Vision Armor G-Shield 👇\n\nComenta \"OCULOS\" que eu te mando o vídeo completo no direct + o cupom de desconto.\n\n• Tira foto direto pelo óculos\n• Tradução com inteligência artificial\n• Cupom DANNTECH300 na compra\n\nSalva pra não esquecer e compartilha com aquele amigo que ama tecnologia.\n\nMais reviews de gadgets no canal Dann Tech no YouTube.\n\n#oculosinteligente #gadgets #tecnologia #inteligenciaartificial #gshield",
-    "rodape": "Comenta ==\"OCULOS\"== pra receber o vídeo + cupom.",
+    "legenda": "Óculos inteligente com IA que tira foto e traduz: testei o Vision Armor 👇\n\nComenta \"OCULOS\" que eu te mando o link no direct + o cupom de desconto.\n\n• Câmera de 8MP direto no óculos\n• Tradução simultânea com inteligência artificial\n• Áudio open-ear e Bluetooth 5.4\n• 32GB de armazenamento\n• Cupom DANNTECH300 na compra\n\nSalva pra não esquecer e compartilha com aquele amigo que ama tecnologia.\n\nMais reviews de gadgets no canal Dann Tech no YouTube.\n\n#oculosinteligente #gadgets #tecnologia #inteligenciaartificial #visionarmor",
+    "rodape": "Comenta ==\"OCULOS\"== pra receber o link + cupom.",
     "slides": [
       {
-        "texto": "Esse óculos tira foto e traduz usando inteligência artificial.\n\nParece coisa de filme, mas já dá pra comprar.\n\nOlha o que ele faz:"
+        "texto": "Esse óculos tira foto e traduz usando inteligência artificial.\n\nParece coisa de filme, mas já dá pra comprar.\n\nOlha o que ele faz:",
+        "imagem": "assets/produtos/oculos-rosto.jpg",
+        "foco": "center 85%"
       },
       {
         "titulo": "1/ Tira foto pelo óculos",
-        "texto": "Você olha, ele registra.\n\nSem precisar tirar o celular do bolso."
+        "texto": "Câmera de **8MP** no óculos.\n\nVocê olha, ele registra. Sem tirar o celular do bolso.",
+        "imagem": "assets/produtos/oculos-app.jpg"
       },
       {
         "titulo": "2/ Traduz com IA",
-        "texto": "A inteligência artificial traduz pra você.\n\nPerfeito pra viagem ou pra conversar com alguém em outro idioma."
+        "texto": "**Tradução simultânea** com inteligência artificial.\n\nPerfeito pra viagem ou pra conversar com alguém em outro idioma."
       },
       {
-        "titulo": "3/ O modelo",
-        "texto": "É o **Vision Armor G-Shield**.\n\nMostrei ele funcionando no vídeo completo."
+        "titulo": "3/ Som e memória",
+        "texto": "Áudio **open-ear** (sem tampar o ouvido), **Bluetooth 5.4** e **32GB** pra guardar fotos e vídeos."
       },
       {
         "titulo": "4/ Cupom de desconto",
-        "texto": "Na compra, usa o cupom:\n\n==DANNTECH300=="
+        "texto": "O modelo é o **Vision Armor**.\n\nNa compra, usa o cupom:\n\n==DANNTECH300=="
       }
-    ]
+    ],
+    "layout": "terminal-verde"
   }
 ]

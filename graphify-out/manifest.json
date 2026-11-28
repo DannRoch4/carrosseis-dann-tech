@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "dm-bot/api/webhook.py": {
-    "mtime": 1795843812.5015512,
-    "seen": 1795843814.052664,
-    "ast_hash": "21261cb79b4e191c858fef5b77842816",
+    "mtime": 1795844279.06829,
+    "seen": 1795844286.30277,
+    "ast_hash": "06499ae92d28ab8abdf46c92387e626c",
     "semantic_hash": ""
   },
   "fila.json": {
-    "mtime": 1795844123.3785658,
-    "seen": 1795844136.7461624,
-    "ast_hash": "c3f45e7335a886e67302ee55fd841500",
+    "mtime": 1795844279.3458383,
+    "seen": 1795844286.302774,
+    "ast_hash": "bf38e678478165cede36c6dd10e9b198",
     "semantic_hash": ""
   },
   "publish.py": {
@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "render.py": {
-    "mtime": 1795844153.720552,
-    "seen": 1795844167.7030392,
-    "ast_hash": "5350eedf2d966a19c42f468b6acbf005",
+    "mtime": 1795844247.527178,
+    "seen": 1795844286.3027773,
+    "ast_hash": "013c5d0f4b9fe7d4efc6d8cf8e3145c5",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795844153.8468366,
-    "seen": 1795844167.7030408,
-    "ast_hash": "caec4f6cda78dc7053bdcbbfb11cba6d",
+    "mtime": 1795844284.7219114,
+    "seen": 1795844286.3027787,
+    "ast_hash": "dc89e8c35eae89a101e17f626b6ccfaf",
     "semantic_hash": ""
   },
   "SETUP.md": {
@@ -120,44 +120,44 @@
     "semantic_hash": ""
   },
   "saida/002/002.pdf": {
-    "mtime": 1795844110.616823,
-    "seen": 1795844136.746173,
-    "ast_hash": "21b603eeef4e33910e7cfe5b970b2906",
+    "mtime": 1795844284.6095467,
+    "seen": 1795844286.3027844,
+    "ast_hash": "e5e57fa0d6abad31beb3e40f690b9d14",
     "semantic_hash": ""
   },
   "saida/002/01.jpg": {
-    "mtime": 1795844106.9814222,
-    "seen": 1795844136.7462015,
-    "ast_hash": "cddb005190363d45ae9674fd3a292262",
+    "mtime": 1795844280.9366553,
+    "seen": 1795844286.3028195,
+    "ast_hash": "165cadd4b7e7a03b16491a71296516bb",
     "semantic_hash": ""
   },
   "saida/002/02.jpg": {
-    "mtime": 1795844107.534825,
-    "seen": 1795844136.746203,
-    "ast_hash": "48c8bcd451550188fa0b48c3fc9045fd",
+    "mtime": 1795844281.4972465,
+    "seen": 1795844286.302821,
+    "ast_hash": "6432fb4e829281c0ca6bd5c33150ddf8",
     "semantic_hash": ""
   },
   "saida/002/03.jpg": {
-    "mtime": 1795844108.0678494,
-    "seen": 1795844136.7462041,
-    "ast_hash": "a77cf90480b75918d34fd5056f7d0776",
+    "mtime": 1795844282.058887,
+    "seen": 1795844286.302822,
+    "ast_hash": "2a8c0078fb88f8fdbbc4d1c7e3cc6b45",
     "semantic_hash": ""
   },
   "saida/002/04.jpg": {
-    "mtime": 1795844108.602391,
-    "seen": 1795844136.7462053,
-    "ast_hash": "74bd77b8bd469d6a3dc1139f57d63d3b",
+    "mtime": 1795844282.5951524,
+    "seen": 1795844286.3028238,
+    "ast_hash": "7cb20b8764c8276256252b31eb83ddc7",
     "semantic_hash": ""
   },
   "saida/002/05.jpg": {
-    "mtime": 1795844109.1376805,
-    "seen": 1795844136.7462068,
-    "ast_hash": "b86c80477c68bff93593c421b19c74b8",
+    "mtime": 1795844283.1427836,
+    "seen": 1795844286.3028247,
+    "ast_hash": "7078c75c7331d9c0cd7bf7e50a7152a8",
     "semantic_hash": ""
   },
   "saida/002/06.jpg": {
-    "mtime": 1795844109.7640383,
-    "seen": 1795844136.746208,
+    "mtime": 1795844283.7793398,
+    "seen": 1795844286.302826,
     "ast_hash": "8226827fe71e3e0b9d409c22598529c8",
     "semantic_hash": ""
   },
@@ -231,6 +231,24 @@
     "mtime": 1795844164.9151232,
     "seen": 1795844167.7030685,
     "ast_hash": "b6ca2f5323060ecfd142a6fce821b69d",
+    "semantic_hash": ""
+  },
+  "assets/produtos/oculos-app.jpg": {
+    "mtime": 1795844224.9570465,
+    "seen": 1795844286.3027875,
+    "ast_hash": "cbc29a7c565d9c4bf68383e59cab1da6",
+    "semantic_hash": ""
+  },
+  "assets/produtos/oculos-gshield.jpg": {
+    "mtime": 1795844213.009383,
+    "seen": 1795844286.3027894,
+    "ast_hash": "f77bd24683f16f3ebe49d594e98e8db5",
+    "semantic_hash": ""
+  },
+  "assets/produtos/oculos-rosto.jpg": {
+    "mtime": 1795844224.9468825,
+    "seen": 1795844286.3027906,
+    "ast_hash": "c1942f840dd8360748ec9439c1130f96",
     "semantic_hash": ""
   }
 }
