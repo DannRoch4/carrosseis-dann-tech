@@ -95,7 +95,7 @@ def _botoes(texto: str, botoes: list) -> dict:
 
 
 def _botao_ja_sigo(post_id: str) -> dict:
-    return {"type": "postback", "title": "Já sigo, manda o PDF", "payload": f"PDF:{post_id}"}
+    return {"type": "postback", "title": "Me envie", "payload": f"PDF:{post_id}"}
 
 
 def tratar_comentario(v: dict):
@@ -111,8 +111,7 @@ def tratar_comentario(v: dict):
         if _normalizar(chave) in texto.split() or _normalizar(chave) in texto:
             _req("POST", f"{v['id']}/replies", {"message": "Te chamei no direct 📩"})
             _enviar({"comment_id": v["id"]}, _botoes(
-                f"Opa! Aqui é o @{PERFIL} 👋\n\nO PDF completo é exclusivo pra quem me segue. "
-                "Toca no botão abaixo que eu confiro e te mando na hora.",
+                "Opa, curtiu o conteúdo? 🙌 Toca no botão aqui embaixo que eu já te mando o PDF completo!",
                 [_botao_ja_sigo(post["id"])]))
             return
 
@@ -128,14 +127,15 @@ def tratar_postback(evento: dict):
     if perfil.get("is_user_follow_business"):
         post = _post_por_id(post_id) or {}
         _enviar({"id": usuario}, _botoes(
-            "Valeu por seguir! 🙌 Aqui está o seu PDF:",
-            [{"type": "web_url", "url": _pdf_url(post_id), "title": "Baixar PDF"}]))
+            "Pronto, aqui está! 📄 O PDF completo com todos os slides 👇",
+            [{"type": "web_url", "url": _pdf_url(post_id), "title": "Acessar agora"}]))
         print("PDF enviado", post_id, perfil.get("username"), post.get("palavra_chave"))
     else:
         _enviar({"id": usuario}, _botoes(
-            f"Ainda não te achei nos seguidores 👀\n\nSegue o @{PERFIL} e toca no botão de novo.",
-            [{"type": "web_url", "url": f"https://www.instagram.com/{PERFIL}/", "title": f"Seguir @{PERFIL}"},
-             _botao_ja_sigo(post_id)]))
+            "Você já me segue? O PDF é liberado só pra seguidores 😉\n\n"
+            f"Entra no perfil @{PERFIL}, toca em Seguir, depois volta aqui e toca no botão abaixo "
+            "que eu te mando na hora!",
+            [{"type": "postback", "title": "Seguindo", "payload": f"PDF:{post_id}"}]))
 
 
 class handler(BaseHTTPRequestHandler):
