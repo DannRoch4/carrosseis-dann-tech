@@ -1,8 +1,8 @@
 {
   ".github/workflows/postar.yml": {
-    "mtime": 1795879154.3839428,
-    "seen": 1795879272.2783425,
-    "ast_hash": "4d6d1968d8f5870a750cd60df1d0613b",
+    "mtime": 1795880980.091327,
+    "seen": 1795880993.9081635,
+    "ast_hash": "53a9dc1f0b04d0d399ddf86a9d552445",
     "semantic_hash": ""
   },
   "config.json": {
@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "publish.py": {
-    "mtime": 1795854411.3284826,
-    "seen": 1795859099.5412138,
-    "ast_hash": "832acee1ecfebc25ebdc08afea966be1",
+    "mtime": 1795884071.7773614,
+    "seen": 1795884085.160009,
+    "ast_hash": "509f0dc006d75246dbcffbd238984820",
     "semantic_hash": ""
   },
   "render.py": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795880751.0119014,
-    "seen": 1795880753.9006608,
-    "ast_hash": "144741d5a1419b8d2acdcf5f1c0f5bb0",
+    "mtime": 1795880805.3996885,
+    "seen": 1795880826.025869,
+    "ast_hash": "4ae218136633fcb9fffed86e97a38c13",
     "semantic_hash": ""
   },
   "SETUP.md": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/facebook.yml": {
-    "mtime": 1795854411.3029914,
-    "seen": 1795859099.5412138,
-    "ast_hash": "f016d8f53b6f1b58af3bfe3214342375",
+    "mtime": 1795883912.4138918,
+    "seen": 1795883922.9407504,
+    "ast_hash": "109c9733def79013f99e7eef5b0531c0",
     "semantic_hash": ""
   },
   ".github/workflows/threads.yml": {
@@ -306,15 +306,15 @@
     "semantic_hash": ""
   },
   "facebook.py": {
-    "mtime": 1795854411.3117008,
-    "seen": 1795859099.5412138,
-    "ast_hash": "7f95637477859a00dee37e78aa4319f7",
+    "mtime": 1795884071.7783587,
+    "seen": 1795884085.160009,
+    "ast_hash": "2549dfa31754081a6a3acf56ae0d4bd9",
     "semantic_hash": ""
   },
   "threads.py": {
-    "mtime": 1795854411.86815,
-    "seen": 1795859099.5412138,
-    "ast_hash": "8d091747544d55c557d7b0ce99da08e7",
+    "mtime": 1795884081.007301,
+    "seen": 1795884085.160009,
+    "ast_hash": "5c7910f7dd2981361bb63fa5c0f2db87",
     "semantic_hash": ""
   },
   ".claude/skills/cacador-de-virais/SKILL.md": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/reels.yml": {
-    "mtime": 1795879139.161448,
-    "seen": 1795879272.2783425,
-    "ast_hash": "f56eb7baea2055b0876a6d507241c88b",
+    "mtime": 1795880940.991181,
+    "seen": 1795880949.8408463,
+    "ast_hash": "f40809cf483ffea9991c84e464a6fe00",
     "semantic_hash": ""
   },
   "reels.json": {

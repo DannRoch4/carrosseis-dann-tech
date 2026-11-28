@@ -1,17 +1,17 @@
 # Graph Report - carrosseis-dann-tech  (2026-11-28)
 
 ## Corpus Check
-- 35 files · ~57,178 words
+- 35 files · ~57,675 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 4)
 
 ## Summary
-- 351 nodes · 470 edges · 26 communities (22 shown, 4 thin omitted)
+- 370 nodes · 491 edges · 26 communities (22 shown, 4 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fe42693e`
+- Built from commit: `e99d09f6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -43,16 +43,16 @@
 - steps
 
 ## God Nodes (most connected - your core abstractions)
-1. `env` - 12 edges
+1. `env` - 13 edges
 2. `renderizar()` - 11 edges
 3. `postar()` - 11 edges
 4. `Plano de crescimento @dann.tech: 5k → 100k` - 11 edges
-5. `Carrosséis @dann.tech: regras do projeto` - 10 edges
-6. `tratar_comentario()` - 10 edges
+5. `tratar_comentario()` - 10 edges
+6. `Carrosséis @dann.tech: regras do projeto` - 10 edges
 7. `steps` - 9 edges
 8. `steps` - 9 edges
-9. `tratar_postback()` - 8 edges
-10. `tech_html()` - 8 edges
+9. `main()` - 8 edges
+10. `tratar_postback()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `postar()` --calls--> `chamar()`  [EXTRACTED]
@@ -64,7 +64,7 @@
 ## Communities (26 total, 4 thin omitted)
 
 ### Community 0 - "webhook.py"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (15): _botoes(), _enviar(), _fila(), handler, _limpar_token(), _meu_id(), _normalizar(), _pdf_url() (+7 more)
 
 ### Community 1 - "render.py"
@@ -72,12 +72,12 @@ Cohesion: 0.18
 Nodes (11): avatar_html(), final_html(), formatar(), imagem_html(), main(), pdf_html(), renderizar(), slide_html() (+3 more)
 
 ### Community 2 - "publish.py"
-Cohesion: 0.10
-Nodes (19): get(), main(), metricas_post(), chamar(), esperar_pronto(), esperar_url(), _limpar_token(), main() (+11 more)
+Cohesion: 0.08
+Nodes (23): cta(), legenda(), get(), main(), metricas_post(), chamar(), esperar_pronto(), esperar_url() (+15 more)
 
 ### Community 3 - "steps"
-Cohesion: 0.10
-Nodes (21): BASE, EVENTO, FB_PAGE_ID, FB_PAGE_TOKEN, GH_TOKEN, ID, IG_ACCESS_TOKEN, IG_USER_ID (+13 more)
+Cohesion: 0.09
+Nodes (22): ALVO, BASE, EVENTO, FB_PAGE_ID, FB_PAGE_TOKEN, GH_TOKEN, ID, IG_ACCESS_TOKEN (+14 more)
 
 ### Community 4 - "insights.yml"
 Cohesion: 0.10
@@ -96,8 +96,8 @@ Cohesion: 0.13
 Nodes (14): IG_ACCESS_TOKEN, IG_USER_ID, jobs, whoami, name, on, workflow_dispatch, env (+6 more)
 
 ### Community 10 - "steps"
-Cohesion: 0.10
-Nodes (19): FB_PAGE_ID, FB_PAGE_TOKEN, IMAGE_BASE_URL, runs-on, steps, description, required, ids (+11 more)
+Cohesion: 0.08
+Nodes (25): FB_PAGE_ID, FB_PAGE_TOKEN, IDS, IMAGE_BASE_URL, TOKEN, runs-on, steps, description (+17 more)
 
 ### Community 11 - "steps"
 Cohesion: 0.11
@@ -108,8 +108,8 @@ Cohesion: 0.15
 Nodes (8): barra(), ccusage(), ccusageBin(), cor(), { execSync }, fs, os, path
 
 ### Community 13 - "postar.yml"
-Cohesion: 0.17
-Nodes (11): concurrency, jobs, postar, name, on, schedule, workflow_dispatch, permissions (+3 more)
+Cohesion: 0.12
+Nodes (15): concurrency, modo, jobs, postar, default, description, name, on (+7 more)
 
 ### Community 14 - "Plano de crescimento @dann.tech: 5k → 100k"
 Cohesion: 0.17
@@ -148,28 +148,28 @@ Cohesion: 0.17
 Nodes (11): 1. YouTube → Instagram, 1a. Comentário fixado (colar e fixar), 1b. Descrição (1ª linha de todo vídeo, inclusive os antigos), 1c. CTA falado (últimos 10s de todo vídeo longo e últimos 3s do Short), 1d. Comunidade do YouTube (1 por dia, à tarde), 2. Reels todo dia, 3. Primeira hora de cada post, Kit de crescimento: 29/11 a 05/12/2026 (+3 more)
 
 ### Community 25 - "steps"
-Cohesion: 0.08
-Nodes (25): concurrency, EVENTO, GH_TOKEN, IG_ACCESS_TOKEN, IG_USER_ID, jobs, reels, name (+17 more)
+Cohesion: 0.07
+Nodes (29): concurrency, EVENTO, GH_TOKEN, IG_ACCESS_TOKEN, IG_USER_ID, modo, jobs, reels (+21 more)
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `dann-tech-dm-bot`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 201 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 209 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `steps` connect `steps` to `postar.yml`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **What connects `dann-tech-dm-bot` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `webhook.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.11491935483870967 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12043010752688173 - nodes in this community are weakly interconnected._
+- **Why does `postar` connect `postar.yml` to `steps`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `publish.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.09693877551020408 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08455625436757512 - nodes in this community are weakly interconnected._
 - **Should `steps` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
 - **Should `insights.yml` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
-- **Should `steps` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
