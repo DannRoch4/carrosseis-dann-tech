@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795860169.1836991,
-    "seen": 1795860196.9742422,
-    "ast_hash": "54019571bf6a137859284ebe8589788d",
+    "mtime": 1795861886.5201035,
+    "seen": 1795861926.441005,
+    "ast_hash": "c0882c6186df5e31b336ed8dd841d088",
     "semantic_hash": ""
   },
   "SETUP.md": {
@@ -381,6 +381,12 @@
     "mtime": 1795860385.3504689,
     "seen": 1795860388.8035834,
     "ast_hash": "cb216ff6d58e4f3d59aac45ef224c82b",
+    "semantic_hash": ""
+  },
+  "validar.py": {
+    "mtime": 1795861858.3859391,
+    "seen": 1795861926.441005,
+    "ast_hash": "caf0b7cf84e2275abbef7063181a02c2",
     "semantic_hash": ""
   }
 }
