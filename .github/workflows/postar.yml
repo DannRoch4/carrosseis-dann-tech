@@ -2,10 +2,12 @@ name: Postar carrossel
 
 on:
   schedule:
-    # 3 por dia, horário de Brasília (UTC-3). O GitHub pode atrasar alguns minutos.
-    - cron: "0 10 * * *" # 07h
-    - cron: "0 15 * * *" # 12h
-    - cron: "0 0 * * *"  # 21h
+    # 3 por dia: 07h, 12h e 21h de Brasília (UTC-3). O cron do GitHub atrasa muito em hora
+    # cheia, então dispara 2 vezes antes (50 e 25 min) e o job espera até o horário exato.
+    # O 2º disparo vê que o horário já foi postado e não faz nada.
+    - cron: "10,35 9 * * *"  # 07h
+    - cron: "10,35 14 * * *" # 12h
+    - cron: "10,35 23 * * *" # 21h
   workflow_dispatch:
 
 permissions:
@@ -23,12 +25,48 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Agendado: acha o horário (07h/12h/21h de Brasília), pula se já foi postado e
+      # espera até a hora exata. Manual (workflow_dispatch): posta na hora.
+      - name: Esperar o horário de Brasília
+        id: hora
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import json, os, time
+          from datetime import datetime, timedelta, timezone
+          BRT = timezone(timedelta(hours=-3))
+          def sai(go):
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write(f"go={'true' if go else 'false'}\n")
+              raise SystemExit
+          if os.environ["EVENTO"] != "schedule":
+              sai(True)
+          agora = datetime.now(BRT)
+          hoje = agora.replace(minute=0, second=0, microsecond=0)
+          slots = [hoje.replace(hour=h) + timedelta(days=d) for d in (0, 1) for h in (7, 12, 21)]
+          alvo = next(s for s in slots if agora <= s + timedelta(minutes=150))
+          espera = (alvo - agora).total_seconds()
+          print("agora", agora.strftime("%d/%m %H:%M"), "| horário", alvo.strftime("%d/%m %H:%M"))
+          if espera > 3600:
+              print("fora da janela de um horário, nada a fazer"); sai(False)
+          fila = json.load(open("fila.json", encoding="utf-8"))
+          limite = alvo - timedelta(minutes=30)
+          if any(p.get("postado_em") and datetime.fromisoformat(p["postado_em"]) >= limite for p in fila):
+              print("esse horário já foi postado"); sai(False)
+          if espera > 0:
+              print(f"esperando {espera/60:.0f} min"); time.sleep(espera)
+          sai(True)
+          PY
+
       - name: Instalar dependências
+        if: steps.hora.outputs.go == 'true'
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
       - name: Gerar slides do próximo pendente
+        if: steps.hora.outputs.go == 'true'
         id: render
         run: python render.py --proximo
 
