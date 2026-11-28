@@ -48,7 +48,7 @@ O Instagram indexa a legenda na busca: escrever pra quem pesquisa, não só pra 
 - Palavra-chave principal na 1ª linha, no resumo e em 1 hashtag. Gancho do slide 1 e 1ª linha da legenda prometem a mesma coisa.
 
 ## 5. Bot de DM (`dm-bot/api/webhook.py`)
-Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te chamei no direct 📩" → DM com resposta rápida **Me envie** → checa `is_user_follow_business` → segue: botão com PDF/link | não segue: pede pra tocar no nome no topo da conversa, seguir e tocar em **Seguindo** (checa de novo).
+Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te chamei no direct 📩" → DM com resposta rápida **Me envie** → checa `is_user_follow_business` → segue: botão com PDF/link + 2ª mensagem pedindo inscrição no YouTube (botão `sub_confirmation`) | não segue: pede pra tocar no nome no topo da conversa, seguir e tocar em **Seguindo** (checa de novo).
 - Para quem não segue, o Instagram bloqueia botão/template ("só poderá enviar mídia se essa pessoa seguir você"): usar só texto + `quick_replies`. Link no texto abre o navegador, não o app.
 - Não existe API para fazer alguém seguir. Não tentar.
 - O bot lê o `fila.json` do GitHub (`main`) a cada evento: post novo funciona sem redeploy. Mudou o código do bot → `cd dm-bot && vercel deploy --prod --yes`.

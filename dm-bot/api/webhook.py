@@ -37,6 +37,8 @@ HOST = os.environ.get("GRAPH_HOST") or (  # token "IG..." = login do Instagram; 
     "graph.instagram.com" if os.environ.get("IG_ACCESS_TOKEN", "").startswith("IG") else "graph.facebook.com")
 API = f"https://{HOST}/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
 PERFIL = os.environ.get("PERFIL", "dann.tech")
+YOUTUBE_URL = os.environ.get("YOUTUBE_URL") or \
+    "https://www.youtube.com/channel/UCDdaJ7XIoqfCI-aYctIG4Qw/?sub_confirmation=1"
 
 
 def _req(metodo: str, caminho: str, corpo: dict | None = None, params: dict | None = None) -> dict:
@@ -136,6 +138,10 @@ def tratar_postback(evento: dict):
             _enviar({"id": usuario}, _botoes(
                 "Pronto, aqui está! 📄 O PDF completo com todos os slides 👇",
                 [{"type": "web_url", "url": _pdf_url(post_id), "title": "Acessar agora"}]))
+        _enviar({"id": usuario}, _botoes(
+            "Mais uma coisa: tem muito mais dica de Windows, PC e Android lá no meu canal do YouTube 🎬\n\n"
+            "Se inscreve lá também que me ajuda demais! 🙏",
+            [{"type": "web_url", "url": YOUTUBE_URL, "title": "Inscrever no YouTube"}]))
         print("PDF enviado", post_id, perfil.get("username"), post.get("palavra_chave"))
     else:
         _enviar({"id": usuario}, _rapida(
