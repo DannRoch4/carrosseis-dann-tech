@@ -4,8 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       ids:
-        description: "ids da fila separados por espaço (ex.: 001 002)"
+        description: "ids da fila separados por espaço (ex.: 001 002) ou check (testa o token sem publicar)"
         required: true
+
+permissions:
+  contents: write
 
 jobs:
   facebook:
@@ -15,9 +18,39 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests
+
+      # Posts novos não têm saida/ no git: gera os que faltam e sobe num branch temporário
+      # (fb-midia, órfão e sobrescrito) pra ter link público das imagens.
+      - name: Gerar slides que faltam
+        id: midia
+        env:
+          IDS: ${{ inputs.ids }}
+          TOKEN: ${{ github.token }}
+        run: |
+          pip install requests
+          FALTA=""
+          for i in $IDS; do
+            [ "$i" = "check" ] && continue
+            ls saida/$i/*.jpg >/dev/null 2>&1 || FALTA="$FALTA $i"
+          done
+          if [ -z "$FALTA" ]; then echo "base=https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}" >> "$GITHUB_OUTPUT"; exit 0; fi
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          D=$(mktemp -d); mkdir -p "$D/saida"
+          for i in $IDS; do
+            [ "$i" = "check" ] && continue
+            ls saida/$i/*.jpg >/dev/null 2>&1 || python render.py $i
+            cp -r "saida/$i" "$D/saida/"
+          done
+          cd "$D"
+          git init -q -b fb-midia
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "fb $IDS"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" fb-midia
+          echo "base=https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+          IMAGE_BASE_URL: ${{ steps.midia.outputs.base }}
         run: python facebook.py ${{ inputs.ids }}
