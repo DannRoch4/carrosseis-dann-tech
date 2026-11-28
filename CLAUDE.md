@@ -2,8 +2,6 @@
 
 Este arquivo é carregado automaticamente em toda sessão do Claude Code aberta nesta pasta. **Seguir à risca.** Em conflito, as regras de segurança vencem; depois, as de economia de tokens.
 
-**Este repo é só do @dann.tech.** O @vigia.promos (achadinhos Shopee + AliExpress) é outro projeto, totalmente separado (repo, app Meta, token, bot e Vercel próprios): `C:\Users\Administrador\Documents\carrosseis-vigia-promos`. Nunca misturar.
-
 Pipeline (100% grátis): `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub Actions posta via API oficial no Instagram (carrossel + story), Threads e Facebook → `dm-bot` (Vercel) entrega PDF ou link por DM a quem comenta a palavra-chave **e segue** @dann.tech.
 
 ## 1. Economia de tokens (obrigatório, sempre)
