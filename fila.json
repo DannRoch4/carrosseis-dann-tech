@@ -375,5 +375,457 @@
         "texto": "Rola a página pra baixo e pra cima."
       }
     ]
+  },
+  {
+    "id": "006",
+    "status": "pendente",
+    "palavra_chave": "EXECUTAR",
+    "promessa": 20,
+    "legenda": "Comandos do Executar (Win + R): 20 atalhos escondidos do Windows que poucos conhecem 👇\n\nComenta \"EXECUTAR\" que eu te mando o PDF com os 20 no direct.\n\n• msconfig, devmgmt.msc e appwiz.cpl\n• %temp% e cleanmgr pra limpar o PC\n• dxdiag e msinfo32 pra ver o hardware\n\nSalva pra não esquecer e compartilha com aquele amigo que vive fuçando no PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows #windows11 #comandosdowindows #dicasdewindows #pc",
+    "rodape": "Comenta ==\"EXECUTAR\"== pra receber os 20 no PDF.",
+    "slides": [
+      {
+        "texto": "O **Win + R** abre portas escondidas do Windows.\n\nCada comando vai direto na ferramenta, sem procurar em menu.\n\nAqui estão 8 dos 20:"
+      },
+      {
+        "titulo": "1/ msconfig",
+        "texto": "Configuração do Sistema: inicialização, serviços e modo de segurança."
+      },
+      {
+        "titulo": "2/ devmgmt.msc",
+        "texto": "Gerenciador de Dispositivos.\n\nDriver com problema aparece aqui."
+      },
+      {
+        "titulo": "3/ appwiz.cpl",
+        "texto": "Programas e Recursos: desinstalar do jeito clássico."
+      },
+      {
+        "titulo": "4/ %temp%",
+        "texto": "Abre a pasta de arquivos temporários.\n\nSelecione tudo e apague."
+      },
+      {
+        "titulo": "5/ cleanmgr",
+        "texto": "Limpeza de Disco do Windows."
+      },
+      {
+        "titulo": "6/ dxdiag",
+        "texto": "Mostra placa de vídeo, DirectX e drivers."
+      },
+      {
+        "titulo": "7/ msinfo32",
+        "texto": "Informações completas do sistema: placa-mãe, BIOS, RAM."
+      },
+      {
+        "titulo": "8/ resmon",
+        "texto": "Monitor de Recursos: vê o que está usando CPU, disco e rede."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "9/ services.msc",
+        "texto": "Lista de serviços do Windows."
+      },
+      {
+        "titulo": "10/ diskmgmt.msc",
+        "texto": "Gerenciamento de Disco: partições e letras das unidades."
+      },
+      {
+        "titulo": "11/ regedit",
+        "texto": "Editor do Registro.\n\nSó mexa se souber o que está fazendo."
+      },
+      {
+        "titulo": "12/ control",
+        "texto": "Abre o Painel de Controle clássico."
+      },
+      {
+        "titulo": "13/ ncpa.cpl",
+        "texto": "Conexões de rede: adaptadores Wi-Fi e cabo."
+      },
+      {
+        "titulo": "14/ sysdm.cpl",
+        "texto": "Propriedades do Sistema: nome do PC, memória virtual, restauração."
+      },
+      {
+        "titulo": "15/ powercfg.cpl",
+        "texto": "Opções de Energia clássicas."
+      },
+      {
+        "titulo": "16/ mmsys.cpl",
+        "texto": "Configurações de som clássicas: entrada e saída."
+      },
+      {
+        "titulo": "17/ eventvwr",
+        "texto": "Visualizador de Eventos: mostra erros e travamentos."
+      },
+      {
+        "titulo": "18/ winver",
+        "texto": "Mostra a versão exata do seu Windows."
+      },
+      {
+        "titulo": "19/ mstsc",
+        "texto": "Conexão de Área de Trabalho Remota."
+      },
+      {
+        "titulo": "20/ shell:startup",
+        "texto": "Pasta de inicialização: o que está aqui abre junto com o Windows."
+      }
+    ]
+  },
+  {
+    "id": "007",
+    "status": "pendente",
+    "palavra_chave": "POWERTOYS",
+    "promessa": 16,
+    "legenda": "PowerToys no Windows 11: 16 ferramentas grátis da Microsoft que turbinam o PC 👇\n\nComenta \"POWERTOYS\" que eu te mando o PDF com os 16 no direct.\n\n• PowerToys Run pra abrir tudo rápido\n• Copiar texto de imagem com Text Extractor\n• Janela sempre por cima e FancyZones\n\nSalva pra não esquecer e compartilha com aquele amigo que trabalha o dia todo no PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#powertoys #windows11 #produtividade #dicasdewindows #microsoft",
+    "rodape": "Comenta ==\"POWERTOYS\"== pra receber os 16 no PDF.",
+    "slides": [
+      {
+        "texto": "Tem um app **grátis da Microsoft** que deixa o Windows muito mais útil.\n\nChama **PowerToys** e baixa na Microsoft Store.\n\nAqui estão 7 das 16 ferramentas:"
+      },
+      {
+        "titulo": "1/ PowerToys Run",
+        "texto": "**Alt + Espaço** abre uma busca rápida de apps, arquivos e contas."
+      },
+      {
+        "titulo": "2/ Color Picker",
+        "texto": "**Win + Shift + C** pega a cor de qualquer pixel da tela."
+      },
+      {
+        "titulo": "3/ Text Extractor",
+        "texto": "**Win + Shift + T** copia texto de imagem, vídeo ou print."
+      },
+      {
+        "titulo": "4/ Always On Top",
+        "texto": "**Win + Ctrl + T** deixa uma janela sempre por cima das outras."
+      },
+      {
+        "titulo": "5/ FancyZones",
+        "texto": "Cria zonas na tela pra encaixar janelas.\n\n**Win + Shift + `** abre o editor."
+      },
+      {
+        "titulo": "6/ Peek",
+        "texto": "**Ctrl + Espaço** mostra uma prévia do arquivo sem abrir."
+      },
+      {
+        "titulo": "7/ Image Resizer",
+        "texto": "Botão direito na imagem: redimensiona várias de uma vez."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ PowerRename",
+        "texto": "Renomeia vários arquivos de uma vez, com localizar e substituir."
+      },
+      {
+        "titulo": "9/ Screen Ruler",
+        "texto": "**Win + Ctrl + Shift + M** mede qualquer coisa na tela em pixels."
+      },
+      {
+        "titulo": "10/ Colar como texto",
+        "texto": "**Win + Ctrl + Alt + V** cola sem formatação."
+      },
+      {
+        "titulo": "11/ Keyboard Manager",
+        "texto": "Remapeia teclas e atalhos do teclado."
+      },
+      {
+        "titulo": "12/ Localizar o mouse",
+        "texto": "Aperta **Ctrl duas vezes** e ele destaca onde está o cursor."
+      },
+      {
+        "titulo": "13/ Awake",
+        "texto": "Mantém o PC acordado sem mexer no plano de energia."
+      },
+      {
+        "titulo": "14/ File Locksmith",
+        "texto": "Mostra qual programa está travando um arquivo que não apaga."
+      },
+      {
+        "titulo": "15/ Guia de atalhos",
+        "texto": "**Win + Shift + /** mostra os atalhos do Windows na tela."
+      },
+      {
+        "titulo": "16/ Mouse Without Borders",
+        "texto": "Usa o mesmo mouse e teclado em vários PCs."
+      }
+    ]
+  },
+  {
+    "id": "008",
+    "status": "pendente",
+    "palavra_chave": "GOOGLE",
+    "promessa": 15,
+    "legenda": "Truques de pesquisa no Google: 15 comandos pra achar qualquer coisa em segundos 👇\n\nComenta \"GOOGLE\" que eu te mando o PDF com os 15 no direct.\n\n• Frase exata com aspas\n• Buscar dentro de um site com site:\n• Achar PDF com filetype:\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca acha nada no Google.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#google #dicasdeinternet #pesquisagoogle #produtividade #tecnologia",
+    "rodape": "Comenta ==\"GOOGLE\"== pra receber os 15 no PDF.",
+    "slides": [
+      {
+        "texto": "Você pesquisa no Google do jeito mais difícil.\n\nCom esses comandos o resultado certo aparece de primeira.\n\nAqui estão 7 dos 15:"
+      },
+      {
+        "titulo": "1/ \"aspas\"",
+        "texto": "Busca a frase exata.\n\nEx.: **\"placa de vídeo esquentando\"**"
+      },
+      {
+        "titulo": "2/ site:",
+        "texto": "Busca só dentro de um site.\n\nEx.: **driver site:nvidia.com**"
+      },
+      {
+        "titulo": "3/ -palavra",
+        "texto": "Tira resultados com aquela palavra.\n\nEx.: **notebook gamer -usado**"
+      },
+      {
+        "titulo": "4/ filetype:pdf",
+        "texto": "Acha só arquivos daquele tipo.\n\nEx.: **manual placa-mãe filetype:pdf**"
+      },
+      {
+        "titulo": "5/ before: / after:",
+        "texto": "Filtra por data.\n\nEx.: **review rtx after:2026-01-01**"
+      },
+      {
+        "titulo": "6/ intitle:",
+        "texto": "A palavra tem que estar no título da página."
+      },
+      {
+        "titulo": "7/ OR",
+        "texto": "Busca um termo ou outro.\n\nEx.: **ssd OR nvme**"
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ *",
+        "texto": "Curinga pra completar a frase.\n\nEx.: **\"melhor * pra jogar\"**"
+      },
+      {
+        "titulo": "9/ define:",
+        "texto": "Mostra o significado de uma palavra."
+      },
+      {
+        "titulo": "10/ Conversor",
+        "texto": "Digite **100 dólares em reais** ou **5 polegadas em cm**."
+      },
+      {
+        "titulo": "11/ Calculadora",
+        "texto": "Digite a conta direto na busca."
+      },
+      {
+        "titulo": "12/ Timer",
+        "texto": "Digite **timer 10 minutos** e o cronômetro aparece."
+      },
+      {
+        "titulo": "13/ Clima",
+        "texto": "Digite **clima** + nome da cidade."
+      },
+      {
+        "titulo": "14/ Imagem reversa",
+        "texto": "Use o **Google Lens** pra pesquisar a partir de uma foto."
+      },
+      {
+        "titulo": "15/ Ferramentas",
+        "texto": "Clique em **Ferramentas** pra filtrar por data e idioma."
+      }
+    ],
+    "layout": "x"
+  },
+  {
+    "id": "009",
+    "status": "pendente",
+    "palavra_chave": "PRIVACIDADE",
+    "promessa": 14,
+    "legenda": "Privacidade no Windows 11: 14 configurações pra parar de entregar seus dados 👇\n\nComenta \"PRIVACIDADE\" que eu te mando o PDF com os 14 no direct.\n\n• ID de anúncio desligado\n• Dados de diagnóstico no mínimo\n• Câmera, microfone e localização sob controle\n\nSalva pra não esquecer e compartilha com aquele amigo que se preocupa com privacidade.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #privacidade #segurancadigital #dicasdewindows #windows",
+    "rodape": "Comenta ==\"PRIVACIDADE\"== pra receber os 14 no PDF.",
+    "slides": [
+      {
+        "texto": "O Windows 11 vem configurado pra coletar mais do que precisa.\n\nDá pra mudar isso em poucos minutos.\n\nAqui estão 7 das 14 configurações:"
+      },
+      {
+        "titulo": "1/ ID de anúncio",
+        "texto": "**Privacidade e segurança > Geral**: desligue o ID de anúncio."
+      },
+      {
+        "titulo": "2/ Dados de diagnóstico",
+        "texto": "**Diagnóstico e comentários**: deixe só os dados obrigatórios."
+      },
+      {
+        "titulo": "3/ Histórico de atividades",
+        "texto": "**Histórico de atividades**: desative e limpe."
+      },
+      {
+        "titulo": "4/ Localização",
+        "texto": "**Localização**: libere só pros apps que precisam."
+      },
+      {
+        "titulo": "5/ Câmera e microfone",
+        "texto": "Revise quais apps têm acesso à **câmera** e ao **microfone**."
+      },
+      {
+        "titulo": "6/ Recomendações no Iniciar",
+        "texto": "**Personalização > Iniciar**: desligue recomendações e dicas."
+      },
+      {
+        "titulo": "7/ Pesquisa na nuvem",
+        "texto": "**Permissões de pesquisa**: desligue a pesquisa de conteúdo na nuvem se não usa."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Tela de bloqueio",
+        "texto": "**Sistema > Notificações**: esconda notificações na tela de bloqueio."
+      },
+      {
+        "titulo": "9/ Windows Hello",
+        "texto": "Use PIN ou biometria em vez de só senha."
+      },
+      {
+        "titulo": "10/ Acesso controlado a pastas",
+        "texto": "**Segurança do Windows > Proteção contra ransomware**: ative."
+      },
+      {
+        "titulo": "11/ Firewall ligado",
+        "texto": "**Segurança do Windows > Firewall**: confira as redes."
+      },
+      {
+        "titulo": "12/ Criptografia do dispositivo",
+        "texto": "**Privacidade e segurança > Criptografia do dispositivo** (ou BitLocker no Pro)."
+      },
+      {
+        "titulo": "13/ Localizar meu dispositivo",
+        "texto": "Ative pra achar o notebook se perder."
+      },
+      {
+        "titulo": "14/ Permissões dos apps",
+        "texto": "Revise **Documentos**, **Imagens** e **Contatos** de vez em quando."
+      }
+    ]
+  },
+  {
+    "id": "010",
+    "status": "pendente",
+    "palavra_chave": "INTERNET",
+    "promessa": 15,
+    "legenda": "Comandos do CMD pra consertar a internet: 15 comandos que resolvem sem chamar técnico 👇\n\nComenta \"INTERNET\" que eu te mando o PDF com os 15 no direct.\n\n• ipconfig /flushdns pra site que não abre\n• netsh winsock reset\n• ping e tracert pra achar o problema\n\nSalva pra não esquecer e compartilha com aquele amigo que vive sem internet.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#cmd #internetlenta #windows #dicasdewindows #redes",
+    "rodape": "Comenta ==\"INTERNET\"== pra receber os 15 no PDF.",
+    "slides": [
+      {
+        "texto": "Internet caiu ou site não abre?\n\nAntes de chamar técnico, abre o **CMD como administrador**.\n\nAqui estão 7 dos 15 comandos:"
+      },
+      {
+        "titulo": "1/ ipconfig /flushdns",
+        "texto": "Limpa o cache de DNS.\n\nResolve site que não abre."
+      },
+      {
+        "titulo": "2/ ipconfig /release",
+        "texto": "Libera o IP atual do PC."
+      },
+      {
+        "titulo": "3/ ipconfig /renew",
+        "texto": "Pede um IP novo pro roteador."
+      },
+      {
+        "titulo": "4/ netsh winsock reset",
+        "texto": "Reseta o Winsock.\n\nReinicie o PC depois."
+      },
+      {
+        "titulo": "5/ netsh int ip reset",
+        "texto": "Reseta as configurações de TCP/IP."
+      },
+      {
+        "titulo": "6/ ping 8.8.8.8",
+        "texto": "Testa se a internet está chegando no PC."
+      },
+      {
+        "titulo": "7/ tracert google.com",
+        "texto": "Mostra em que ponto a conexão está travando."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ nslookup google.com",
+        "texto": "Testa se o DNS está respondendo."
+      },
+      {
+        "titulo": "9/ ipconfig /all",
+        "texto": "Mostra IP, DNS, gateway e endereço MAC."
+      },
+      {
+        "titulo": "10/ netsh wlan show profiles",
+        "texto": "Lista as redes Wi-Fi salvas no PC."
+      },
+      {
+        "titulo": "11/ Senha do Wi-Fi salvo",
+        "texto": "**netsh wlan show profile name=\"NomeDaRede\" key=clear**\n\nProcure Conteúdo da Chave."
+      },
+      {
+        "titulo": "12/ netstat -ano",
+        "texto": "Mostra as conexões abertas e o processo de cada uma."
+      },
+      {
+        "titulo": "13/ pathping google.com",
+        "texto": "Igual ao tracert, mas mede a perda de pacotes."
+      },
+      {
+        "titulo": "14/ getmac",
+        "texto": "Mostra o endereço MAC das placas de rede."
+      },
+      {
+        "titulo": "15/ Redefinição de rede",
+        "texto": "**Configurações > Rede e Internet > Configurações de rede avançadas > Redefinição de rede**."
+      }
+    ],
+    "layout": "terminal-verde"
+  },
+  {
+    "id": "011",
+    "status": "pendente",
+    "palavra_chave": "PROMPTS",
+    "promessa": 10,
+    "legenda": "Prompts de IA pra resolver problema no PC: 10 comandos pro ChatGPT ou Claude virar seu técnico 👇\n\nComenta \"PROMPTS\" que eu te mando o PDF com os 10 no direct.\n\n• Diagnóstico de PC lento\n• Explicar erro e tela azul\n• Escolher upgrade e montar PC\n\nSalva pra não esquecer e compartilha com aquele amigo que sempre te chama pra arrumar o PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#inteligenciaartificial #chatgpt #claude #dicasdepc #tecnologia",
+    "rodape": "Comenta ==\"PROMPTS\"== pra receber os 10 no PDF.",
+    "slides": [
+      {
+        "texto": "Seu técnico de PC agora é a IA.\n\nO segredo é saber o que perguntar.\n\nAqui estão 5 dos 10 prompts que eu uso:"
+      },
+      {
+        "titulo": "1/ Diagnóstico",
+        "texto": "\"Meu PC está [sintoma]. Me faça perguntas, uma por vez, até descobrir a causa.\""
+      },
+      {
+        "titulo": "2/ Erro na tela",
+        "texto": "Mande o print do erro: \"Explique esse erro em português simples e me dê o passo a passo pra resolver.\""
+      },
+      {
+        "titulo": "3/ PC lento",
+        "texto": "\"Aqui está a lista do Gerenciador de Tarefas: [cole]. O que está pesando e o que eu posso fechar?\""
+      },
+      {
+        "titulo": "4/ Upgrade certo",
+        "texto": "\"Tenho [peças]. Qual upgrade dá mais desempenho pra [uso] com até R$ [valor]?\""
+      },
+      {
+        "titulo": "5/ Comando seguro",
+        "texto": "\"Me dê o comando do Windows pra [tarefa] e explique cada parte antes de eu rodar.\""
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "6/ Tela azul",
+        "texto": "\"Esse é o código da tela azul: [código]. Quais as causas mais comuns e como testar cada uma?\""
+      },
+      {
+        "titulo": "7/ Internet ruim",
+        "texto": "\"Rodei ipconfig /all e ping. Resultados: [cole]. Onde está o problema?\""
+      },
+      {
+        "titulo": "8/ Montar PC",
+        "texto": "\"Monte um PC pra [uso] com até R$ [valor] e explique por que cada peça.\""
+      },
+      {
+        "titulo": "9/ Formatar",
+        "texto": "\"Faça um checklist do que salvar e configurar antes e depois de formatar o Windows.\""
+      },
+      {
+        "titulo": "10/ Comparar",
+        "texto": "\"Compare [produto A] e [produto B] pra [uso]. Responda em tabela e diga qual compraria.\""
+      }
+    ]
   }
 ]
