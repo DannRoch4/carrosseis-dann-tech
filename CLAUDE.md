@@ -64,6 +64,7 @@ Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te
 - Postar agora: `gh workflow run postar.yml --repo DannRoch4/carrosseis-dann-tech` (posta o próximo `pendente`). Automático: 3 por dia, 07h, 12h e 21h (Brasília), 1 pendente por vez. Manter a fila com ≥ 3 pendentes por dia.
 - Conferir post: `gh run view <id> --repo DannRoch4/carrosseis-dann-tech --log | findstr Publicado`.
 - Logs do bot: `vercel logs dann-tech-dm-bot.vercel.app --since 10m` (filtrar).
+- **GitHub CLI (`gh`)**: necessário pros comandos acima (postar agora, conferir post, insights, logs de execução, configurar o repo). Em PC novo: instalar (`winget install GitHub.cli` ou o zip de github.com/cli/cli/releases) e rodar `gh auth login --web` (o usuário confirma o código em github.com/login/device). Sem `gh`, usar o site do GitHub. Neste PC (Administrador) as ferramentas estão em versão portátil, fora do PATH: `%LOCALAPPDATA%\gh-portable\bin\gh.exe` e `%LOCALAPPDATA%\node-portable\node-v22.11.0-win-x64` (node, npx, `vercel`, `ccusage`). O `dm-bot` já está ligado ao projeto da Vercel (`dm-bot/.vercel`, que não vai pro git); em outro PC: `vercel login` + `vercel link --yes --project dann-tech-dm-bot`.
 - Calendário: `calendario.html` (GitHub Pages: https://dannroch4.github.io/carrosseis-dann-tech/calendario.html) lê o `fila.json` do `main` e marca ✅ sozinho quando o workflow muda o status pra `postado`. Não precisa editar. Plano de crescimento: `PLANO-5K.md`.
 
 ## 7. Arquivos e contas
