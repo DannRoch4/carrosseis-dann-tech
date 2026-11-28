@@ -84,7 +84,9 @@ def _post_por_id(post_id: str) -> dict | None:
 
 
 def _pdf_url(post_id: str) -> str:
-    return f"{os.environ['REPO_RAW_URL'].rstrip('/')}/saida/{post_id}/{post_id}.pdf"
+    # Posts novos: PDF na release do mês (pdf_url gravado pelo workflow). Antigos: saida/ no main.
+    url = (_post_por_id(post_id) or {}).get("pdf_url")
+    return url or f"{os.environ['REPO_RAW_URL'].rstrip('/')}/saida/{post_id}/{post_id}.pdf"
 
 
 def _enviar(destino: dict, mensagem: dict):

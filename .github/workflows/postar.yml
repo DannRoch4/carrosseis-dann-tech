@@ -32,16 +32,39 @@ jobs:
         id: render
         run: python render.py --proximo
 
-      - name: Subir imagens pro repo (link público)
+      # Imagens do Instagram: branch "midia" sobrescrito a cada post (commit órfão, sem
+      # histórico), então o repo não cresce. O link raw por sha só precisa durar a publicação.
+      - name: Subir imagens pro branch midia (link público temporário)
         if: steps.render.outputs.id != ''
         id: push
+        env:
+          ID: ${{ steps.render.outputs.id }}
+          TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add saida
-          git diff --cached --quiet || git commit -m "slides ${{ steps.render.outputs.id }}"
-          git push
+          D=$(mktemp -d)
+          mkdir -p "$D/saida" && cp -r "saida/$ID" "$D/saida/"
+          cd "$D"
+          git init -q -b midia
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "midia $ID"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" midia
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # PDF (entregue na DM) e capa (calendário) ficam pra sempre numa release por mês.
+      - name: Guardar PDF e capa na release do mês
+        if: steps.render.outputs.id != ''
+        id: rel
+        env:
+          ID: ${{ steps.render.outputs.id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="midia-$(date -u +%Y-%m)"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Mídia $TAG" --notes "PDFs e capas dos posts (gerado pelo workflow postar.yml)." --latest=false
+          cp "saida/$ID/01.jpg" "$RUNNER_TEMP/$ID-capa.jpg"
+          ARQ="$RUNNER_TEMP/$ID-capa.jpg"
+          if [ -f "saida/$ID/$ID.pdf" ]; then ARQ="$ARQ saida/$ID/$ID.pdf"; fi
+          gh release upload "$TAG" $ARQ --clobber
+          echo "base=https://github.com/${{ github.repository }}/releases/download/$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Publicar no Instagram
         if: steps.render.outputs.id != ''
@@ -70,7 +93,25 @@ jobs:
 
       - name: Marcar como postado
         if: steps.render.outputs.id != ''
+        env:
+          ID: ${{ steps.render.outputs.id }}
+          BASE: ${{ steps.rel.outputs.base }}
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          pid, base = os.environ["ID"], os.environ["BASE"]
+          fp = Path("fila.json")
+          fila = json.loads(fp.read_text(encoding="utf-8"))
+          for p in fila:
+              if p["id"] == pid:
+                  p["capa_url"] = f"{base}/{pid}-capa.jpg"
+                  if Path(f"saida/{pid}/{pid}.pdf").exists():
+                      p["pdf_url"] = f"{base}/{pid}.pdf"
+          fp.write_text(json.dumps(fila, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
           git add fila.json
           git diff --cached --quiet || git commit -m "postado ${{ steps.render.outputs.id }}"
           git push

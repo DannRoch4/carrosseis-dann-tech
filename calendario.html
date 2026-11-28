@@ -89,10 +89,10 @@ function render() {
     if (d !== dia) { dia = d; html += `<div class="dia">${esc(d)}</div>`; }
     const st = {ok: "✅ Postado", ag: "⏳ Agendado", at: "⚠️ Atrasado"}[p._s];
     const l1 = (p.legenda || "").split("\n")[0];
-    const thumb = p._s === "ok" ? `<img class="th" loading="lazy" src="${RAW}saida/${p.id}/01.jpg" onerror="this.style.visibility='hidden'">` : "";
+    const thumb = p._s === "ok" ? `<img class="th" loading="lazy" src="${p.capa_url || RAW + 'saida/' + p.id + '/01.jpg'}" onerror="this.style.visibility='hidden'">` : "";
     const slides = (p.slides || []).map(s => `<div class="sl">${s.titulo ? `<b>${esc(s.titulo)}</b><br>` : ""}${md(s.texto)}</div>`).join("");
     const extra = (p.pdf_extra || []).map(s => `<div class="sl"><b>${esc(s.titulo)}</b><br>${md(s.texto)}</div>`).join("");
-    const bts = p.link_dm ? (p.link_dm.botoes || [p.link_dm]).map(b => `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.botao)}</a>`).join(" · ") : `<a href="${RAW}saida/${p.id}/${p.id}.pdf" target="_blank" rel="noopener">PDF</a> (existe depois de postar)`;
+    const bts = p.link_dm ? (p.link_dm.botoes || [p.link_dm]).map(b => `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.botao)}</a>`).join(" · ") : `<a href="${p.pdf_url || RAW + 'saida/' + p.id + '/' + p.id + '.pdf'}" target="_blank" rel="noopener">PDF</a> (existe depois de postar)`;
     html += `<details class="c"><summary><span class="h">${p._t ? fmtH.format(p._t) : "--"}</span>${thumb}
       <div class="m"><div class="t">${esc(l1)}</div><div class="s">#${esc(p.id)} · comenta <b>${esc(p.palavra_chave)}</b> · <span class="tp">${tipo(p)}</span></div></div>
       <span class="b ${p._s}">${st}</span></summary><div class="det">
