@@ -134,8 +134,8 @@ def tratar_postback(evento: dict):
     else:
         _enviar({"id": usuario}, _rapida(
             "Você já me segue? O PDF é liberado só pra seguidores 😉\n\n"
-            f"Entra no perfil @{PERFIL}, toca em Seguir, depois volta aqui e toca no botão abaixo "
-            "que eu te mando na hora!",
+            f"👉 Toca aqui pra seguir: https://www.instagram.com/{PERFIL}/\n\n"
+            "Depois volta aqui e toca em \"Seguindo\" que eu confiro e te mando na hora!",
             "Seguindo", f"PDF:{post_id}"))
 
 
