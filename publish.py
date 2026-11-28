@@ -6,8 +6,9 @@ Uso:
   python publish.py --whoami         # mostra o IG_USER_ID da conta do token
 
 Variáveis de ambiente:
-  IG_ACCESS_TOKEN   token do Instagram (Instagram API com login do Instagram)
-  IG_USER_ID        opcional; se vazio, descobre sozinho pelo token
+  IG_ACCESS_TOKEN   token de usuário do sistema (login unificado; não expira)
+  IG_USER_ID        id da conta do Instagram (obrigatório no login unificado)
+  GRAPH_HOST        opcional: graph.facebook.com (padrão) ou graph.instagram.com
   IMAGE_BASE_URL    URL pública da raiz do repo, ex.:
                     https://raw.githubusercontent.com/USUARIO/REPO/<commit>
   GRAPH_VERSION     opcional, padrão v23.0
@@ -22,7 +23,8 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent
-API = f"https://graph.instagram.com/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
+HOST = os.environ.get("GRAPH_HOST") or "graph.facebook.com"  # login unificado (token de usuário do sistema)
+API = f"https://{HOST}/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
 
 
 def chamar(metodo: str, caminho: str, **params) -> dict:
@@ -59,7 +61,11 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     if sys.argv[1] == "--whoami":
-        print(chamar("GET", "me", fields="user_id,username"))
+        if HOST == "graph.instagram.com":
+            print(chamar("GET", "me", fields="user_id,username"))
+        else:  # procura a conta do Instagram ligada ao token
+            print(chamar("GET", "me", fields="id,name"))
+            print(chamar("GET", "me/accounts", fields="name,instagram_business_account{id,username}"))
         return
 
     post_id = sys.argv[1]
@@ -82,7 +88,11 @@ def main():
         print("Legenda:\n" + post["legenda"] + "\n\nImagens:\n" + "\n".join(urls))
         return
 
-    usuario = os.environ.get("IG_USER_ID") or chamar("GET", "me", fields="user_id")["user_id"]
+    usuario = os.environ.get("IG_USER_ID")
+    if not usuario and HOST == "graph.instagram.com":
+        usuario = chamar("GET", "me", fields="user_id")["user_id"]
+    if not usuario:
+        sys.exit("Defina IG_USER_ID (id da conta do Instagram).")
     for u in urls:
         esperar_url(u)
 

@@ -1,9 +1,8 @@
 name: Renovar token do Instagram
 
-# O token de longa duração vence em 60 dias. Renovar toda segunda mantém ele vivo.
+# Só para token do login do Instagram (vence em 60 dias). O token de usuário do sistema
+# (login unificado, o que usamos) não expira, então este workflow fica só manual.
 on:
-  schedule:
-    - cron: "0 9 * * 1"
   workflow_dispatch:
 
 jobs:

@@ -24,7 +24,8 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler
 
-API = f"https://graph.instagram.com/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
+HOST = os.environ.get("GRAPH_HOST") or "graph.facebook.com"
+API = f"https://{HOST}/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
 PERFIL = os.environ.get("PERFIL", "dann.tech")
 
 
