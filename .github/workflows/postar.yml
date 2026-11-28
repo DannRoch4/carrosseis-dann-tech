@@ -58,8 +58,8 @@ jobs:
           limite = alvo - timedelta(minutes=30)
           if any(p.get("postado_em") and datetime.fromisoformat(p["postado_em"]) >= limite for p in fila):
               print("esse horário já foi postado"); sai(False)
-          if espera > 0:
-              print(f"esperando {espera/60:.0f} min"); time.sleep(espera)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"alvo={int(alvo.timestamp())}\n")  # a espera é logo antes de publicar
           sai(True)
           PY
 
@@ -107,6 +107,15 @@ jobs:
           if [ -f "saida/$ID/$ID.pdf" ]; then ARQ="$ARQ saida/$ID/$ID.pdf"; fi
           gh release upload "$TAG" $ARQ --clobber
           echo "base=https://github.com/${{ github.repository }}/releases/download/$TAG" >> "$GITHUB_OUTPUT"
+
+      # Slides, branch e release ficam prontos antes; aqui espera o minuto exato do horário.
+      - name: Esperar o minuto exato
+        if: steps.render.outputs.id != '' && steps.hora.outputs.alvo != ''
+        env:
+          ALVO: ${{ steps.hora.outputs.alvo }}
+        run: |
+          E=$(( ALVO - $(date +%s) ))
+          if [ "$E" -gt 0 ]; then echo "esperando ${E}s"; sleep "$E"; fi
 
       - name: Publicar no Instagram
         if: steps.render.outputs.id != ''
