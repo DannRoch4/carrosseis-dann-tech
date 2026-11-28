@@ -65,6 +65,12 @@ if (Get-Command claude -ErrorAction SilentlyContinue) {
     Write-Host 'Claude Code não encontrado: instale (https://claude.com/claude-code) e rode este script de novo.'
 }
 
+# 9. Statusline com barras de 5h/semanal em qualquer projeto (configuração do usuário)
+$cl = "$env:USERPROFILE\.claude"
+New-Item -ItemType Directory -Force $cl | Out-Null
+Copy-Item .claude\statusline.js "$cl\statusline.js" -Force
+& "$nodeDir\node.exe" -e "const fs=require('fs'),p=process.argv[1];let s={};try{s=JSON.parse(fs.readFileSync(p,'utf8'))}catch{};s.statusLine={type:'command',command:JSON.stringify(process.argv[2])+' '+JSON.stringify(process.argv[3]),padding:0};fs.writeFileSync(p,JSON.stringify(s,null,2)+'\n')" "$cl\settings.json" ("$nodeDir\node.exe" -replace '\\','/') ("$cl\statusline.js" -replace '\\','/')
+
 Write-Host "`nPronto. Falta (precisa de login seu):"
 Write-Host '  gh auth login --web'
 Write-Host '  cd dm-bot; vercel login; vercel link --yes --project dann-tech-dm-bot'
