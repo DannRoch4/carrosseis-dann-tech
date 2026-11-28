@@ -23,6 +23,15 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent
+def _limpar_token(v: str) -> str:
+    """Tolera valor colado como 'IG_ACCESS_TOKEN=...', com aspas ou espaços."""
+    v = v.strip().strip('"').strip("'")
+    if "=" in v[:20] and v.split("=", 1)[0].isupper():
+        v = v.split("=", 1)[1]
+    return v.strip().strip('"').strip("'")
+
+
+os.environ["IG_ACCESS_TOKEN"] = _limpar_token(os.environ.get("IG_ACCESS_TOKEN", ""))
 HOST = os.environ.get("GRAPH_HOST") or (  # token "IG..." = login do Instagram; senão login unificado/Facebook
     "graph.instagram.com" if os.environ.get("IG_ACCESS_TOKEN", "").startswith("IG") else "graph.facebook.com")  # login unificado (token de usuário do sistema)
 API = f"https://{HOST}/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
