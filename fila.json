@@ -227,6 +227,51 @@
     ]
   },
   {
+    "id": "012",
+    "status": "pendente",
+    "palavra_chave": "VIGIA",
+    "legenda": "Black Friday 2026: promoções de tecnologia atualizadas toda hora num só site, sem cair em oferta falsa 👇\n\nComenta \"VIGIA\" que eu te mando o link das promoções no direct.\n\n• Promoções de tecnologia da Black Friday\n• Ofertas da Shopee e do AliExpress\n• Celular, cabo, fone e acessórios\n• Preços atualizados toda hora\n\nSalva pra não esquecer e compartilha com aquele amigo que está esperando a Black Friday pra comprar.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#blackfriday #promocao #ofertas #tecnologia",
+    "rodape": "Comenta ==\"VIGIA\"== pra receber o link das promoções.",
+    "slides": [
+      {
+        "texto": "Black Friday com 50 abas abertas procurando promoção?\n\nEu juntei as ofertas tech num site só.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ Atualiza toda hora",
+        "texto": "O site busca de novo os produtos e atualiza preço e desconto o tempo todo."
+      },
+      {
+        "titulo": "2/ Só o que vale a pena",
+        "texto": "Entram produtos com muitas vendas, nota alta e desconto de verdade."
+      },
+      {
+        "titulo": "3/ Shopee e AliExpress",
+        "texto": "Você vê a oferta e vai direto pra loja, onde a compra é feita."
+      },
+      {
+        "titulo": "4/ Mesmo preço",
+        "texto": "Você não paga nada a mais. O link é de afiliado e ajuda o canal."
+      },
+      {
+        "titulo": "5/ Tudo tech",
+        "texto": "Celular, capinha, cabo, carregador, fone e acessórios de PC."
+      },
+      {
+        "titulo": "6/ Antes de pagar",
+        "texto": "Confira avaliações e o prazo de entrega na página da loja."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui estão as promoções tech da Black Friday, atualizadas toda hora 👇\n\nSalva o link: o site atualiza sozinho toda hora.",
+      "botoes": [
+        {
+          "url": "https://vigiatech.vercel.app/",
+          "botao": "Ver promoções"
+        }
+      ]
+    }
+  },
+  {
     "id": "004",
     "status": "pendente",
     "palavra_chave": "FPS",
@@ -825,6 +870,2527 @@
       {
         "titulo": "10/ Comparar",
         "texto": "\"Compare [produto A] e [produto B] pra [uso]. Responda em tabela e diga qual compraria.\""
+      }
+    ]
+  },
+  {
+    "id": "013",
+    "status": "pendente",
+    "palavra_chave": "BATERIA",
+    "promessa": 12,
+    "legenda": "Bateria do celular Android acabando rápido? 12 ajustes que fazem durar o dia todo 👇\n\nComenta \"BATERIA\" que eu te mando o PDF com os 12 no direct.\n\n• Brilho adaptável e tela escura\n• Apps gastando bateria em segundo plano\n• Proteção de carga do Android\n• Taxa de atualização da tela\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com o celular no 10%.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #bateria #celular #dicasandroid",
+    "rodape": "Comenta ==\"BATERIA\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "A bateria do seu celular não está ruim.\n\nSão as configurações que estão drenando ela.\n\nAqui estão 7 dos 12 ajustes que resolvem:"
+      },
+      {
+        "titulo": "1/ Brilho adaptável",
+        "texto": "Ative em Configurações > Tela. A tela é o que mais gasta bateria, e o brilho no máximo o dia todo acaba com ela."
+      },
+      {
+        "titulo": "2/ Tema escuro",
+        "texto": "Em tela **AMOLED**, pixel preto fica apagado. O tema escuro economiza de verdade nesses aparelhos."
+      },
+      {
+        "titulo": "3/ Veja quem gasta",
+        "texto": "Configurações > Bateria > Uso da bateria. O app que aparece no topo sem você usar ele é o culpado."
+      },
+      {
+        "titulo": "4/ Restrinja apps",
+        "texto": "Toque no app que gasta muito e escolha **Restrito** ou **Otimizado** pra ele parar de rodar escondido."
+      },
+      {
+        "titulo": "5/ Taxa da tela",
+        "texto": "120 Hz é lindo, mas gasta mais. Se a bateria aperta, coloque em 60 Hz ou no modo adaptável."
+      },
+      {
+        "titulo": "6/ Tempo de tela",
+        "texto": "Deixe a tela apagar em 30 segundos. Tela acesa à toa na mesa é bateria jogada fora."
+      },
+      {
+        "titulo": "7/ Economia de energia",
+        "texto": "Ligue o modo economia quando passar de 20%. Ele corta processos em segundo plano sem travar o celular."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Proteger bateria",
+        "texto": "Muitos Androids têm opção de parar a carga em 80 a 85%. Isso aumenta a vida útil da bateria com o tempo."
+      },
+      {
+        "titulo": "9/ Localização",
+        "texto": "Deixe o GPS só \"durante o uso\" nos apps. Localização sempre ligada em vários apps drena a bateria."
+      },
+      {
+        "titulo": "10/ Sincronização",
+        "texto": "Desligue a sincronização automática de contas que você não usa em Configurações > Contas."
+      },
+      {
+        "titulo": "11/ Calor mata bateria",
+        "texto": "Não deixe o celular no sol nem jogue carregando. Calor é o que mais envelhece a bateria."
+      },
+      {
+        "titulo": "12/ Atualize o sistema",
+        "texto": "Atualizações corrigem bugs de consumo. Veja em Configurações > Atualização de software."
+      }
+    ]
+  },
+  {
+    "id": "014",
+    "status": "pendente",
+    "palavra_chave": "CONTADOR",
+    "legenda": "Contador de FPS da NVIDIA: veja FPS, temperatura e uso da placa em qualquer jogo com 1 atalho 👇\n\nComenta \"CONTADOR\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Atalho Alt+R no app NVIDIA\n• FPS e uso da GPU em tempo real\n• Descobrir gargalo no PC gamer\n\nSalva pra não esquecer e compartilha com aquele amigo que diz que o PC dele roda tudo no ultra.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#nvidia #fps #pcgamer #geforce",
+    "rodape": "Comenta ==\"CONTADOR\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Você joga sem saber quantos FPS está rodando.\n\nA NVIDIA tem um contador escondido que abre com um atalho.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ O atalho",
+        "texto": "Dentro do jogo, aperte **Alt + R**. Abre a sobreposição de desempenho do app da NVIDIA."
+      },
+      {
+        "titulo": "2/ O que ele mostra",
+        "texto": "FPS, uso e temperatura da placa de vídeo, uso da CPU e mais, em tempo real, sem instalar nada extra."
+      },
+      {
+        "titulo": "3/ Descubra o gargalo",
+        "texto": "GPU em 99% é normal em jogo pesado. GPU baixa com FPS baixo indica que o processador está segurando."
+      },
+      {
+        "titulo": "4/ Teste configurações",
+        "texto": "Mude um gráfico por vez e olhe o contador. Assim você vê o que realmente pesa no FPS."
+      },
+      {
+        "titulo": "5/ Precisa do app",
+        "texto": "Funciona com o app da NVIDIA (ou GeForce Experience) instalado e a sobreposição ativada nas configurações."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo com o atalho do contador de FPS 👇\n\nSe ajudou, compartilha com quem joga no PC.",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/shorts/W2ANF4YEuOM",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "015",
+    "status": "pendente",
+    "palavra_chave": "LIMPEZA",
+    "promessa": 12,
+    "legenda": "Liberar espaço no Windows 11: 12 jeitos de recuperar gigas sem apagar nada importante 👇\n\nComenta \"LIMPEZA\" que eu te mando o PDF com os 12 no direct.\n\n• Sensor de Armazenamento\n• Limpeza de arquivos temporários\n• Pasta Downloads e Lixeira\n• Apps grandes esquecidos\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com o disco C: no vermelho.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #pclento #dicasdepc #windows",
+    "rodape": "Comenta ==\"LIMPEZA\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Seu disco C: está cheio e você nem sabe do quê.\n\nO Windows guarda lixo que dá pra apagar com segurança.\n\nAqui estão 7 dos 12 jeitos:"
+      },
+      {
+        "titulo": "1/ Arquivos temporários",
+        "texto": "Configurações > Sistema > Armazenamento > Arquivos temporários. Marque e remova. Costuma liberar gigas."
+      },
+      {
+        "titulo": "2/ Sensor de Armazenamento",
+        "texto": "Na mesma tela, ative o **Sensor de Armazenamento**. Ele limpa lixo e Lixeira sozinho de tempos em tempos."
+      },
+      {
+        "titulo": "3/ Recomendações de limpeza",
+        "texto": "Em Armazenamento, abra **Recomendações de limpeza**. O Windows mostra arquivos grandes e apps que você não usa."
+      },
+      {
+        "titulo": "4/ Pasta Downloads",
+        "texto": "Ordene por tamanho e apague instaladores velhos. É onde mais acumula arquivo esquecido."
+      },
+      {
+        "titulo": "5/ Lixeira",
+        "texto": "Apagar não libera espaço até esvaziar a Lixeira. Clique com o botão direito nela > Esvaziar."
+      },
+      {
+        "titulo": "6/ Apps esquecidos",
+        "texto": "Configurações > Aplicativos > Aplicativos instalados. Ordene por tamanho e desinstale o que não usa."
+      },
+      {
+        "titulo": "7/ Jogos parados",
+        "texto": "Jogo que você zerou ocupa dezenas de gigas. Desinstale: o save na nuvem da Steam continua lá."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Limpeza de Disco",
+        "texto": "Digite \"Limpeza de Disco\" no Iniciar > Limpar arquivos do sistema. Remove sobras de atualizações antigas."
+      },
+      {
+        "titulo": "9/ Windows.old",
+        "texto": "Depois de uma atualização grande, a pasta Windows.old pode ter vários gigas. Ela some pela Limpeza de Disco (você perde a opção de voltar a versão)."
+      },
+      {
+        "titulo": "10/ Veja o que pesa",
+        "texto": "Em Armazenamento > Mostrar mais categorias, o Windows mostra o tamanho de cada tipo de arquivo."
+      },
+      {
+        "titulo": "11/ Arquivos sob demanda",
+        "texto": "No OneDrive, marque pastas como \"Liberar espaço\". O arquivo fica na nuvem e baixa só quando abrir."
+      },
+      {
+        "titulo": "12/ Mova pra outro disco",
+        "texto": "Em Armazenamento > Onde o novo conteúdo é salvo, escolha outro disco pra apps, músicas e vídeos."
+      }
+    ]
+  },
+  {
+    "id": "016",
+    "status": "pendente",
+    "palavra_chave": "CHATGPT",
+    "promessa": 12,
+    "legenda": "Truques do ChatGPT que quase ninguém usa: 12 jeitos de ter respostas muito melhores 👇\n\nComenta \"CHATGPT\" que eu te mando o PDF com os 12 no direct.\n\n• Prompt com papel e contexto\n• Pedir perguntas antes da resposta\n• Formato em tabela e passo a passo\n• Revisar e melhorar texto\n\nSalva pra não esquecer e compartilha com aquele amigo que acha que o ChatGPT só responde besteira.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#chatgpt #inteligenciaartificial #ia #produtividade",
+    "rodape": "Comenta ==\"CHATGPT\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Você usa o ChatGPT como se fosse o Google.\n\nPor isso a resposta vem genérica.\n\nAqui estão 7 dos 12 truques que mudam tudo:"
+      },
+      {
+        "titulo": "1/ Dê um papel",
+        "texto": "Comece com \"Aja como um técnico de PC experiente\". A resposta muda de nível na hora."
+      },
+      {
+        "titulo": "2/ Dê contexto",
+        "texto": "Diga o seu caso: aparelho, objetivo, o que já tentou. Quanto mais contexto, menos resposta genérica."
+      },
+      {
+        "titulo": "3/ Peça perguntas",
+        "texto": "\"Antes de responder, me faça as perguntas que você precisa.\" A IA descobre o que falta."
+      },
+      {
+        "titulo": "4/ Escolha o formato",
+        "texto": "Peça \"em tabela\", \"em tópicos\" ou \"passo a passo numerado\". Fica muito mais fácil de usar."
+      },
+      {
+        "titulo": "5/ Mande exemplo",
+        "texto": "Cole um texto que você gosta e peça \"escreva nesse estilo\". Funciona melhor que explicar."
+      },
+      {
+        "titulo": "6/ Peça pra revisar",
+        "texto": "\"Revise sua resposta e aponte o que pode estar errado.\" Ela mesma acha furos."
+      },
+      {
+        "titulo": "7/ Itere",
+        "texto": "Não aceite a primeira. Responda \"mais curto\", \"mais simples\" ou \"com exemplos\" até ficar bom."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Confira fatos",
+        "texto": "IA pode inventar dado com confiança. Pra preço, lei ou saúde, peça a fonte e confira."
+      },
+      {
+        "titulo": "9/ Limite o tamanho",
+        "texto": "\"Responda em até 5 linhas\" corta enrolação."
+      },
+      {
+        "titulo": "10/ Explique como criança",
+        "texto": "\"Explique como se eu tivesse 12 anos\" deixa qualquer assunto técnico simples."
+      },
+      {
+        "titulo": "11/ Use print",
+        "texto": "Mande foto ou print do erro e pergunte o que significa. Ela lê a imagem."
+      },
+      {
+        "titulo": "12/ Salve prompts bons",
+        "texto": "Guarde os prompts que deram certo num bloco de notas e reutilize."
+      }
+    ]
+  },
+  {
+    "id": "017",
+    "status": "pendente",
+    "palavra_chave": "CELULAR",
+    "legenda": "Android lento? 2 ajustes escondidos que deixam o celular mais rápido sem formatar 👇\n\nComenta \"CELULAR\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Modo desenvolvedor no Android\n• Escalas de animação em 0,5x\n• Celular travando sem app milagroso\n\nSalva pra não esquecer e compartilha com aquele amigo que reclama que o celular está travando.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #celularlento #dicasandroid #celular",
+    "rodape": "Comenta ==\"CELULAR\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Seu Android está lento e você pensa em formatar.\n\nAntes disso, tem ajuste escondido que muda a sensação na hora.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ Modo desenvolvedor",
+        "texto": "Configurações > Sobre o telefone > toque 7 vezes no **Número da versão** (ou compilação). Libera opções escondidas."
+      },
+      {
+        "titulo": "2/ Animações em 0,5x",
+        "texto": "Em Opções do desenvolvedor, coloque as 3 escalas de animação em **0,5x**. Tudo abre mais rápido."
+      },
+      {
+        "titulo": "3/ Sem app milagroso",
+        "texto": "\"Limpador\" e \"acelerador\" de RAM costumam piorar. O Android já gerencia memória sozinho."
+      },
+      {
+        "titulo": "4/ Funciona em qualquer marca",
+        "texto": "Samsung, Motorola, Xiaomi: o caminho muda um pouco, mas as opções são as mesmas."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro os 2 ajustes na prática, sem precisar formatar."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo com os ajustes pra deixar o Android mais rápido 👇\n\nTem também a versão curta no segundo botão.",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/watch?v=wzSR4HNRZzE",
+          "botao": "Assistir vídeo"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/e_PFZYc8qSY",
+          "botao": "Versão curta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "018",
+    "status": "pendente",
+    "palavra_chave": "PRINT",
+    "promessa": 12,
+    "legenda": "Como tirar print no Windows 11: 12 atalhos de captura de tela que poucos conhecem 👇\n\nComenta \"PRINT\" que eu te mando o PDF com os 12 no direct.\n\n• Win+Shift+S recorte de tela\n• Print da janela ativa\n• Gravar a tela no Windows 11\n• Ferramenta de Captura\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda tira foto da tela com o celular.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #print #atalhos #dicasdepc",
+    "rodape": "Comenta ==\"PRINT\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Ainda tira foto da tela do PC com o celular?\n\nO Windows tem um atalho pra cada tipo de print.\n\nAqui estão 7 dos 12:"
+      },
+      {
+        "titulo": "1/ Recorte rápido",
+        "texto": "**Win + Shift + S** escolhe uma área e copia. Depois é só colar com Ctrl + V."
+      },
+      {
+        "titulo": "2/ Tela inteira salva",
+        "texto": "**Win + PrtScn** salva a tela inteira direto na pasta Imagens > Capturas de Tela."
+      },
+      {
+        "titulo": "3/ Só a janela",
+        "texto": "**Alt + PrtScn** copia só a janela que está na frente."
+      },
+      {
+        "titulo": "4/ Gravar a tela",
+        "texto": "Na Ferramenta de Captura, troque pra modo **vídeo** e grave qualquer área da tela."
+      },
+      {
+        "titulo": "5/ PrtScn abre recorte",
+        "texto": "No Windows 11, a tecla PrtScn sozinha já abre a Ferramenta de Captura (dá pra mudar em Configurações > Acessibilidade > Teclado)."
+      },
+      {
+        "titulo": "6/ Texto do print",
+        "texto": "A Ferramenta de Captura tem **Ações de texto**: copia o texto que aparece na imagem."
+      },
+      {
+        "titulo": "7/ Print de jogo",
+        "texto": "**Win + Alt + PrtScn** tira print pela Xbox Game Bar, ótimo dentro de jogos."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Gravar jogo",
+        "texto": "**Win + Alt + R** começa e para a gravação pela Game Bar."
+      },
+      {
+        "titulo": "9/ Print com atraso",
+        "texto": "Na Ferramenta de Captura, use o timer de 3, 5 ou 10 segundos pra capturar menus que somem."
+      },
+      {
+        "titulo": "10/ Histórico",
+        "texto": "Ative o histórico da área de transferência (**Win + V**) pra não perder prints copiados."
+      },
+      {
+        "titulo": "11/ Editar rápido",
+        "texto": "Clique na notificação do print pra recortar, marcar e destacar antes de enviar."
+      },
+      {
+        "titulo": "12/ Onde fica",
+        "texto": "Prints salvos ficam em Imagens > Capturas de Tela. Gravações da Game Bar ficam em Vídeos > Capturas."
+      }
+    ]
+  },
+  {
+    "id": "019",
+    "status": "pendente",
+    "palavra_chave": "GADGETS",
+    "promessa": 12,
+    "legenda": "Gadgets baratos para PC e mesa: 12 acessórios que melhoram seu setup sem gastar muito 👇\n\nComenta \"GADGETS\" que eu te mando o PDF com os 12 no direct.\n\n• Suporte de notebook e monitor\n• Hub USB e cabo bom\n• Mousepad grande\n• Iluminação de mesa\n\nSalva pra não esquecer e compartilha com aquele amigo que vive reclamando do próprio setup.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#gadgets #setup #acessorios #pcgamer #tecnologia",
+    "rodape": "Comenta ==\"GADGETS\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Seu setup não precisa de um PC novo.\n\nPrecisa de acessório barato no lugar certo.\n\nAqui estão 7 dos 12 que mais fazem diferença:"
+      },
+      {
+        "titulo": "1/ Suporte de notebook",
+        "texto": "Deixa a tela na altura dos olhos e melhora a ventilação. Seu pescoço agradece."
+      },
+      {
+        "titulo": "2/ Hub USB",
+        "texto": "Notebook com poucas portas vira estação completa. Prefira hub com USB-C e alimentação."
+      },
+      {
+        "titulo": "3/ Mousepad grande",
+        "texto": "Mouse e teclado no mesmo pano deixam a mesa organizada e o mouse mais preciso."
+      },
+      {
+        "titulo": "4/ Luz de mesa",
+        "texto": "Uma barra de luz no monitor ilumina a mesa sem reflexo na tela."
+      },
+      {
+        "titulo": "5/ Organizador de cabos",
+        "texto": "Canaletas e velcro somem com a bagunça embaixo da mesa."
+      },
+      {
+        "titulo": "6/ Cabo de qualidade",
+        "texto": "Cabo ruim carrega devagar e desconecta. Um cabo bom resolve metade das reclamações."
+      },
+      {
+        "titulo": "7/ Suporte de celular",
+        "texto": "Celular em pé do lado do monitor: você vê notificação sem pegar o aparelho."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Apoio de pulso",
+        "texto": "Ajuda quem digita o dia todo a não forçar o punho."
+      },
+      {
+        "titulo": "9/ Webcam melhor",
+        "texto": "A câmera do notebook costuma ser fraca. Uma webcam simples já melhora muito a reunião."
+      },
+      {
+        "titulo": "10/ Filtro de linha",
+        "texto": "Protege e organiza as tomadas. Prefira um com DPS (proteção contra surto)."
+      },
+      {
+        "titulo": "11/ Ventilação",
+        "texto": "Base com cooler ajuda notebook que esquenta muito jogando."
+      },
+      {
+        "titulo": "12/ Ofertas do dia",
+        "texto": "No vigiatech.vercel.app eu reúno as promoções de tecnologia atualizadas."
+      }
+    ]
+  },
+  {
+    "id": "020",
+    "status": "pendente",
+    "palavra_chave": "ZIP",
+    "legenda": "Como extrair arquivo ZIP e RAR no celular Android (e compactar) sem precisar do PC 👇\n\nComenta \"ZIP\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Abrir ZIP no Android\n• Extrair RAR no celular\n• Compactar arquivos pelo celular\n\nSalva pra não esquecer e compartilha com aquele amigo que sempre pede pra abrir arquivo no PC dele.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #zip #rar #dicasandroid",
+    "rodape": "Comenta ==\"ZIP\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Baixou um ZIP ou RAR no celular e não abre?\n\nNão precisa de PC.\n\nOlha como resolver:"
+      },
+      {
+        "titulo": "1/ ZIP pelo app de arquivos",
+        "texto": "Muitos Androids abrem ZIP direto no app de arquivos (como o Files do Google). Toque no arquivo e extraia."
+      },
+      {
+        "titulo": "2/ RAR precisa de app",
+        "texto": "RAR nem sempre abre nativo. Com o app certo, você extrai em segundos."
+      },
+      {
+        "titulo": "3/ Compactar também",
+        "texto": "Selecione vários arquivos e junte num ZIP pra enviar de uma vez."
+      },
+      {
+        "titulo": "4/ Cuidado com a origem",
+        "texto": "Só abra arquivo de fonte confiável. ZIP é usado pra esconder golpe também."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro o app e o processo completo."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo de como extrair ZIP e RAR no Android 👇",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/shorts/25eG3X9s-rY",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "021",
+    "status": "pendente",
+    "palavra_chave": "SEGURANCA",
+    "promessa": 12,
+    "legenda": "Segurança no Windows 11: 12 configurações grátis que protegem seu PC de vírus e golpe 👇\n\nComenta \"SEGURANCA\" que eu te mando o PDF com os 12 no direct.\n\n• Segurança do Windows e Defender\n• Proteção contra ransomware\n• Atualizações automáticas\n• Conta e senha protegidas\n\nSalva pra não esquecer e compartilha com aquele amigo que baixa tudo que vê pela frente.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #seguranca #antivirus #windows",
+    "rodape": "Comenta ==\"SEGURANCA\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Você não precisa pagar antivírus.\n\nO Windows 11 já vem com proteção forte, só falta ligar tudo.\n\nAqui estão 7 dos 12 ajustes:"
+      },
+      {
+        "titulo": "1/ Segurança do Windows",
+        "texto": "Digite \"Segurança do Windows\" no Iniciar. Tudo com **check verde** está ok. Corrija o que tiver aviso."
+      },
+      {
+        "titulo": "2/ Proteção em tempo real",
+        "texto": "Em Proteção contra vírus e ameaças, deixe a proteção em tempo real e a baseada em nuvem ligadas."
+      },
+      {
+        "titulo": "3/ Ransomware",
+        "texto": "Ative o **Acesso controlado a pastas**. Ele impede apps estranhos de mexer nas suas pastas pessoais."
+      },
+      {
+        "titulo": "4/ Isolamento de núcleo",
+        "texto": "Em Segurança do dispositivo, a **Integridade da memória** bloqueia código malicioso em nível baixo."
+      },
+      {
+        "titulo": "5/ Atualize sempre",
+        "texto": "A maioria dos ataques usa falha já corrigida. Deixe o Windows Update em dia."
+      },
+      {
+        "titulo": "6/ Firewall ligado",
+        "texto": "Em Firewall e proteção de rede, as três redes devem estar com firewall ativo."
+      },
+      {
+        "titulo": "7/ Verificação completa",
+        "texto": "Rode uma verificação completa de vez em quando, não só a rápida."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Microsoft Defender Offline",
+        "texto": "Se suspeitar de vírus difícil, use a **Verificação do Microsoft Defender Offline**: reinicia e varre antes do Windows carregar."
+      },
+      {
+        "titulo": "9/ Controle de apps",
+        "texto": "O **Controle de Aplicativos e do Navegador** avisa sobre apps e sites perigosos (SmartScreen)."
+      },
+      {
+        "titulo": "10/ Verificação em 2 etapas",
+        "texto": "Ative na conta Microsoft. Senha vazada sozinha não basta pra entrar."
+      },
+      {
+        "titulo": "11/ Conta padrão",
+        "texto": "Use uma conta sem administrador no dia a dia. Vírus fica com menos poder."
+      },
+      {
+        "titulo": "12/ Desconfie de crack",
+        "texto": "Programa pirata é a porta de entrada mais comum de vírus no PC."
+      }
+    ]
+  },
+  {
+    "id": "022",
+    "status": "pendente",
+    "palavra_chave": "DRIVER",
+    "promessa": 12,
+    "legenda": "Driver da placa de vídeo NVIDIA: como atualizar do jeito certo e ganhar FPS sem erro 👇\n\nComenta \"DRIVER\" que eu te mando o PDF com os 12 no direct.\n\n• App NVIDIA e driver Game Ready\n• Instalação limpa\n• DDU pra driver com problema\n• Voltar driver antigo\n\nSalva pra não esquecer e compartilha com aquele amigo que joga com driver de 2 anos atrás.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#nvidia #driver #pcgamer #fps #geforce",
+    "rodape": "Comenta ==\"DRIVER\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Driver velho é FPS perdido e jogo travando.\n\nMas atualizar errado também dá problema.\n\nAqui estão 7 dos 12 passos do jeito certo:"
+      },
+      {
+        "titulo": "1/ Baixe do lugar certo",
+        "texto": "Só do site da NVIDIA ou pelo app NVIDIA. Nunca de site de \"drivers grátis\"."
+      },
+      {
+        "titulo": "2/ Game Ready",
+        "texto": "Pra jogar, escolha o driver **Game Ready**. O Studio é focado em programas de criação."
+      },
+      {
+        "titulo": "3/ Veja seu modelo",
+        "texto": "Gerenciador de Dispositivos > Adaptadores de vídeo mostra o nome exato da placa."
+      },
+      {
+        "titulo": "4/ Instalação limpa",
+        "texto": "Na instalação, marque a opção de **instalação limpa**. Ela reseta configurações antigas que dão conflito."
+      },
+      {
+        "titulo": "5/ Reinicie",
+        "texto": "Depois de instalar, reinicie o PC antes de abrir qualquer jogo."
+      },
+      {
+        "titulo": "6/ Driver novo travando?",
+        "texto": "No Gerenciador de Dispositivos > Propriedades > Driver, use **Reverter driver** pra voltar ao anterior."
+      },
+      {
+        "titulo": "7/ Não precisa toda semana",
+        "texto": "Atualize quando sair jogo novo que você vai jogar ou quando tiver problema."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ DDU",
+        "texto": "Se o driver estiver corrompido, o **Display Driver Uninstaller** remove tudo. Use no Modo de Segurança."
+      },
+      {
+        "titulo": "9/ Offline no DDU",
+        "texto": "Desconecte a internet antes de rodar o DDU, pra o Windows não instalar um driver sozinho no meio."
+      },
+      {
+        "titulo": "10/ Windows Update",
+        "texto": "O Windows às vezes instala driver genérico. Prefira sempre o da NVIDIA."
+      },
+      {
+        "titulo": "11/ Notebook",
+        "texto": "Em notebook gamer, o driver da NVIDIA funciona normal, mas mantenha também o driver de vídeo integrado atualizado."
+      },
+      {
+        "titulo": "12/ Versão instalada",
+        "texto": "No Painel de Controle NVIDIA > Informações do sistema você vê a versão do driver atual."
+      }
+    ]
+  },
+  {
+    "id": "023",
+    "status": "pendente",
+    "palavra_chave": "WHATSAPP",
+    "legenda": "Como bloquear conversa do WhatsApp com digital: esconda chats e grupos no celular 👇\n\nComenta \"WHATSAPP\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Bloquear conversa no WhatsApp\n• Pasta de conversas trancadas\n• Digital ou senha do celular\n\nSalva pra não esquecer e compartilha com aquele amigo que deixa o celular desbloqueado na mesa.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#whatsapp #privacidade #android #dicas",
+    "rodape": "Comenta ==\"WHATSAPP\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Alguém pegou seu celular e foi direto no WhatsApp?\n\nDá pra trancar só as conversas que você quiser.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ Tranca a conversa",
+        "texto": "A conversa sai da lista normal e vai pra uma pasta de **Conversas trancadas**."
+      },
+      {
+        "titulo": "2/ Abre com digital",
+        "texto": "Só abre com a digital ou o bloqueio do celular."
+      },
+      {
+        "titulo": "3/ Vale pra grupo",
+        "texto": "Funciona em conversa individual e em grupo."
+      },
+      {
+        "titulo": "4/ Notificação escondida",
+        "texto": "O conteúdo da mensagem não aparece na notificação de conversa trancada."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro onde fica a opção e como ativar."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo de como trancar conversas no WhatsApp 👇",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/shorts/Q0hh5CJ0iwY",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "024",
+    "status": "pendente",
+    "palavra_chave": "INICIAR",
+    "promessa": 12,
+    "legenda": "PC demorando pra ligar? 12 ajustes que deixam o Windows 11 iniciando muito mais rápido 👇\n\nComenta \"INICIAR\" que eu te mando o PDF com os 12 no direct.\n\n• Apps na inicialização do Windows\n• SSD vs HD\n• Inicialização rápida\n• Atualizações pendentes\n\nSalva pra não esquecer e compartilha com aquele amigo que liga o PC e vai fazer café esperando.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #pclento #dicasdepc #windows",
+    "rodape": "Comenta ==\"INICIAR\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Seu PC demora uma eternidade pra ligar?\n\nO culpado quase sempre é o que abre junto com o Windows.\n\nAqui estão 7 dos 12 ajustes:"
+      },
+      {
+        "titulo": "1/ Apps de inicialização",
+        "texto": "**Ctrl + Shift + Esc** > Aplicativos de inicialização. Desative o que tiver impacto alto e você não usa."
+      },
+      {
+        "titulo": "2/ Pelo Configurações",
+        "texto": "Configurações > Aplicativos > Inicialização mostra a mesma lista com botão de liga e desliga."
+      },
+      {
+        "titulo": "3/ Inicialização rápida",
+        "texto": "Painel de Controle > Opções de Energia > Escolher a função dos botões. Deixe a **Inicialização rápida** ligada."
+      },
+      {
+        "titulo": "4/ Reinicie de vez em quando",
+        "texto": "Com inicialização rápida, \"Desligar\" não zera tudo. **Reiniciar** limpa a memória de verdade."
+      },
+      {
+        "titulo": "5/ Atualizações pendentes",
+        "texto": "Update esperando reinício deixa o boot lento. Termine as atualizações."
+      },
+      {
+        "titulo": "6/ Menos ícones na bandeja",
+        "texto": "Cada ícone perto do relógio é um app rodando desde o boot."
+      },
+      {
+        "titulo": "7/ SSD",
+        "texto": "Se o Windows está num HD mecânico, trocar por SSD é o upgrade que mais muda o tempo de boot."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Tempo do último boot",
+        "texto": "No Gerenciador de Tarefas, aba Inicialização mostra o \"Tempo do último BIOS\"."
+      },
+      {
+        "titulo": "9/ Antivírus duplo",
+        "texto": "Dois antivírus juntos deixam o boot lento e brigam entre si. Fique com um."
+      },
+      {
+        "titulo": "10/ Serviços de terceiros",
+        "texto": "No msconfig > Serviços, marque \"Ocultar serviços Microsoft\" pra ver só os de terceiros."
+      },
+      {
+        "titulo": "11/ Drivers",
+        "texto": "Driver velho de chipset e armazenamento pode atrasar o boot. Atualize pelo site do fabricante."
+      },
+      {
+        "titulo": "12/ BIOS",
+        "texto": "Na BIOS, coloque o disco do Windows como primeiro na ordem de boot."
+      }
+    ]
+  },
+  {
+    "id": "025",
+    "status": "pendente",
+    "palavra_chave": "ESCONDIDO",
+    "promessa": 12,
+    "legenda": "Funções escondidas do Android: 12 truques que seu celular tem e você nunca usou 👇\n\nComenta \"ESCONDIDO\" que eu te mando o PDF com os 12 no direct.\n\n• Opções do desenvolvedor\n• Tela dividida e janela flutuante\n• Fixar app na tela\n• Compartilhar Wi-Fi por QR Code\n\nSalva pra não esquecer e compartilha com aquele amigo que acha que já conhece tudo do celular.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #dicasandroid #celular #truques",
+    "rodape": "Comenta ==\"ESCONDIDO\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Seu Android faz muito mais do que você usa.\n\nTem coisa útil escondida nos menus.\n\nAqui estão 7 dos 12 truques:"
+      },
+      {
+        "titulo": "1/ Wi-Fi por QR Code",
+        "texto": "Configurações > Wi-Fi > toque na rede > compartilhar. A visita lê o QR e conecta sem digitar senha."
+      },
+      {
+        "titulo": "2/ Tela dividida",
+        "texto": "Abra os apps recentes, toque no ícone do app e escolha **tela dividida**. Dois apps ao mesmo tempo."
+      },
+      {
+        "titulo": "3/ Fixar app",
+        "texto": "Ative **Fixação de app** em Segurança. Empreste o celular e a pessoa só usa aquele app."
+      },
+      {
+        "titulo": "4/ Lanterna e atalhos rápidos",
+        "texto": "Edite os blocos da barra de notificação pra deixar o que você mais usa no topo."
+      },
+      {
+        "titulo": "5/ Histórico de notificações",
+        "texto": "Ative em Notificações. Mostra aquela mensagem que você apagou sem querer."
+      },
+      {
+        "titulo": "6/ Modo para dirigir e dormir",
+        "texto": "Os **Modos e rotinas** (ou Bem-estar digital) silenciam o celular sozinhos no horário certo."
+      },
+      {
+        "titulo": "7/ Bem-estar digital",
+        "texto": "Mostra quanto tempo você passa em cada app e permite colocar limite."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Opções do desenvolvedor",
+        "texto": "7 toques no número da versão em Sobre o telefone liberam ajustes avançados."
+      },
+      {
+        "titulo": "9/ Localizar dispositivo",
+        "texto": "Ative o **Encontre Meu Dispositivo** do Google. Se perder o celular, você acha ou apaga ele pelo PC."
+      },
+      {
+        "titulo": "10/ Legendas instantâneas",
+        "texto": "O Android gera legenda de qualquer vídeo ou áudio (Legenda Instantânea), em vários aparelhos."
+      },
+      {
+        "titulo": "11/ Acesso rápido à câmera",
+        "texto": "Em muitos aparelhos, dois toques no botão de ligar abrem a câmera."
+      },
+      {
+        "titulo": "12/ Teclado com uma mão",
+        "texto": "No Gboard, ative o modo de uma mão pra digitar em celular grande."
+      }
+    ]
+  },
+  {
+    "id": "026",
+    "status": "pendente",
+    "palavra_chave": "MENU",
+    "legenda": "Menu do botão direito do Windows 11 ficou personalizável: veja as novidades e como ajustar 👇\n\nComenta \"MENU\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Novo menu de contexto do Windows 11\n• Explorador de Arquivos melhorado\n• Novidades da atualização\n\nSalva pra não esquecer e compartilha com aquele amigo que odeia o \"Mostrar mais opções\" do Windows 11.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #windows #novidades #dicasdepc",
+    "rodape": "Comenta ==\"MENU\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "O menu do botão direito do Windows 11 sempre foi uma bagunça.\n\nA Microsoft mudou isso numa atualização.\n\nOlha o que mudou:"
+      },
+      {
+        "titulo": "1/ Menu personalizável",
+        "texto": "O botão direito ganhou opção de personalizar o que aparece."
+      },
+      {
+        "titulo": "2/ Explorador melhor",
+        "texto": "A atualização trouxe ajustes no Explorador de Arquivos."
+      },
+      {
+        "titulo": "3/ Modo escuro",
+        "texto": "Mais telas do sistema respeitando o tema escuro."
+      },
+      {
+        "titulo": "4/ Como receber",
+        "texto": "Chega pelo Windows Update nas versões 25H2 e 26H2."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro tudo que mudou e como personalizar."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo com o novo menu do botão direito do Windows 11 👇",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/watch?v=aUkx9yRlgr0",
+          "botao": "Assistir vídeo"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/QhP55euPpx4",
+          "botao": "Versão curta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "027",
+    "status": "pendente",
+    "palavra_chave": "ESTUDOS",
+    "promessa": 12,
+    "legenda": "IA para estudar: 12 prompts do ChatGPT e Gemini pra aprender qualquer matéria mais rápido 👇\n\nComenta \"ESTUDOS\" que eu te mando o PDF com os 12 no direct.\n\n• Resumo e flashcards com IA\n• Simulado de prova\n• Explicação passo a passo\n• Plano de estudos\n\nSalva pra não esquecer e compartilha com aquele amigo que tem prova chegando.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#inteligenciaartificial #estudos #chatgpt #enem",
+    "rodape": "Comenta ==\"ESTUDOS\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Você estuda relendo o caderno.\n\nCom IA dá pra transformar qualquer matéria num professor particular.\n\nAqui estão 7 dos 12 prompts:"
+      },
+      {
+        "titulo": "1/ Explicação simples",
+        "texto": "\"Explique [tema] como se eu tivesse 12 anos, com um exemplo do dia a dia.\""
+      },
+      {
+        "titulo": "2/ Passo a passo",
+        "texto": "\"Resolva esse exercício passo a passo e explique cada etapa: [cole].\""
+      },
+      {
+        "titulo": "3/ Simulado",
+        "texto": "\"Crie 10 questões de múltipla escolha sobre [tema], nível [prova], com gabarito no final.\""
+      },
+      {
+        "titulo": "4/ Flashcards",
+        "texto": "\"Transforme esse texto em 15 flashcards de pergunta e resposta: [cole].\""
+      },
+      {
+        "titulo": "5/ Ache seu erro",
+        "texto": "\"Minha resposta foi [x]. Onde eu errei? Não me dê a resposta, me dê uma dica.\""
+      },
+      {
+        "titulo": "6/ Plano de estudos",
+        "texto": "\"Tenho [x] semanas até a prova de [matéria]. Monte um plano de 1 hora por dia.\""
+      },
+      {
+        "titulo": "7/ Resumo",
+        "texto": "\"Resuma esse capítulo em 10 tópicos e destaque o que mais cai em prova: [cole].\""
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Mapa mental",
+        "texto": "\"Organize [tema] em mapa mental em tópicos, do geral pro específico.\""
+      },
+      {
+        "titulo": "9/ Redação",
+        "texto": "\"Corrija minha redação pelos critérios do ENEM e diga a nota estimada de cada competência: [cole].\""
+      },
+      {
+        "titulo": "10/ Idiomas",
+        "texto": "\"Converse comigo em inglês sobre [tema] e corrija meus erros no final de cada resposta.\""
+      },
+      {
+        "titulo": "11/ Técnica Feynman",
+        "texto": "\"Vou explicar [tema]. Aponte o que eu expliquei errado ou incompleto.\""
+      },
+      {
+        "titulo": "12/ Confira",
+        "texto": "IA pode errar fórmula e data. Use o livro ou a aula como fonte final."
+      }
+    ]
+  },
+  {
+    "id": "028",
+    "status": "pendente",
+    "palavra_chave": "TEMPERATURA",
+    "promessa": 12,
+    "legenda": "PC esquentando muito? 12 jeitos de baixar a temperatura do PC e do notebook sem gastar 👇\n\nComenta \"TEMPERATURA\" que eu te mando o PDF com os 12 no direct.\n\n• Limpar poeira e trocar pasta térmica\n• Fluxo de ar no gabinete\n• Ver temperatura da CPU e GPU\n• Notebook gamer esquentando\n\nSalva pra não esquecer e compartilha com aquele amigo que joga com o notebook em cima da cama.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#pcgamer #temperatura #notebook #dicasdepc",
+    "rodape": "Comenta ==\"TEMPERATURA\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Calor deixa o PC lento, desliga do nada e encurta a vida das peças.\n\nQuase sempre dá pra resolver sem comprar nada.\n\nAqui estão 7 dos 12 jeitos:"
+      },
+      {
+        "titulo": "1/ Meça antes",
+        "texto": "Use HWMonitor ou HWiNFO (grátis). Sem saber a temperatura, você está chutando."
+      },
+      {
+        "titulo": "2/ Tire a poeira",
+        "texto": "Poeira no cooler e nas grades é a causa número 1. Limpe com ar comprimido, com o PC desligado."
+      },
+      {
+        "titulo": "3/ Ar entra e sai",
+        "texto": "Frente puxa ar frio, traseira e topo jogam ar quente pra fora. Ventoinha virada errada aquece tudo."
+      },
+      {
+        "titulo": "4/ Pasta térmica",
+        "texto": "Se o PC tem vários anos, a pasta seca. Trocar pode baixar vários graus."
+      },
+      {
+        "titulo": "5/ Notebook em superfície dura",
+        "texto": "Cama e sofá tampam a entrada de ar. Use mesa ou uma base com cooler."
+      },
+      {
+        "titulo": "6/ Cabos organizados",
+        "texto": "Cabo solto na frente das ventoinhas atrapalha o fluxo de ar dentro do gabinete."
+      },
+      {
+        "titulo": "7/ Limite o FPS",
+        "texto": "Rodar a 300 FPS num monitor de 60 Hz é calor à toa. Limite o FPS perto da taxa do monitor."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Curva das ventoinhas",
+        "texto": "Na BIOS ou no app da placa-mãe, deixe as ventoinhas acelerarem mais cedo."
+      },
+      {
+        "titulo": "9/ Gabinete longe da parede",
+        "texto": "Deixe espaço atrás do gabinete pro ar quente sair."
+      },
+      {
+        "titulo": "10/ Plano de energia",
+        "texto": "Pra uso leve, o modo equilibrado esquenta menos que o desempenho máximo."
+      },
+      {
+        "titulo": "11/ Cooler do processador",
+        "texto": "O cooler que vem na caixa costuma ser o mínimo. Um cooler melhor resolve CPU que vive no limite."
+      },
+      {
+        "titulo": "12/ Sinais de alerta",
+        "texto": "Desligamento sozinho durante jogo e ventoinha sempre no máximo pedem limpeza já."
+      }
+    ]
+  },
+  {
+    "id": "029",
+    "status": "pendente",
+    "palavra_chave": "WAZE",
+    "legenda": "Como colocar a voz do Dilera no Waze: tutorial atualizado em 1 minuto 👇\n\nComenta \"WAZE\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Voz personalizada no Waze\n• Instalar voz do Dilera\n• Gravar sua própria voz no Waze\n\nSalva pra não esquecer e compartilha com aquele amigo que só dirige com o Waze ligado.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#waze #dicas #celular #android",
+    "rodape": "Comenta ==\"WAZE\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "O Waze com voz de robô é chato.\n\nDá pra colocar a voz do Dilera em 1 minuto.\n\nOlha como funciona:"
+      },
+      {
+        "titulo": "1/ Voz personalizada",
+        "texto": "O Waze aceita vozes diferentes da padrão nas configurações de voz."
+      },
+      {
+        "titulo": "2/ Em 1 minuto",
+        "texto": "O processo é rápido: baixa, ativa e já sai usando."
+      },
+      {
+        "titulo": "3/ Sua própria voz",
+        "texto": "O Waze também deixa você gravar a sua voz em Configurações > Voz e som."
+      },
+      {
+        "titulo": "4/ Volte quando quiser",
+        "texto": "Dá pra trocar de volta pra voz original a qualquer hora."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro o método atualizado, do começo ao fim."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo de como colocar a voz do Dilera no Waze 👇\n\nCompartilha com aquele amigo que vive no trânsito.",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/watch?v=Wk7ozQWDxTY",
+          "botao": "Assistir vídeo"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/SYgbLgmh1cs",
+          "botao": "Versão curta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "030",
+    "status": "pendente",
+    "palavra_chave": "BACKUP",
+    "promessa": 12,
+    "legenda": "Backup grátis no Windows 11: 12 jeitos de nunca mais perder fotos e arquivos 👇\n\nComenta \"BACKUP\" que eu te mando o PDF com os 12 no direct.\n\n• Backup do Windows e OneDrive\n• Histórico de Arquivos\n• HD externo e regra 3-2-1\n• Google Fotos\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca fez backup e confia na sorte.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #backup #dicasdepc #windows",
+    "rodape": "Comenta ==\"BACKUP\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "HD queima sem avisar.\n\nE aí as fotos de anos vão junto.\n\nAqui estão 7 dos 12 jeitos de fazer backup sem pagar:"
+      },
+      {
+        "titulo": "1/ Regra 3-2-1",
+        "texto": "3 cópias, em 2 lugares diferentes, 1 fora de casa (nuvem). É o padrão de quem não perde arquivo."
+      },
+      {
+        "titulo": "2/ Backup do Windows",
+        "texto": "O app **Backup do Windows** salva pastas, configurações e apps na sua conta Microsoft."
+      },
+      {
+        "titulo": "3/ OneDrive",
+        "texto": "Ative o backup das pastas Área de Trabalho, Documentos e Imagens. A conta grátis tem 5 GB."
+      },
+      {
+        "titulo": "4/ Histórico de Arquivos",
+        "texto": "Painel de Controle > Histórico de Arquivos. Copia suas pastas pra um HD externo de tempos em tempos."
+      },
+      {
+        "titulo": "5/ HD externo",
+        "texto": "Um HD ou SSD externo guarda tudo sem mensalidade. Desconecte depois do backup."
+      },
+      {
+        "titulo": "6/ Google Fotos",
+        "texto": "Backup das fotos do celular automático. Os 15 GB grátis são divididos com Gmail e Drive."
+      },
+      {
+        "titulo": "7/ Teste a restauração",
+        "texto": "Backup que você nunca testou pode não funcionar. Abra um arquivo do backup de vez em quando."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Ransomware",
+        "texto": "Backup sempre conectado pode ser criptografado junto. Mantenha uma cópia desconectada."
+      },
+      {
+        "titulo": "9/ Ponto de restauração",
+        "texto": "Ative a Proteção do Sistema no disco C:. Ajuda a voltar o Windows depois de um driver ruim."
+      },
+      {
+        "titulo": "10/ Antes de formatar",
+        "texto": "Copie também favoritos do navegador, saves de jogos e a pasta Downloads."
+      },
+      {
+        "titulo": "11/ Senhas",
+        "texto": "Exporte ou sincronize as senhas do navegador antes de trocar de PC."
+      },
+      {
+        "titulo": "12/ Agenda",
+        "texto": "Coloque um lembrete mensal pra conferir se o backup está rodando."
+      }
+    ]
+  },
+  {
+    "id": "031",
+    "status": "pendente",
+    "palavra_chave": "SETUP",
+    "promessa": 12,
+    "legenda": "Setup errado dá dor nas costas: 12 ajustes de postura pra quem passa horas no PC 👇\n\nComenta \"SETUP\" que eu te mando o PDF com os 12 no direct.\n\n• Altura do monitor e da cadeira\n• Distância da tela\n• Posição do teclado e mouse\n• Pausas e iluminação\n\nSalva pra não esquecer e compartilha com aquele amigo que vive reclamando de dor nas costas.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#setup #ergonomia #homeoffice #pcgamer",
+    "rodape": "Comenta ==\"SETUP\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Dor no pescoço depois de horas no PC não é normal.\n\nÉ o setup que está errado.\n\nAqui estão 7 dos 12 ajustes:"
+      },
+      {
+        "titulo": "1/ Topo do monitor",
+        "texto": "A parte de cima da tela fica na altura dos olhos ou um pouco abaixo."
+      },
+      {
+        "titulo": "2/ Distância",
+        "texto": "Mais ou menos um braço esticado entre você e a tela."
+      },
+      {
+        "titulo": "3/ Pés no chão",
+        "texto": "Ajuste a cadeira pra os pés ficarem apoiados e o joelho perto de 90 graus."
+      },
+      {
+        "titulo": "4/ Cotovelo em 90",
+        "texto": "Teclado na altura do cotovelo. Ombro relaxado, não levantado."
+      },
+      {
+        "titulo": "5/ Lombar apoiada",
+        "texto": "Encoste a lombar na cadeira. Uma almofada simples ajuda se a cadeira não tem apoio."
+      },
+      {
+        "titulo": "6/ Notebook",
+        "texto": "Use suporte e teclado externo. Olhar pra baixo o dia todo força o pescoço."
+      },
+      {
+        "titulo": "7/ Pausas",
+        "texto": "A cada 1 hora, levante uns minutos. A cada 20 minutos, olhe pra longe por 20 segundos."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Luz",
+        "texto": "Evite janela atrás da tela ou de frente pra ela. Reflexo cansa a vista."
+      },
+      {
+        "titulo": "9/ Brilho",
+        "texto": "Brilho da tela parecido com a claridade do ambiente cansa menos."
+      },
+      {
+        "titulo": "10/ Mouse perto",
+        "texto": "Mouse longe do corpo força o ombro. Deixe ele colado no teclado."
+      },
+      {
+        "titulo": "11/ Dois monitores",
+        "texto": "O principal na sua frente, o secundário do lado. Nada de pescoço virado o dia todo."
+      },
+      {
+        "titulo": "12/ Filtro de luz",
+        "texto": "O **Luz noturna** do Windows deixa a tela mais quente à noite."
+      }
+    ]
+  },
+  {
+    "id": "032",
+    "status": "pendente",
+    "palavra_chave": "MONITOR",
+    "legenda": "Seu monitor de 144 Hz pode estar rodando em 60 Hz: como mudar a taxa de atualização no Windows 11 👇\n\nComenta \"MONITOR\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Taxa de atualização do monitor\n• Monitor 144 Hz e 165 Hz\n• Configuração de tela no Windows 11\n\nSalva pra não esquecer e compartilha com aquele amigo que comprou monitor gamer e nunca mexeu nisso.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#monitor #windows11 #pcgamer #fps",
+    "rodape": "Comenta ==\"MONITOR\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Você comprou monitor de 144 Hz.\n\nMas o Windows pode estar usando 60 Hz desde o primeiro dia.\n\nOlha como conferir:"
+      },
+      {
+        "titulo": "1/ Onde fica",
+        "texto": "Configurações > Sistema > Tela > Tela avançada > **Escolher uma taxa de atualização**."
+      },
+      {
+        "titulo": "2/ Escolha a maior",
+        "texto": "Selecione 144 Hz, 165 Hz ou o máximo do seu monitor."
+      },
+      {
+        "titulo": "3/ Não aparece?",
+        "texto": "Cabo e porta importam. Use DisplayPort ou um HDMI compatível com a taxa do monitor."
+      },
+      {
+        "titulo": "4/ Na placa de vídeo",
+        "texto": "Ligue o cabo na placa de vídeo, não na saída da placa-mãe."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro a mudança na prática."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo de como mudar a taxa de atualização do monitor 👇",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/shorts/pXqLSCksw4Q",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "033",
+    "status": "pendente",
+    "palavra_chave": "ESPACO",
+    "promessa": 12,
+    "legenda": "Celular sem espaço? 12 jeitos de liberar armazenamento no Android sem apagar fotos 👇\n\nComenta \"ESPACO\" que eu te mando o PDF com os 12 no direct.\n\n• WhatsApp ocupando espaço\n• Limpar cache de apps\n• Google Fotos e Files do Google\n• Arquivar apps no Android\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com o aviso de armazenamento cheio.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #celular #armazenamento #dicasandroid",
+    "rodape": "Comenta ==\"ESPACO\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "\"Armazenamento cheio\" de novo?\n\nO vilão quase nunca são as suas fotos.\n\nAqui estão 7 dos 12 jeitos de liberar espaço:"
+      },
+      {
+        "titulo": "1/ WhatsApp",
+        "texto": "No app: Configurações > Armazenamento e dados > **Gerenciar armazenamento**. Apague vídeos repetidos e grandes."
+      },
+      {
+        "titulo": "2/ Files do Google",
+        "texto": "O app Files tem uma aba de limpeza que acha arquivos duplicados, grandes e lixo."
+      },
+      {
+        "titulo": "3/ Cache de app",
+        "texto": "Configurações > Apps > app pesado > Armazenamento > **Limpar cache**. Não apaga sua conta."
+      },
+      {
+        "titulo": "4/ Google Fotos",
+        "texto": "Depois do backup, use **Liberar espaço** no app. Apaga só o que já está salvo na nuvem."
+      },
+      {
+        "titulo": "5/ Downloads",
+        "texto": "A pasta Downloads acumula PDFs e instaladores velhos. Ordene por tamanho e apague."
+      },
+      {
+        "titulo": "6/ Arquivar apps",
+        "texto": "O Android e a Play Store conseguem arquivar apps pouco usados: libera espaço e mantém seus dados."
+      },
+      {
+        "titulo": "7/ Downloads de streaming",
+        "texto": "Spotify, Netflix e YouTube guardam muito conteúdo offline. Apague o que já viu."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Grupos automáticos",
+        "texto": "Desative o download automático de mídia no WhatsApp em Armazenamento e dados."
+      },
+      {
+        "titulo": "9/ Vídeo 4K",
+        "texto": "Gravar em 4K 60 fps ocupa muito. Use 1080p no dia a dia."
+      },
+      {
+        "titulo": "10/ Telegram",
+        "texto": "Configurações > Dados e armazenamento > Uso do armazenamento limpa o cache do Telegram."
+      },
+      {
+        "titulo": "11/ Cartão de memória",
+        "texto": "Se seu celular aceita microSD, mande fotos e vídeos pra ele."
+      },
+      {
+        "titulo": "12/ Navegador",
+        "texto": "Limpe o cache do Chrome em Configurações > Privacidade."
+      }
+    ]
+  },
+  {
+    "id": "034",
+    "status": "pendente",
+    "palavra_chave": "CMD",
+    "promessa": 12,
+    "legenda": "Comandos do CMD que todo mundo devia saber: 12 comandos úteis do Prompt de Comando no Windows 👇\n\nComenta \"CMD\" que eu te mando o PDF com os 12 no direct.\n\n• sfc /scannow e DISM\n• ipconfig /flushdns\n• Relatório de bateria\n• Senha do Wi-Fi salva\n\nSalva pra não esquecer e compartilha com aquele amigo que tem medo da tela preta do CMD.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #cmd #dicasdepc #windows",
+    "rodape": "Comenta ==\"CMD\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "A tela preta do CMD assusta.\n\nMas ela resolve em segundos o que levaria horas.\n\nAqui estão 7 dos 12 comandos:"
+      },
+      {
+        "titulo": "1/ sfc /scannow",
+        "texto": "Verifica e corrige arquivos do Windows corrompidos. Rode o CMD **como administrador**."
+      },
+      {
+        "titulo": "2/ DISM",
+        "texto": "**DISM /Online /Cleanup-Image /RestoreHealth** repara a imagem do Windows. Rode antes do sfc quando nada resolve."
+      },
+      {
+        "titulo": "3/ ipconfig /flushdns",
+        "texto": "Limpa o cache de DNS. Ajuda quando um site não abre só no seu PC."
+      },
+      {
+        "titulo": "4/ Senha do Wi-Fi",
+        "texto": "**netsh wlan show profile name=\"REDE\" key=clear** mostra a senha salva em \"Conteúdo da chave\"."
+      },
+      {
+        "titulo": "5/ Relatório de bateria",
+        "texto": "**powercfg /batteryreport** gera um relatório da saúde da bateria do notebook."
+      },
+      {
+        "titulo": "6/ Ping",
+        "texto": "**ping google.com -t** testa se a conexão está caindo. Ctrl + C para."
+      },
+      {
+        "titulo": "7/ Desligar programado",
+        "texto": "**shutdown /s /t 3600** desliga o PC em 1 hora. **shutdown /a** cancela."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ systeminfo",
+        "texto": "Mostra versão do Windows, RAM, data de instalação e mais."
+      },
+      {
+        "titulo": "9/ chkdsk",
+        "texto": "**chkdsk C: /f** procura e corrige erros no disco (pede reinício pro disco do sistema)."
+      },
+      {
+        "titulo": "10/ tracert",
+        "texto": "**tracert google.com** mostra em qual ponto a conexão fica lenta."
+      },
+      {
+        "titulo": "11/ winget upgrade",
+        "texto": "**winget upgrade --all** atualiza de uma vez os programas compatíveis."
+      },
+      {
+        "titulo": "12/ tasklist e taskkill",
+        "texto": "**tasklist** lista os processos e **taskkill /im nome.exe /f** fecha um travado."
+      }
+    ]
+  },
+  {
+    "id": "035",
+    "status": "pendente",
+    "palavra_chave": "GOLPE",
+    "legenda": "Como saber se um site é confiável antes de comprar: dicas pra não cair em golpe nas compras de fim de ano 👇\n\nComenta \"GOLPE\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Site de compra falso\n• Golpe de Pix e boleto\n• Conferir loja antes de pagar\n\nSalva pra não esquecer e compartilha com aquele amigo que compra tudo que vê em anúncio.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#golpe #compraonline #seguranca #dicas",
+    "rodape": "Comenta ==\"GOLPE\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Fim de ano é época de site falso.\n\nAntes de pagar, confira esses sinais.\n\nOlha o que fazer:"
+      },
+      {
+        "titulo": "1/ Preço bom demais",
+        "texto": "Desconto absurdo em produto caro é o sinal número 1 de golpe."
+      },
+      {
+        "titulo": "2/ Confira o endereço",
+        "texto": "Site falso imita o nome da loja com letra trocada. Digite o endereço você mesmo."
+      },
+      {
+        "titulo": "3/ Cadeado não basta",
+        "texto": "HTTPS só diz que a conexão é criptografada, não que a loja é honesta."
+      },
+      {
+        "titulo": "4/ Pesquise a loja",
+        "texto": "Procure o nome no Reclame Aqui e veja CNPJ e contato no rodapé do site."
+      },
+      {
+        "titulo": "5/ Pagamento",
+        "texto": "Só Pix sem outra opção, ou Pix pra pessoa física, é alerta vermelho."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo de como saber se um site é confiável 👇\n\nCompartilha com quem vai comprar presente pela internet.",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/shorts/BXKf2cnMG-M",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "036",
+    "status": "pendente",
+    "palavra_chave": "IMAGEM",
+    "promessa": 12,
+    "legenda": "IA para criar imagens grátis: 12 dicas de prompt pra gerar imagens com IA muito melhores 👇\n\nComenta \"IMAGEM\" que eu te mando o PDF com os 12 no direct.\n\n• Gerar imagem com IA grátis\n• Prompt com estilo e iluminação\n• Formato pra Instagram e YouTube\n• Editar imagem com IA\n\nSalva pra não esquecer e compartilha com aquele amigo que quer fazer arte mas não sabe desenhar.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#inteligenciaartificial #ia #design #chatgpt",
+    "rodape": "Comenta ==\"IMAGEM\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Você pede \"um gato\" pra IA e recebe uma imagem sem graça.\n\nO segredo está no prompt.\n\nAqui estão 7 das 12 dicas:"
+      },
+      {
+        "titulo": "1/ Ferramentas com plano grátis",
+        "texto": "ChatGPT, Gemini, Microsoft Designer e Canva geram imagens, com limite diário no plano grátis."
+      },
+      {
+        "titulo": "2/ Sujeito + ação",
+        "texto": "Descreva quem e o que está fazendo: \"um gato laranja dormindo em cima de um notebook\"."
+      },
+      {
+        "titulo": "3/ Estilo",
+        "texto": "Diga o estilo: foto realista, desenho 3D, anime, aquarela, pixel art."
+      },
+      {
+        "titulo": "4/ Luz",
+        "texto": "\"Luz de fim de tarde\", \"neon azul\", \"estúdio\". A iluminação muda a imagem inteira."
+      },
+      {
+        "titulo": "5/ Ângulo",
+        "texto": "\"Vista de cima\", \"close\", \"grande angular\". Fica parecendo foto de verdade."
+      },
+      {
+        "titulo": "6/ Formato",
+        "texto": "Peça proporção: 9:16 pra story, 4:5 pra feed, 16:9 pra thumbnail."
+      },
+      {
+        "titulo": "7/ Ajuste em cima",
+        "texto": "Não comece do zero. Peça \"mesma imagem, mas de noite\" e vá refinando."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Texto na imagem",
+        "texto": "Coloque o texto entre aspas e peça letra grande. Confira a ortografia."
+      },
+      {
+        "titulo": "9/ Referência",
+        "texto": "Algumas IAs aceitam uma imagem sua de base pra manter estilo ou personagem."
+      },
+      {
+        "titulo": "10/ Evite",
+        "texto": "Diga o que não quer: \"sem texto\", \"sem pessoas no fundo\"."
+      },
+      {
+        "titulo": "11/ Direitos",
+        "texto": "Não use rosto de pessoa real nem marca de outra empresa sem permissão."
+      },
+      {
+        "titulo": "12/ Melhore a resolução",
+        "texto": "Pra impressão, use uma ferramenta de aumentar resolução (upscale) no final."
+      }
+    ]
+  },
+  {
+    "id": "037",
+    "status": "pendente",
+    "palavra_chave": "CARREGADOR",
+    "promessa": 12,
+    "legenda": "Carregador de celular: 12 coisas que você precisa saber antes de comprar (watts, cabo e USB-C PD) 👇\n\nComenta \"CARREGADOR\" que eu te mando o PDF com os 12 no direct.\n\n• Carregador turbo e USB-C PD\n• Cabo certo pra carregar rápido\n• Carregador falso\n• Carregamento sem fio\n\nSalva pra não esquecer e compartilha com aquele amigo que carrega o celular em qualquer carregador.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#carregador #celular #android #tecnologia",
+    "rodape": "Comenta ==\"CARREGADOR\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Carregador potente não estraga seu celular.\n\nO que estraga é carregador ruim.\n\nAqui estão 7 das 12 coisas que você precisa saber:"
+      },
+      {
+        "titulo": "1/ Watts",
+        "texto": "Potência (W) = tensão (V) × corrente (A). Mais watts só ajuda se o celular aceitar aquela potência."
+      },
+      {
+        "titulo": "2/ O celular manda",
+        "texto": "O celular só puxa a potência que suporta. Um carregador de 65 W carrega um celular de 25 W com segurança."
+      },
+      {
+        "titulo": "3/ USB-C PD",
+        "texto": "**Power Delivery** é o padrão de carga rápida mais compatível. Prefira carregador com PD."
+      },
+      {
+        "titulo": "4/ PPS",
+        "texto": "Muitos Samsung usam **PPS** (parte do USB PD) pra carga super rápida. Confira se o carregador tem PPS."
+      },
+      {
+        "titulo": "5/ Cabo importa",
+        "texto": "Cabo fraco limita a carga. Acima de 60 W, o cabo USB-C precisa ser de 5 A (com chip e-marker)."
+      },
+      {
+        "titulo": "6/ Selo Anatel",
+        "texto": "Carregador sem homologação Anatel pode esquentar e danificar a bateria."
+      },
+      {
+        "titulo": "7/ GaN",
+        "texto": "Carregador GaN é menor e esquenta menos com a mesma potência."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Sem fio é mais lento",
+        "texto": "Carregamento sem fio perde energia em calor. Prático, mas mais lento e mais quente."
+      },
+      {
+        "titulo": "9/ Qi2",
+        "texto": "O padrão Qi2 tem ímãs pra alinhar o celular, parecido com MagSafe."
+      },
+      {
+        "titulo": "10/ Notebook",
+        "texto": "Muitos notebooks carregam por USB-C PD. Um carregador de 65 W pode servir pro notebook e pro celular."
+      },
+      {
+        "titulo": "11/ Várias portas",
+        "texto": "Em carregador com 2 portas, a potência se divide quando você liga dois aparelhos."
+      },
+      {
+        "titulo": "12/ Calor",
+        "texto": "Celular muito quente carregando reduz a velocidade sozinho. Tire a capinha grossa se esquentar."
+      }
+    ]
+  },
+  {
+    "id": "038",
+    "status": "pendente",
+    "palavra_chave": "RAM",
+    "legenda": "Como ver a frequência da memória RAM pelo CMD (sem programa): descubra quantos MHz tem seu PC 👇\n\nComenta \"RAM\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Frequência da RAM em MHz\n• Comando do CMD\n• XMP e DOCP ativado\n\nSalva pra não esquecer e compartilha com aquele amigo que montou o PC e nunca ativou o XMP.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#memoriaram #pcgamer #windows11 #dicasdepc",
+    "rodape": "Comenta ==\"RAM\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Sua RAM de 3200 MHz pode estar rodando bem abaixo disso.\n\nDá pra conferir em segundos, sem instalar nada.\n\nOlha como:"
+      },
+      {
+        "titulo": "1/ Pelo CMD",
+        "texto": "Um comando no Prompt de Comando mostra a velocidade da memória em MHz."
+      },
+      {
+        "titulo": "2/ Pelo Gerenciador",
+        "texto": "**Ctrl + Shift + Esc** > Desempenho > Memória também mostra a **Velocidade**."
+      },
+      {
+        "titulo": "3/ Abaixo do esperado?",
+        "texto": "Memória costuma vir em velocidade padrão. Ative o **XMP** (Intel) ou **EXPO/DOCP** (AMD) na BIOS."
+      },
+      {
+        "titulo": "4/ Dual channel",
+        "texto": "Dois pentes iguais nos slots certos rendem mais que um pente só."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro o comando na prática."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo com o comando pra ver a frequência da RAM 👇",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/shorts/26CRi6X1e-s",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "039",
+    "status": "pendente",
+    "palavra_chave": "DNS",
+    "promessa": 12,
+    "legenda": "Trocar o DNS no Windows 11 e Android: 12 dicas pra sites abrirem mais rápido e com mais segurança 👇\n\nComenta \"DNS\" que eu te mando o PDF com os 12 no direct.\n\n• DNS Cloudflare 1.1.1.1 e Google 8.8.8.8\n• DNS privado no Android\n• DNS criptografado no Windows 11\n• Site que não abre\n\nSalva pra não esquecer e compartilha com aquele amigo que vive dizendo que a internet está lenta.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#internet #dns #windows11 #android",
+    "rodape": "Comenta ==\"DNS\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Site demorando pra abrir com internet boa?\n\nPode ser o DNS da operadora.\n\nAqui estão 7 das 12 dicas:"
+      },
+      {
+        "titulo": "1/ O que é DNS",
+        "texto": "É a \"lista telefônica\" da internet: transforma o nome do site no endereço do servidor."
+      },
+      {
+        "titulo": "2/ Não aumenta a velocidade",
+        "texto": "DNS não muda seu plano. Ele deixa a abertura de sites mais rápida e estável."
+      },
+      {
+        "titulo": "3/ Cloudflare",
+        "texto": "**1.1.1.1** e **1.0.0.1**. Rápido e focado em privacidade."
+      },
+      {
+        "titulo": "4/ Google",
+        "texto": "**8.8.8.8** e **8.8.4.4**. Estável e funciona em qualquer lugar."
+      },
+      {
+        "titulo": "5/ Windows 11",
+        "texto": "Configurações > Rede e Internet > sua conexão > **Atribuição de servidor DNS** > Editar > Manual."
+      },
+      {
+        "titulo": "6/ DNS criptografado",
+        "texto": "Na mesma tela, escolha **Criptografado (DNS sobre HTTPS)** pra ninguém espiar seus acessos."
+      },
+      {
+        "titulo": "7/ Android",
+        "texto": "Configurações > Rede > **DNS privado** > digite **one.one.one.one** ou **dns.google**."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Quad9",
+        "texto": "**9.9.9.9** bloqueia sites maliciosos conhecidos."
+      },
+      {
+        "titulo": "9/ No roteador",
+        "texto": "Trocar o DNS no roteador vale pra todos os aparelhos da casa."
+      },
+      {
+        "titulo": "10/ Depois de trocar",
+        "texto": "Rode **ipconfig /flushdns** no CMD pra limpar o cache antigo."
+      },
+      {
+        "titulo": "11/ Teste",
+        "texto": "Se algum site parar de abrir, volte pro automático e compare."
+      },
+      {
+        "titulo": "12/ Proteção pra crianças",
+        "texto": "O **1.1.1.3** da Cloudflare bloqueia malware e conteúdo adulto."
+      }
+    ]
+  },
+  {
+    "id": "040",
+    "status": "pendente",
+    "palavra_chave": "COLAR",
+    "promessa": 12,
+    "legenda": "Área de transferência do Windows 11: 12 truques do Ctrl+C e Ctrl+V que quase ninguém conhece 👇\n\nComenta \"COLAR\" que eu te mando o PDF com os 12 no direct.\n\n• Histórico com Win+V\n• Fixar textos que você usa sempre\n• Colar sem formatação\n• Emojis e símbolos\n\nSalva pra não esquecer e compartilha com aquele amigo que copia e cola a mesma coisa 50 vezes por dia.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #atalhos #produtividade #windows",
+    "rodape": "Comenta ==\"COLAR\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Você copia uma coisa e perde a anterior.\n\nO Windows guarda um histórico e quase ninguém usa.\n\nAqui estão 7 dos 12 truques:"
+      },
+      {
+        "titulo": "1/ Histórico",
+        "texto": "Aperte **Win + V** e ative. Agora o Windows guarda tudo que você copiou."
+      },
+      {
+        "titulo": "2/ Escolha o que colar",
+        "texto": "No Win + V, clique em qualquer item antigo pra colar de novo."
+      },
+      {
+        "titulo": "3/ Fixe itens",
+        "texto": "Clique no alfinete pra fixar e-mail, endereço ou resposta pronta. Fica salvo até depois de reiniciar."
+      },
+      {
+        "titulo": "4/ Imagens também",
+        "texto": "O histórico guarda prints e imagens, não só texto."
+      },
+      {
+        "titulo": "5/ Sem formatação",
+        "texto": "**Ctrl + Shift + V** cola só o texto em navegadores e em muitos apps."
+      },
+      {
+        "titulo": "6/ Emojis",
+        "texto": "**Win + .** abre emojis, GIFs e símbolos como ©, ° e →."
+      },
+      {
+        "titulo": "7/ Limpar",
+        "texto": "No Win + V, use **Limpar tudo** pra apagar o histórico (os fixados ficam)."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Entre PCs",
+        "texto": "Em Configurações > Sistema > Área de transferência, ative a sincronização entre dispositivos com a mesma conta."
+      },
+      {
+        "titulo": "9/ Celular",
+        "texto": "Com o Link para o Celular e SwiftKey, dá pra copiar no PC e colar no Android."
+      },
+      {
+        "titulo": "10/ Texto da imagem",
+        "texto": "Na Ferramenta de Captura, as Ações de texto copiam o texto de um print."
+      },
+      {
+        "titulo": "11/ Selecionar palavra",
+        "texto": "**Ctrl + Shift + setas** seleciona palavra por palavra."
+      },
+      {
+        "titulo": "12/ Desfazer",
+        "texto": "**Ctrl + Z** desfaz e **Ctrl + Y** refaz na maioria dos apps."
+      }
+    ]
+  },
+  {
+    "id": "041",
+    "status": "pendente",
+    "palavra_chave": "DEX",
+    "legenda": "Samsung DeX em qualquer celular: use seu Android como computador no PC (Xiaomi, Motorola e mais) 👇\n\nComenta \"DEX\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Android como PC\n• App grátis do GitHub\n• Mouse e teclado do PC no celular\n\nSalva pra não esquecer e compartilha com aquele amigo que tem celular Xiaomi ou Motorola.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #samsungdex #celular #tecnologia",
+    "rodape": "Comenta ==\"DEX\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Seu celular pode virar um computador.\n\nE não precisa ser Samsung.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ Modo desktop no PC",
+        "texto": "O Android abre no Windows como uma área de trabalho, com janelas."
+      },
+      {
+        "titulo": "2/ Usa o seu setup",
+        "texto": "Mouse, teclado, headset e portas USB do PC funcionam no celular."
+      },
+      {
+        "titulo": "3/ App grátis",
+        "texto": "É o **Android Dex**, um app gratuito do GitHub."
+      },
+      {
+        "titulo": "4/ Várias marcas",
+        "texto": "Funciona em Xiaomi, Motorola e outras, não só Samsung."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro onde baixar a versão certa e como configurar."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo do DeX em qualquer celular 👇\n\nTem a versão curta no segundo botão.",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/watch?v=kFTRrF1ZjE0",
+          "botao": "Assistir vídeo"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/t13TEx3vwR0",
+          "botao": "Versão curta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "042",
+    "status": "pendente",
+    "palavra_chave": "STEAM",
+    "promessa": 12,
+    "legenda": "Truques da Steam que todo gamer devia saber: 12 recursos escondidos (reembolso, FPS e mais) 👇\n\nComenta \"STEAM\" que eu te mando o PDF com os 12 no direct.\n\n• Reembolso na Steam\n• Contador de FPS da Steam\n• Família Steam\n• Mover jogo de disco\n\nSalva pra não esquecer e compartilha com aquele amigo que tem 300 jogos na Steam e joga 2.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#steam #pcgamer #games #jogos",
+    "rodape": "Comenta ==\"STEAM\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Você usa a Steam só pra comprar e abrir jogo.\n\nTem recurso escondido que economiza dinheiro e FPS.\n\nAqui estão 7 dos 12:"
+      },
+      {
+        "titulo": "1/ Reembolso",
+        "texto": "Jogo comprado há menos de 14 dias e jogado por menos de 2 horas pode ser reembolsado."
+      },
+      {
+        "titulo": "2/ Contador de FPS",
+        "texto": "Configurações > Em jogo > ative o **contador de FPS** ou o monitor de desempenho."
+      },
+      {
+        "titulo": "3/ Lista de desejos",
+        "texto": "Adicione o jogo e a Steam avisa por e-mail quando entrar em promoção."
+      },
+      {
+        "titulo": "4/ Família Steam",
+        "texto": "Compartilhe a biblioteca com quem mora com você, cada um na sua conta."
+      },
+      {
+        "titulo": "5/ Verificar arquivos",
+        "texto": "Jogo travando? Propriedades > Arquivos instalados > **Verificar integridade**."
+      },
+      {
+        "titulo": "6/ Mover jogo",
+        "texto": "Em Configurações > Armazenamento, mova o jogo pra outro disco sem baixar de novo."
+      },
+      {
+        "titulo": "7/ Remote Play",
+        "texto": "Jogue os jogos do PC na TV ou no celular pelo app Steam Link."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Controle",
+        "texto": "A Steam configura controle de Xbox, PlayStation e outros no **Steam Input**."
+      },
+      {
+        "titulo": "9/ Big Picture",
+        "texto": "Modo de tela cheia feito pra jogar na TV com controle."
+      },
+      {
+        "titulo": "10/ Downloads à noite",
+        "texto": "Agende downloads e atualizações pra horários que você não usa a internet."
+      },
+      {
+        "titulo": "11/ Nuvem",
+        "texto": "A maioria dos jogos salva o progresso na Steam Cloud. Formatou, baixou, continuou."
+      },
+      {
+        "titulo": "12/ Promoções",
+        "texto": "A Steam faz grandes promoções sazonais, como a de fim de ano. Deixe a lista de desejos pronta."
+      }
+    ]
+  },
+  {
+    "id": "043",
+    "status": "pendente",
+    "palavra_chave": "PLANILHA",
+    "promessa": 12,
+    "legenda": "IA no Excel e Google Planilhas: 12 prompts pra criar fórmulas sem saber fórmula nenhuma 👇\n\nComenta \"PLANILHA\" que eu te mando o PDF com os 12 no direct.\n\n• Fórmula de Excel com ChatGPT\n• PROCX e SOMASES explicados\n• Corrigir erro #N/D\n• Limpar dados bagunçados\n\nSalva pra não esquecer e compartilha com aquele amigo que trava toda vez que abre uma planilha.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#excel #planilha #inteligenciaartificial #chatgpt",
+    "rodape": "Comenta ==\"PLANILHA\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Você não precisa decorar fórmula do Excel.\n\nPrecisa saber pedir pra IA.\n\nAqui estão 7 dos 12 prompts:"
+      },
+      {
+        "titulo": "1/ Fórmula pronta",
+        "texto": "\"No Excel, coluna A tem nomes e B tem valores. Quero a soma dos valores do nome em D2. Me dê a fórmula.\""
+      },
+      {
+        "titulo": "2/ Explique a fórmula",
+        "texto": "\"Explique o que essa fórmula faz, parte por parte: [cole].\""
+      },
+      {
+        "titulo": "3/ Erro",
+        "texto": "\"Minha fórmula dá #N/D: [cole]. Por que e como corrijo?\""
+      },
+      {
+        "titulo": "4/ PROCX",
+        "texto": "\"Use PROCX pra buscar o preço do produto em E2 na tabela A:C e retornar 0 se não achar.\""
+      },
+      {
+        "titulo": "5/ Somar com condição",
+        "texto": "\"Monte um SOMASES que soma B quando A for 'Pix' e C for de dezembro.\""
+      },
+      {
+        "titulo": "6/ Limpar dados",
+        "texto": "\"Como separo nome e sobrenome da coluna A em duas colunas?\""
+      },
+      {
+        "titulo": "7/ Formatação condicional",
+        "texto": "\"Como pinto de vermelho as linhas com vencimento já passado?\""
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Planilha do zero",
+        "texto": "\"Monte uma planilha de controle de gastos mensais: colunas, categorias e fórmulas de total.\""
+      },
+      {
+        "titulo": "9/ Gráfico",
+        "texto": "\"Que gráfico mostra melhor gastos por categoria ao longo dos meses? Como faço?\""
+      },
+      {
+        "titulo": "10/ Tabela dinâmica",
+        "texto": "\"Explique passo a passo como fazer uma tabela dinâmica de vendas por vendedor.\""
+      },
+      {
+        "titulo": "11/ Google Planilhas",
+        "texto": "Avise a IA se é Excel ou Google Planilhas. Algumas fórmulas mudam."
+      },
+      {
+        "titulo": "12/ Teste antes",
+        "texto": "Teste a fórmula em 2 ou 3 linhas antes de arrastar pra planilha toda."
+      }
+    ]
+  },
+  {
+    "id": "044",
+    "status": "pendente",
+    "palavra_chave": "POWERBANK",
+    "legenda": "Powerbank magnético que gruda no celular e carrega sem fio: 10.000mAh com display 👇\n\nComenta \"POWERBANK\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Powerbank MagSafe 10.000mAh\n• Carregamento sem fio até 15W\n• USB-C e USB-A\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com a bateria do celular acabando na rua.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#powerbank #carregador #celular #gadgets",
+    "rodape": "Comenta ==\"POWERBANK\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Esse powerbank gruda atrás do celular.\n\nE carrega sem fio, sem cabo pendurado.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ Magnético",
+        "texto": "Gruda atrás do celular compatível com MagSafe."
+      },
+      {
+        "titulo": "2/ 10.000 mAh",
+        "texto": "Capacidade pra recargas extras no dia."
+      },
+      {
+        "titulo": "3/ Sem fio até 15 W",
+        "texto": "Carrega encostado, sem precisar de cabo."
+      },
+      {
+        "titulo": "4/ Display",
+        "texto": "Mostra a bateria restante em número."
+      },
+      {
+        "titulo": "5/ Portas",
+        "texto": "USB-C (entrada e saída) e USB-A pra carregar outro aparelho com cabo."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo do powerbank magnético 👇\n\nO link com desconto tá na descrição do vídeo.",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/watch?v=9ee1wzFrGhY",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "045",
+    "status": "pendente",
+    "palavra_chave": "FORMATAR",
+    "promessa": 12,
+    "legenda": "Como formatar o PC do jeito certo: checklist de 12 passos pra não perder nada no Windows 11 👇\n\nComenta \"FORMATAR\" que eu te mando o PDF com os 12 no direct.\n\n• Backup antes de formatar\n• Pendrive com a Ferramenta de Criação de Mídia\n• Licença do Windows\n• Drivers depois de formatar\n\nSalva pra não esquecer e compartilha com aquele amigo que formata o PC e perde tudo.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #formatar #dicasdepc #windows",
+    "rodape": "Comenta ==\"FORMATAR\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Formatar sem checklist é perder arquivo, licença e um dia inteiro.\n\nFaz nessa ordem.\n\nAqui estão 7 dos 12 passos:"
+      },
+      {
+        "titulo": "1/ Backup",
+        "texto": "Documentos, fotos, Downloads, saves de jogos e favoritos do navegador num HD externo ou nuvem."
+      },
+      {
+        "titulo": "2/ Licença",
+        "texto": "Em Configurações > Sistema > Ativação, confira se a licença está vinculada à sua conta Microsoft."
+      },
+      {
+        "titulo": "3/ Pendrive de 8 GB",
+        "texto": "Baixe a **Ferramenta de Criação de Mídia** no site da Microsoft e crie o pendrive de instalação."
+      },
+      {
+        "titulo": "4/ Ou sem pendrive",
+        "texto": "Configurações > Sistema > Recuperação > **Restaurar o PC** > \"Download na nuvem\" reinstala sem pendrive."
+      },
+      {
+        "titulo": "5/ Boot pelo pendrive",
+        "texto": "Ligue o PC apertando a tecla do menu de boot (F12, F11, F8 ou Esc, depende da marca)."
+      },
+      {
+        "titulo": "6/ Apague as partições certas",
+        "texto": "Exclua só as partições do disco do Windows. Outros discos, deixe quieto."
+      },
+      {
+        "titulo": "7/ Depois de instalar",
+        "texto": "Rode o Windows Update até não ter mais nada e instale o driver de vídeo do fabricante."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Drivers da placa-mãe",
+        "texto": "Baixe chipset e rede no site do fabricante da placa-mãe ou do notebook."
+      },
+      {
+        "titulo": "9/ Programas de uma vez",
+        "texto": "Use **winget** ou Ninite pra instalar vários programas grátis de uma vez."
+      },
+      {
+        "titulo": "10/ Senhas",
+        "texto": "Faça login no navegador antes pra sincronizar senhas e favoritos."
+      },
+      {
+        "titulo": "11/ Wi-Fi sem driver",
+        "texto": "Deixe o driver de rede no pendrive, caso o Wi-Fi não funcione depois de instalar."
+      },
+      {
+        "titulo": "12/ Ponto de restauração",
+        "texto": "Com tudo instalado, crie um ponto de restauração. É o seu \"PC zerado e configurado\"."
+      }
+    ]
+  },
+  {
+    "id": "046",
+    "status": "pendente",
+    "palavra_chave": "TV",
+    "promessa": 12,
+    "legenda": "Como espelhar o celular na TV: 12 jeitos de mandar a tela do Android pra TV (com e sem fio) 👇\n\nComenta \"TV\" que eu te mando o PDF com os 12 no direct.\n\n• Transmitir tela pro Chromecast e Google TV\n• Smart View da Samsung\n• Cabo USB-C para HDMI\n• YouTube e Netflix na TV\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda assiste vídeo do celular na tela pequena.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #smarttv #chromecast #dicasandroid",
+    "rodape": "Comenta ==\"TV\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Vídeo, foto e jogo do celular ficam muito melhores na TV.\n\nE quase toda TV aceita.\n\nAqui estão 7 dos 12 jeitos:"
+      },
+      {
+        "titulo": "1/ Mesmo Wi-Fi",
+        "texto": "Pra espelhar sem fio, celular e TV precisam estar na mesma rede."
+      },
+      {
+        "titulo": "2/ Botão Transmitir",
+        "texto": "No YouTube, Netflix e outros apps, toque no ícone de transmitir. O vídeo roda na TV e o celular fica livre."
+      },
+      {
+        "titulo": "3/ Tela inteira",
+        "texto": "Nos blocos rápidos, procure **Transmitir tela**, **Smart View** ou **Espelhamento**."
+      },
+      {
+        "titulo": "4/ Samsung",
+        "texto": "Celular e TV Samsung usam o **Smart View**, direto na barra de notificações."
+      },
+      {
+        "titulo": "5/ Google TV e Chromecast",
+        "texto": "Pelo app Google Home, escolha o aparelho e toque em **Transmitir tela**."
+      },
+      {
+        "titulo": "6/ Cabo",
+        "texto": "Alguns celulares (como vários Galaxy da linha S) saem vídeo por um adaptador USB-C para HDMI."
+      },
+      {
+        "titulo": "7/ Atraso",
+        "texto": "Pra jogo, espelhamento sem fio tem atraso. Cabo é melhor."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ TV sem Smart",
+        "texto": "Um Chromecast ou TV box resolve TV antiga com entrada HDMI."
+      },
+      {
+        "titulo": "9/ Fotos",
+        "texto": "O Google Fotos também transmite fotos e vídeos direto pra TV."
+      },
+      {
+        "titulo": "10/ Wi-Fi 5 GHz",
+        "texto": "Se travar, coloque celular e TV na rede de 5 GHz."
+      },
+      {
+        "titulo": "11/ Tela apagada",
+        "texto": "Usando o botão Transmitir do app, você pode bloquear o celular que o vídeo continua."
+      },
+      {
+        "titulo": "12/ Áudio",
+        "texto": "Ao espelhar a tela inteira, o som do celular vai pra TV junto."
+      }
+    ]
+  },
+  {
+    "id": "047",
+    "status": "pendente",
+    "palavra_chave": "CABO",
+    "legenda": "Cabo USB-C de 240W com suporte de celular integrado: testei o ArmorStand da GShield 👇\n\nComenta \"CABO\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Cabo USB-C para USB-C 240W\n• Suporte de celular 2 em 1\n• Conector lateral\n\nSalva pra não esquecer e compartilha com aquele amigo que assiste vídeo no celular deitado na mesa.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#cabousbc #carregador #gadgets #celular",
+    "rodape": "Comenta ==\"CABO\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Esse cabo carrega e ainda vira suporte pro celular.\n\nUm acessório 2 em 1.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ USB-C nos dois lados",
+        "texto": "Cabo USB-C para USB-C."
+      },
+      {
+        "titulo": "2/ 240 W",
+        "texto": "Suporta até 240 W, o máximo do USB-C atual."
+      },
+      {
+        "titulo": "3/ Suporte integrado",
+        "texto": "Tem um suporte metálico que segura o celular em pé."
+      },
+      {
+        "titulo": "4/ Conector lateral",
+        "texto": "O plugue em ângulo deixa usar o celular carregando sem forçar o cabo."
+      },
+      {
+        "titulo": "5/ Unboxing",
+        "texto": "No vídeo eu mostro os detalhes e o acabamento."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo do cabo ArmorStand 👇\n\nO link tá na descrição do vídeo.",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/watch?v=n7RtW4sMQ5A",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "048",
+    "status": "pendente",
+    "palavra_chave": "GRAVAR",
+    "promessa": 12,
+    "legenda": "Como gravar a tela do PC e jogos grátis: 12 jeitos sem perder FPS (Windows, NVIDIA e OBS) 👇\n\nComenta \"GRAVAR\" que eu te mando o PDF com os 12 no direct.\n\n• Gravar tela no Windows 11\n• Xbox Game Bar\n• NVIDIA Instant Replay\n• OBS Studio grátis\n\nSalva pra não esquecer e compartilha com aquele amigo que perdeu a melhor jogada por não estar gravando.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#pcgamer #obs #nvidia #windows11",
+    "rodape": "Comenta ==\"GRAVAR\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Você não precisa pagar programa pra gravar a tela.\n\nO Windows e a placa de vídeo já gravam.\n\nAqui estão 7 dos 12 jeitos:"
+      },
+      {
+        "titulo": "1/ Game Bar",
+        "texto": "**Win + Alt + R** começa e para a gravação. **Win + G** abre o painel."
+      },
+      {
+        "titulo": "2/ Ferramenta de Captura",
+        "texto": "Modo vídeo grava qualquer área da tela, ótimo pra tutorial."
+      },
+      {
+        "titulo": "3/ NVIDIA",
+        "texto": "No app NVIDIA, **Alt + F9** grava e **Alt + Z** abre o painel."
+      },
+      {
+        "titulo": "4/ Instant Replay",
+        "texto": "Com o replay ligado, **Alt + F10** salva os últimos minutos. Grava a jogada depois que ela acontece."
+      },
+      {
+        "titulo": "5/ AMD",
+        "texto": "No Adrenalin, **Ctrl + Shift + E** começa a gravar."
+      },
+      {
+        "titulo": "6/ OBS Studio",
+        "texto": "Grátis, sem marca d'água, grava e faz live. Use o codificador da placa (NVENC ou AMF)."
+      },
+      {
+        "titulo": "7/ Sem perder FPS",
+        "texto": "Gravar pela placa de vídeo (NVENC/AMF) pesa bem menos que gravar pelo processador."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ 60 fps",
+        "texto": "Pra jogo, grave em 60 fps. Pra tutorial, 30 fps economiza espaço."
+      },
+      {
+        "titulo": "9/ Microfone",
+        "texto": "Ative o microfone na gravação e teste o volume antes."
+      },
+      {
+        "titulo": "10/ Onde salva",
+        "texto": "Game Bar salva em Vídeos > Capturas. Confira o espaço livre."
+      },
+      {
+        "titulo": "11/ Android",
+        "texto": "Nos blocos rápidos do Android tem **Gravador de tela** com opção de áudio."
+      },
+      {
+        "titulo": "12/ Edição",
+        "texto": "O Clipchamp, que vem no Windows 11, corta e edita vídeos."
+      }
+    ]
+  },
+  {
+    "id": "049",
+    "status": "pendente",
+    "palavra_chave": "AUTONOMIA",
+    "promessa": 12,
+    "legenda": "Bateria do notebook acabando rápido? 12 ajustes no Windows 11 que fazem durar muito mais 👇\n\nComenta \"AUTONOMIA\" que eu te mando o PDF com os 12 no direct.\n\n• Modo de energia do Windows 11\n• Economia de bateria\n• Taxa de atualização dinâmica\n• Relatório de bateria\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca sai de casa sem o carregador do notebook.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#notebook #windows11 #bateria #dicasdepc",
+    "rodape": "Comenta ==\"AUTONOMIA\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Notebook novo durando 2 horas fora da tomada?\n\nO Windows deixa tudo no máximo por padrão.\n\nAqui estão 7 dos 12 ajustes:"
+      },
+      {
+        "titulo": "1/ Modo de energia",
+        "texto": "Configurações > Sistema > Energia e bateria > **Modo de energia**. Use \"Melhor eficiência energética\" na bateria."
+      },
+      {
+        "titulo": "2/ Economia de bateria",
+        "texto": "Na mesma tela, ligue a **Economia de bateria** automática a partir de 20% ou 30%."
+      },
+      {
+        "titulo": "3/ Brilho",
+        "texto": "A tela é o maior gasto. Menos brilho é mais tempo longe da tomada."
+      },
+      {
+        "titulo": "4/ Taxa da tela",
+        "texto": "Em notebook de 120 Hz ou mais, use 60 Hz ou a **taxa dinâmica** na bateria."
+      },
+      {
+        "titulo": "5/ Placa de vídeo",
+        "texto": "Em Configurações > Tela > Gráficos, deixe apps leves no modo **Economia de energia**."
+      },
+      {
+        "titulo": "6/ Segundo plano",
+        "texto": "Feche apps que ficam no ícone do relógio. Cada um gasta um pouco."
+      },
+      {
+        "titulo": "7/ Saúde da bateria",
+        "texto": "**powercfg /batteryreport** no CMD mostra a capacidade atual comparada com a original."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Limite de carga",
+        "texto": "Apps de fabricantes (Lenovo, ASUS, Dell, Samsung) têm modo que para a carga em 80%. Aumenta a vida útil."
+      },
+      {
+        "titulo": "9/ Bluetooth",
+        "texto": "Desligue quando não estiver usando."
+      },
+      {
+        "titulo": "10/ Luz do teclado",
+        "texto": "Iluminação do teclado também gasta. Deixe no mínimo."
+      },
+      {
+        "titulo": "11/ Navegador",
+        "texto": "O Edge tem **Modo de eficiência** que economiza bateria."
+      },
+      {
+        "titulo": "12/ Calor",
+        "texto": "Notebook quente gasta mais e desgasta a bateria. Mantenha as saídas de ar livres."
+      }
+    ]
+  },
+  {
+    "id": "050",
+    "status": "pendente",
+    "palavra_chave": "TELA",
+    "legenda": "3 alternativas ao Discord para compartilhar tela: opções pra live, call e trabalho em equipe 👇\n\nComenta \"TELA\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Compartilhar tela em chamada\n• Alternativas ao Discord\n• Live e trabalho remoto\n\nSalva pra não esquecer e compartilha com aquele amigo que só usa o Discord pra compartilhar tela.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#discord #compartilhartela #pcgamer #tecnologia",
+    "rodape": "Comenta ==\"TELA\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Compartilhar tela no Discord deu problema?\n\nTem opção melhor pra cada caso.\n\nOlha o que eu mostro:"
+      },
+      {
+        "titulo": "1/ 3 alternativas",
+        "texto": "Opções pra mostrar a tela em call, live ou trabalho."
+      },
+      {
+        "titulo": "2/ Pra jogo e amigos",
+        "texto": "Alternativa pra quem quer mostrar a gameplay com qualidade."
+      },
+      {
+        "titulo": "3/ Pra trabalho",
+        "texto": "Opção pra apresentação e reunião sem complicação."
+      },
+      {
+        "titulo": "4/ Grátis",
+        "texto": "No vídeo eu foco em opções que dá pra usar sem pagar."
+      },
+      {
+        "titulo": "5/ Passo a passo",
+        "texto": "No vídeo eu mostro cada uma funcionando."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo com as alternativas pra compartilhar tela 👇",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/watch?v=QNrM2J_sZsc",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "051",
+    "status": "pendente",
+    "palavra_chave": "FONE",
+    "promessa": 12,
+    "legenda": "Como escolher fone de ouvido Bluetooth: 12 coisas pra olhar antes de comprar (ANC, codec e mais) 👇\n\nComenta \"FONE\" que eu te mando o PDF com os 12 no direct.\n\n• Fone Bluetooth bom e barato\n• Cancelamento de ruído ANC\n• Codecs AAC, aptX e LDAC\n• Headset gamer com atraso\n\nSalva pra não esquecer e compartilha com aquele amigo que compra fone só pela cor.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#fonedeouvido #bluetooth #gadgets #tecnologia",
+    "rodape": "Comenta ==\"FONE\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Fone caro não é sinônimo de fone bom pra você.\n\nDepende do uso.\n\nAqui estão 7 das 12 coisas pra olhar:"
+      },
+      {
+        "titulo": "1/ Formato",
+        "texto": "Intra-auricular (in-ear) isola melhor. Over-ear é mais confortável por horas."
+      },
+      {
+        "titulo": "2/ ANC",
+        "texto": "O **cancelamento ativo de ruído** corta barulho de ônibus e avião. Vale muito pra quem anda na rua."
+      },
+      {
+        "titulo": "3/ Codec",
+        "texto": "iPhone usa **AAC**. Android costuma aceitar AAC, aptX ou **LDAC**. Codec melhor = som melhor, se o celular suportar."
+      },
+      {
+        "titulo": "4/ Pra jogar",
+        "texto": "Bluetooth tem atraso. Pra jogo no PC, headset com receptor 2.4 GHz ou cabo."
+      },
+      {
+        "titulo": "5/ Microfone",
+        "texto": "Se você faz call, veja review do microfone, não só do som."
+      },
+      {
+        "titulo": "6/ Bateria",
+        "texto": "Veja a duração com ANC ligado e se o estojo carrega por USB-C."
+      },
+      {
+        "titulo": "7/ Multiponto",
+        "texto": "Conecta no celular e no PC ao mesmo tempo e troca sozinho."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Resistência",
+        "texto": "IPX4 ou mais aguenta suor e chuva leve. Bom pra academia."
+      },
+      {
+        "titulo": "9/ App",
+        "texto": "Fone com app tem equalizador e atualização de firmware."
+      },
+      {
+        "titulo": "10/ Tamanho do driver",
+        "texto": "Driver maior não garante som melhor. Afinação importa mais."
+      },
+      {
+        "titulo": "11/ Ponteiras",
+        "texto": "Teste os tamanhos de ponteira. Vedação ruim tira grave e anula o ANC."
+      },
+      {
+        "titulo": "12/ Promoções",
+        "texto": "No vigiatech.vercel.app eu reúno ofertas tech do dia."
+      }
+    ]
+  },
+  {
+    "id": "052",
+    "status": "pendente",
+    "palavra_chave": "ROTEADOR",
+    "promessa": 12,
+    "legenda": "Wi-Fi fraco em casa? 12 configurações do roteador pra melhorar a internet sem trocar de plano 👇\n\nComenta \"ROTEADOR\" que eu te mando o PDF com os 12 no direct.\n\n• Posição do roteador\n• Rede 5 GHz e 2,4 GHz\n• Canal do Wi-Fi\n• Senha WPA2 e WPA3\n\nSalva pra não esquecer e compartilha com aquele amigo que só tem internet boa do lado do roteador.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#wifi #internet #roteador #internetlenta",
+    "rodape": "Comenta ==\"ROTEADOR\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "O problema quase nunca é o plano de internet.\n\nÉ onde e como o roteador está.\n\nAqui estão 7 das 12 configurações:"
+      },
+      {
+        "titulo": "1/ Posição",
+        "texto": "No alto e no centro da casa. Nunca no chão, dentro de armário ou atrás da TV."
+      },
+      {
+        "titulo": "2/ Longe de interferência",
+        "texto": "Micro-ondas, espelho e parede grossa atrapalham o sinal."
+      },
+      {
+        "titulo": "3/ 5 GHz",
+        "texto": "Mais rápido e com menos interferência, mas alcança menos. Use perto do roteador."
+      },
+      {
+        "titulo": "4/ 2,4 GHz",
+        "texto": "Alcança mais longe e passa melhor por parede, só que é mais lento."
+      },
+      {
+        "titulo": "5/ Canal",
+        "texto": "Em prédio, troque o canal do Wi-Fi no painel do roteador. Canal lotado = internet instável."
+      },
+      {
+        "titulo": "6/ Reinicie",
+        "texto": "Desligue o roteador da tomada por 30 segundos de vez em quando."
+      },
+      {
+        "titulo": "7/ Cabo",
+        "texto": "PC, videogame e TV perto do roteador: use cabo de rede. Libera o Wi-Fi pro resto."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Senha forte",
+        "texto": "Use **WPA2** ou **WPA3**. Rede aberta deixa vizinho usar sua banda."
+      },
+      {
+        "titulo": "9/ Senha do painel",
+        "texto": "Troque a senha padrão do painel do roteador (o \"admin\")."
+      },
+      {
+        "titulo": "10/ Firmware",
+        "texto": "Atualize o firmware no painel. Corrige falhas e às vezes melhora o sinal."
+      },
+      {
+        "titulo": "11/ Rede de convidados",
+        "texto": "Crie uma rede separada pra visita."
+      },
+      {
+        "titulo": "12/ Casa grande",
+        "texto": "Roteador mesh ou repetidor no meio do caminho resolve o cômodo sem sinal."
+      }
+    ]
+  },
+  {
+    "id": "053",
+    "status": "pendente",
+    "palavra_chave": "COPILOT",
+    "legenda": "PC lento sem motivo? O novo Copilot do Windows promete descobrir a causa sozinho 👇\n\nComenta \"COPILOT\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Copilot no Windows 11\n• PC Insights da Microsoft\n• Descobrir por que o PC está lento\n\nSalva pra não esquecer e compartilha com aquele amigo que vive perguntando por que o PC travou.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#copilot #windows11 #inteligenciaartificial #pclento",
+    "rodape": "Comenta ==\"COPILOT\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Seu PC trava e você não sabe por quê.\n\nA Microsoft está testando um Copilot que descobre isso.\n\nOlha o que ele faz:"
+      },
+      {
+        "titulo": "1/ PC Insights",
+        "texto": "Nova função do Copilot que analisa o desempenho do seu PC."
+      },
+      {
+        "titulo": "2/ Pergunta normal",
+        "texto": "Você pergunta em português comum, tipo \"por que meu PC está lento?\"."
+      },
+      {
+        "titulo": "3/ Em teste",
+        "texto": "A Microsoft ainda está testando e a função não chegou no Brasil."
+      },
+      {
+        "titulo": "4/ Enquanto isso",
+        "texto": "O Gerenciador de Tarefas (**Ctrl + Shift + Esc**) mostra o que está pesando agora."
+      },
+      {
+        "titulo": "5/ Tudo no vídeo",
+        "texto": "No vídeo eu mostro o que a Microsoft confirmou."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo do novo Copilot que descobre por que o PC está lento 👇",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/watch?v=ChzU2wD4S24",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "054",
+    "status": "pendente",
+    "palavra_chave": "FOTO",
+    "promessa": 12,
+    "legenda": "Como tirar fotos melhores com o celular Android: 12 truques de câmera que ninguém te contou 👇\n\nComenta \"FOTO\" que eu te mando o PDF com os 12 no direct.\n\n• Câmera do celular melhor\n• Modo noturno e HDR\n• Grade e regra dos terços\n• Editar foto no celular\n\nSalva pra não esquecer e compartilha com aquele amigo que tira foto tremida em todo rolê.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#fotografia #android #celular #dicasandroid",
+    "rodape": "Comenta ==\"FOTO\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "A foto ruim quase nunca é culpa da câmera.\n\nÉ como você usa ela.\n\nAqui estão 7 dos 12 truques:"
+      },
+      {
+        "titulo": "1/ Limpe a lente",
+        "texto": "Dedo engordura a lente e deixa a foto embaçada. Passe a camiseta antes."
+      },
+      {
+        "titulo": "2/ Toque pra focar",
+        "texto": "Toque no assunto pra focar e arraste o dedo pra cima ou pra baixo pra ajustar a luz."
+      },
+      {
+        "titulo": "3/ Grade",
+        "texto": "Ative a grade nas configurações da câmera. Coloque o assunto nas linhas, não no centro."
+      },
+      {
+        "titulo": "4/ Evite o zoom digital",
+        "texto": "Prefira as lentes de verdade (0,5x, 1x, 2x, 3x). Zoom além disso perde qualidade."
+      },
+      {
+        "titulo": "5/ Modo noturno",
+        "texto": "No escuro, use o modo noturno e segure o celular parado por alguns segundos."
+      },
+      {
+        "titulo": "6/ Luz",
+        "texto": "Luz de janela, de lado, é a mais bonita. Evite luz forte de cima."
+      },
+      {
+        "titulo": "7/ HDR",
+        "texto": "Deixe o HDR no automático. Ele salva céu estourado e sombra escura."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Modo retrato",
+        "texto": "Bom pra pessoas e objetos. Mantenha 1 a 2 metros de distância."
+      },
+      {
+        "titulo": "9/ Modo profissional",
+        "texto": "Ajuste ISO e velocidade manualmente quando o automático erra."
+      },
+      {
+        "titulo": "10/ Vídeo",
+        "texto": "1080p a 60 fps é suave e pesa menos que 4K."
+      },
+      {
+        "titulo": "11/ Edição",
+        "texto": "No Google Fotos, a **Borracha Mágica** e os ajustes automáticos melhoram muito."
+      },
+      {
+        "titulo": "12/ Estabilize",
+        "texto": "Encoste o cotovelo no corpo ou numa parede. Menos tremida."
+      }
+    ]
+  },
+  {
+    "id": "055",
+    "status": "pendente",
+    "palavra_chave": "PRESENTE",
+    "promessa": 12,
+    "legenda": "Presentes de Natal tech: 12 ideias de gadgets úteis pra presentear quem gosta de tecnologia 👇\n\nComenta \"PRESENTE\" que eu te mando o PDF com os 12 no direct.\n\n• Presente de Natal tecnologia\n• Gadgets úteis pra presentear\n• Fone, powerbank e smartwatch\n• Presente pra gamer\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda não comprou o presente de Natal.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#presentedenatal #natal #gadgets #tecnologia",
+    "rodape": "Comenta ==\"PRESENTE\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Ainda sem ideia de presente de Natal?\n\nGadget útil sempre agrada quem gosta de tecnologia.\n\nAqui estão 7 das 12 ideias:"
+      },
+      {
+        "titulo": "1/ Fone Bluetooth",
+        "texto": "Pra quem anda de ônibus ou faz academia. Com ANC é ainda melhor."
+      },
+      {
+        "titulo": "2/ Powerbank",
+        "texto": "Pra quem vive com o celular descarregando na rua."
+      },
+      {
+        "titulo": "3/ Smartwatch ou smartband",
+        "texto": "Passos, sono e notificação no pulso."
+      },
+      {
+        "titulo": "4/ Caixa de som Bluetooth",
+        "texto": "Pra festa e churrasco. Prefira com resistência à água."
+      },
+      {
+        "titulo": "5/ Carregador GaN",
+        "texto": "Pequeno, potente e carrega celular e notebook."
+      },
+      {
+        "titulo": "6/ Mouse e teclado sem fio",
+        "texto": "Pra quem trabalha ou estuda no PC."
+      },
+      {
+        "titulo": "7/ Controle",
+        "texto": "Pra quem joga no PC ou no celular."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ Lâmpada inteligente",
+        "texto": "Muda de cor e liga pelo celular ou pela Alexa."
+      },
+      {
+        "titulo": "9/ SSD externo",
+        "texto": "Backup rápido e cabe no bolso."
+      },
+      {
+        "titulo": "10/ Leitor digital",
+        "texto": "Pra quem lê muito: bateria dura semanas."
+      },
+      {
+        "titulo": "11/ Suporte de celular e notebook",
+        "texto": "Barato e muda a rotina de quem trabalha em casa."
+      },
+      {
+        "titulo": "12/ Ofertas",
+        "texto": "No vigiatech.vercel.app eu reúno as promoções tech do dia."
+      }
+    ]
+  },
+  {
+    "id": "056",
+    "status": "pendente",
+    "palavra_chave": "SSD",
+    "legenda": "SSD M.2 NVMe de até 7450 MB/s: o que olhar antes de comprar SSD pro PC e PS5 👇\n\nComenta \"SSD\" que eu te mando o vídeo com o passo a passo no direct.\n\n• SSD NVMe PCIe 4.0\n• SSD M.2 2280\n• SSD para PS5\n• HIKSEMI no vídeo\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda usa HD no PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#ssd #pcgamer #ps5 #hardware",
+    "rodape": "Comenta ==\"SSD\"== pra receber o vídeo no direct.",
+    "slides": [
+      {
+        "texto": "Trocar HD por SSD é o upgrade que mais muda um PC.\n\nMas tem SSD que nem encaixa no seu.\n\nOlha o que conferir:"
+      },
+      {
+        "titulo": "1/ M.2 2280",
+        "texto": "É o tamanho mais comum. Veja se sua placa-mãe tem slot M.2."
+      },
+      {
+        "titulo": "2/ NVMe x SATA",
+        "texto": "O M.2 NVMe é muito mais rápido que o SATA. Confira qual sua placa aceita."
+      },
+      {
+        "titulo": "3/ PCIe 4.0",
+        "texto": "SSD de 7.000 MB/s precisa de slot PCIe 4.0. Em slot 3.0 ele funciona, mas mais devagar."
+      },
+      {
+        "titulo": "4/ PS5",
+        "texto": "O PS5 aceita SSD M.2 NVMe PCIe 4.0. Use um dissipador."
+      },
+      {
+        "titulo": "5/ No vídeo",
+        "texto": "Eu mostro o HIKSEMI de até 7450 MB/s de leitura."
+      }
+    ],
+    "link_dm": {
+      "texto": "Pronto, aqui está o vídeo do SSD M.2 NVMe 👇\n\nO link tá na descrição do vídeo.",
+      "botoes": [
+        {
+          "url": "https://www.youtube.com/shorts/wdNAOGf1aOY",
+          "botao": "Assistir vídeo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "057",
+    "status": "pendente",
+    "palavra_chave": "GRATIS",
+    "promessa": 12,
+    "legenda": "Programas grátis para Windows que todo PC precisa: 12 apps leves e sem vírus 👇\n\nComenta \"GRATIS\" que eu te mando o PDF com os 12 no direct.\n\n• 7-Zip, VLC e Everything\n• OBS Studio e ShareX\n• LibreOffice grátis\n• Gerenciador de senhas\n\nSalva pra não esquecer e compartilha com aquele amigo que acabou de formatar o PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #programasgratis #dicasdepc #windows",
+    "rodape": "Comenta ==\"GRATIS\"== pra receber os 12 no PDF.",
+    "slides": [
+      {
+        "texto": "Pra que pagar ou baixar crack?\n\nTem programa grátis melhor que muito pago.\n\nAqui estão 7 dos 12 que eu instalo em todo PC:"
+      },
+      {
+        "titulo": "1/ 7-Zip",
+        "texto": "Abre ZIP, RAR, 7z e quase tudo. Leve e de código aberto."
+      },
+      {
+        "titulo": "2/ VLC",
+        "texto": "Toca qualquer vídeo e áudio sem instalar codec."
+      },
+      {
+        "titulo": "3/ Everything",
+        "texto": "Acha qualquer arquivo do PC em segundos, muito mais rápido que a pesquisa do Windows."
+      },
+      {
+        "titulo": "4/ ShareX",
+        "texto": "Print, gravação de tela e GIF com edição na hora."
+      },
+      {
+        "titulo": "5/ OBS Studio",
+        "texto": "Grava a tela e faz live de graça, sem marca d'água."
+      },
+      {
+        "titulo": "6/ LibreOffice",
+        "texto": "Pacote de escritório completo que abre arquivos do Word e do Excel."
+      },
+      {
+        "titulo": "7/ Bitwarden",
+        "texto": "Gerenciador de senhas grátis e seguro, no PC e no celular."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "8/ PowerToys",
+        "texto": "Ferramentas extras da Microsoft: renomear em massa, seletor de cor e mais."
+      },
+      {
+        "titulo": "9/ HWiNFO",
+        "texto": "Mostra temperatura e detalhes de todas as peças."
+      },
+      {
+        "titulo": "10/ CrystalDiskInfo",
+        "texto": "Mostra a saúde do SSD e do HD antes de dar problema."
+      },
+      {
+        "titulo": "11/ Notepad++",
+        "texto": "Bloco de notas turbinado com abas."
+      },
+      {
+        "titulo": "12/ Instale tudo de uma vez",
+        "texto": "Com **winget** no Terminal ou pelo site Ninite. Sempre baixe do site oficial."
       }
     ]
   }
