@@ -133,7 +133,7 @@
   },
   {
     "id": "107",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "DESCONTO",
     "promessa": 16,
     "legenda": "Black Friday e Cyber Monday: 16 testes pra não cair em desconto falso nem em site golpe 👇\n\nComenta \"DESCONTO\" que eu te mando o PDF com os 16 no direct.\n\n• Histórico de preço no Zoom e no Buscapé\n• Golpe da metade do dobro\n• Loja no Reclame Aqui e na lista do Procon-SP\n• Pix ou cartão virtual\n• 7 dias pra desistir da compra online\n\nSalva pra não esquecer e compartilha com aquele amigo que compra tudo que vê com \"70% OFF\".\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#blackfriday #cybermonday #descontofalso #comprasonline #dicastech",
@@ -208,7 +208,11 @@
         "titulo": "16/ Garantia e nota fiscal",
         "texto": "Importado de marketplace pode não ter garantia no Brasil.\n\nConfere antes e exige a nota fiscal."
       }
-    ]
+    ],
+    "media_id": "18116960360521707",
+    "postado_em": "2026-11-28T10:21:12+00:00",
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/107-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/107.pdf"
   },
   {
     "id": "106",
