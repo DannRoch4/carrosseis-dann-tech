@@ -132,6 +132,163 @@
     "postado_em": "2026-11-28T05:39:56+00:00"
   },
   {
+    "id": "107",
+    "status": "pendente",
+    "palavra_chave": "DESCONTO",
+    "promessa": 16,
+    "legenda": "Black Friday e Cyber Monday: 16 testes pra não cair em desconto falso nem em site golpe 👇\n\nComenta \"DESCONTO\" que eu te mando o PDF com os 16 no direct.\n\n• Histórico de preço no Zoom e no Buscapé\n• Golpe da metade do dobro\n• Loja no Reclame Aqui e na lista do Procon-SP\n• Pix ou cartão virtual\n• 7 dias pra desistir da compra online\n\nSalva pra não esquecer e compartilha com aquele amigo que compra tudo que vê com \"70% OFF\".\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#blackfriday #cybermonday #descontofalso #comprasonline #dicastech",
+    "rodape": "Comenta ==\"DESCONTO\"== pra receber os 16 no PDF.",
+    "slides": [
+      {
+        "texto": "Desconto falso de Black Friday tem jeito de pegar.\n\nAntes de comprar na Cyber Monday, confere isso.\n\nAqui estão 8 dos 16 testes:"
+      },
+      {
+        "titulo": "1/ Veja o histórico de preço",
+        "texto": "Joga o produto no **Zoom** ou no **Buscapé**.\n\nOs dois mostram o gráfico de preço dos últimos meses."
+      },
+      {
+        "titulo": "2/ Ignore a porcentagem",
+        "texto": "Preço \"de\" inflado na véspera é a famosa metade do dobro.\n\nO que vale é o preço \"por\"."
+      },
+      {
+        "titulo": "3/ Confira quem vende",
+        "texto": "No marketplace, procura **Vendido e entregue por**.\n\nLoja oficial ou a própria loja é o mais seguro."
+      },
+      {
+        "titulo": "4/ Pesquise no Reclame Aqui",
+        "texto": "Olha a nota da loja e se ela responde as reclamações."
+      },
+      {
+        "titulo": "5/ Lista do Procon-SP",
+        "texto": "O Procon-SP tem a lista ==Evite esses sites==.\n\nSe a loja está lá, fecha a aba."
+      },
+      {
+        "titulo": "6/ Confira o endereço",
+        "texto": "Domínio estranho tipo **loja-oficial-promo.com** é sinal de site falso.\n\nDigita o endereço da loja você mesmo."
+      },
+      {
+        "titulo": "7/ Pix só em loja conhecida",
+        "texto": "Pix não tem estorno fácil.\n\nEm loja que você não conhece, paga no cartão."
+      },
+      {
+        "titulo": "8/ Use cartão virtual",
+        "texto": "Gera um cartão virtual no app do banco pra compra online.\n\nVazou? Você apaga e pronto."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "9/ Some o frete",
+        "texto": "Desconto que some no frete não é desconto.\n\nCompara o preço final no carrinho."
+      },
+      {
+        "titulo": "10/ Confira o modelo exato",
+        "texto": "Notebook com o mesmo nome pode vir com processador, RAM ou SSD diferente.\n\nCompara a referência completa."
+      },
+      {
+        "titulo": "11/ Tire print da oferta",
+        "texto": "Print da página com preço e condições.\n\nPelo **Código de Defesa do Consumidor (art. 30)**, a loja tem que cumprir o que anunciou."
+      },
+      {
+        "titulo": "12/ 7 dias pra desistir",
+        "texto": "Compra online pode ser cancelada em até 7 dias, sem justificativa (**CDC, art. 49**)."
+      },
+      {
+        "titulo": "13/ Link de WhatsApp e SMS",
+        "texto": "Não clica em promoção que chegou por mensagem.\n\nProcura a oferta direto no site ou app oficial."
+      },
+      {
+        "titulo": "14/ Teste o cupom antes",
+        "texto": "Aplica o cupom no carrinho e confere se o valor caiu mesmo antes de pagar."
+      },
+      {
+        "titulo": "15/ Crie alerta de preço",
+        "texto": "No **Zoom** e no **Buscapé** dá pra criar alerta.\n\nEles te avisam quando o preço baixar."
+      },
+      {
+        "titulo": "16/ Garantia e nota fiscal",
+        "texto": "Importado de marketplace pode não ter garantia no Brasil.\n\nConfere antes e exige a nota fiscal."
+      }
+    ]
+  },
+  {
+    "id": "106",
+    "status": "pendente",
+    "palavra_chave": "NVIDIA",
+    "legenda": "Driver NVIDIA gastando o SSD: como conferir no seu PC em 1 minuto e resolver 👇\n\nComenta \"NVIDIA\" que eu te mando o PDF completo no direct, com o passo a passo pra checar a saúde do seu SSD.\n\n• Drivers 621.14 e 621.24 com relato do bug\n• Como ver no resmon se está acontecendo no seu PC\n• Voltar pro driver 621.01 do jeito certo\n• Paliativo apagando o log\n\nSalva pra não esquecer e compartilha com aquele amigo que tem placa NVIDIA e nunca abriu o Gerenciador de Tarefas.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#nvidia #ssd #geforce #pcgamer #dicasdewindows",
+    "rodape": "Comenta ==\"NVIDIA\"== pra receber o passo a passo completo no PDF.",
+    "slides": [
+      {
+        "texto": "Seu driver NVIDIA pode estar gastando o SSD com o PC parado.\n\nTem relato de até 30 GB por hora.\n\nOlha como conferir e resolver:"
+      },
+      {
+        "titulo": "1/ Quais drivers",
+        "texto": "Os relatos são das versões ==621.14== e ==621.24==.\n\nO processo **NVDisplay.Container.exe** fica regravando um arquivo de log sem parar."
+      },
+      {
+        "titulo": "2/ Por que importa",
+        "texto": "Todo SSD tem limite de gravação (TBW).\n\nAinda não tem prova de SSD estragado por isso, mas não tem por que gastar à toa."
+      },
+      {
+        "titulo": "3/ Veja sua versão",
+        "texto": "Abre o **Painel de Controle NVIDIA > Ajuda > Informações do sistema**.\n\nA versão do driver aparece no topo."
+      },
+      {
+        "titulo": "4/ Confira no resmon",
+        "texto": "**Win + R**, digita **resmon** e Enter.\n\nNa aba **Disco**, vê se o **NVDisplay.Container.exe** fica gravando com o PC parado."
+      },
+      {
+        "titulo": "5/ O arquivo culpado",
+        "texto": "É o **nvlog.nvlgstg**, em **C:\\ProgramData\\NVIDIA Corporation\\nvtopps\\nct**.\n\nNão aparece gravando? Não mexe em nada."
+      },
+      {
+        "titulo": "6/ Volte pro 621.01",
+        "texto": "Os relatos dizem que a **621.01** não tem o problema.\n\nBaixa só do site **nvidia.com**, na página de drivers anteriores."
+      },
+      {
+        "titulo": "7/ Instalação limpa",
+        "texto": "No instalador, escolhe **Personalizada** e marca **Executar uma instalação limpa**."
+      },
+      {
+        "titulo": "8/ Paliativo: apague o log",
+        "texto": "Em **services.msc**, para o **NVIDIA Display Container LS**, apaga o **nvlog.nvlgstg** e inicia o serviço de novo.\n\nO arquivo volta a crescer: é só temporário."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "9/ Crie um ponto de restauração",
+        "texto": "Antes de mexer no driver: pesquisa **Criar um ponto de restauração** e clica em **Criar**."
+      },
+      {
+        "titulo": "10/ Saúde do SSD no Windows",
+        "texto": "**Configurações > Sistema > Armazenamento > Configurações avançadas de armazenamento > Discos e volumes > Propriedades**.\n\nMostra a vida útil restante estimada e a temperatura."
+      },
+      {
+        "titulo": "11/ CrystalDiskInfo",
+        "texto": "App grátis que mostra a **Saúde** e o **Total de gravações no host**.\n\nAnota o número hoje e compara amanhã."
+      },
+      {
+        "titulo": "12/ Descubra o TBW do seu SSD",
+        "texto": "Procura a ficha do modelo no site da fabricante.\n\nExemplo: o Samsung 990 Pro de 1 TB tem 600 TBW."
+      },
+      {
+        "titulo": "13/ Faça a conta",
+        "texto": "No pior relato, 30 GB por hora com o PC ligado 24h dá 720 GB por dia.\n\nCompara com o TBW do seu SSD."
+      },
+      {
+        "titulo": "14/ DDU pra limpeza total",
+        "texto": "Se o problema continuar, o **DDU (Display Driver Uninstaller)** remove o driver por completo.\n\nRoda no **Modo de Segurança** e reinstala o driver depois."
+      },
+      {
+        "titulo": "15/ Nunca baixe driver de terceiro",
+        "texto": "Driver antigo só do **nvidia.com**.\n\nSite que oferece \"driver otimizado\" é risco de vírus."
+      },
+      {
+        "titulo": "16/ Saiu driver novo?",
+        "texto": "Instala, deixa o PC parado 5 minutos e confere o **resmon** de novo.\n\nSe o **nvlog.nvlgstg** não grava mais, está resolvido."
+      }
+    ]
+  },
+  {
     "id": "003",
     "status": "pendente",
     "palavra_chave": "TURBO",
@@ -223,6 +380,92 @@
       {
         "titulo": "20/ Reinicie de verdade",
         "texto": "Desligar com a Inicialização rápida não limpa tudo.\n\n**Reiniciar** limpa. Faça isso pelo menos 1 vez por semana."
+      }
+    ]
+  },
+  {
+    "id": "108",
+    "status": "pendente",
+    "palavra_chave": "GTA6",
+    "legenda": "GTA 6 no PC: o que dá pra saber hoje e como deixar seu PC pronto sem gastar à toa 👇\n\nComenta \"GTA6\" que eu te mando o PDF completo no direct, com o checklist do seu PC.\n\n• GTA 6 saiu só pra PS5 e Xbox Series\n• Quanto tempo a Rockstar costuma levar pro PC\n• Golpe do \"GTA 6 PC download\"\n• SSD e RAM: o upgrade que faz sentido\n\nSalva pra não esquecer e compartilha com aquele amigo que está esperando o GTA 6 no PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#gta6 #gta6pc #pcgamer #requisitos #dicasdepc",
+    "rodape": "Comenta ==\"GTA6\"== pra receber o checklist completo no PDF.",
+    "slides": [
+      {
+        "texto": "GTA 6 saiu e não tem versão de PC.\n\nMas dá pra deixar seu PC pronto sem gastar à toa.\n\nOlha o que dá pra saber hoje:"
+      },
+      {
+        "titulo": "1/ Sem data pro PC",
+        "texto": "O GTA 6 saiu em 19/11 só pra PS5 e Xbox Series.\n\nA Rockstar não anunciou versão de PC até agora."
+      },
+      {
+        "titulo": "2/ O histórico da Rockstar",
+        "texto": "O GTA V chegou ao PC ==19 meses== depois do console.\n\nO Red Dead Redemption 2, uns ==13 meses==."
+      },
+      {
+        "titulo": "3/ \"GTA 6 PC download\" é golpe",
+        "texto": "Não existe versão de PC.\n\nTodo site que oferece download é golpe ou vírus."
+      },
+      {
+        "titulo": "4/ Não compre peça agora",
+        "texto": "Os requisitos oficiais nem saíram.\n\nTrocar placa agora é chute, e o preço muda até lá."
+      },
+      {
+        "titulo": "5/ Veja o que seu PC tem",
+        "texto": "**Ctrl + Shift + Esc > Desempenho**.\n\nAli aparecem processador, memória, disco e placa de vídeo."
+      },
+      {
+        "titulo": "6/ SSD primeiro",
+        "texto": "Ainda joga em HD? O SSD é o upgrade mais seguro.\n\nJogo grande de mundo aberto já pede SSD."
+      },
+      {
+        "titulo": "7/ RAM: 16 GB no mínimo",
+        "texto": "Jogo novo pesado já pede 16 GB.\n\nEm **Desempenho > Memória**, o campo **Slots usados** mostra se tem espaço pra mais um pente."
+      },
+      {
+        "titulo": "8/ Treina no GTA V Enhanced",
+        "texto": "Quem tem GTA V no PC ganhou a versão Enhanced de graça em março de 2025, com ray tracing."
+      }
+    ],
+    "pdf_extra": [
+      {
+        "titulo": "9/ Modelo exato da placa",
+        "texto": "**Win + R**, digita **dxdiag** e vai na aba **Exibir**.\n\nAnota o nome da placa e a memória dela."
+      },
+      {
+        "titulo": "10/ Seu SSD é NVMe?",
+        "texto": "**Gerenciador de Tarefas > Desempenho > Disco**.\n\nO tipo aparece como **SSD (NVMe)**, **SSD** ou **HDD**."
+      },
+      {
+        "titulo": "11/ Libere espaço",
+        "texto": "Jogo AAA recente passa fácil de 100 GB.\n\n**Sistema > Armazenamento > Recomendações de limpeza**."
+      },
+      {
+        "titulo": "12/ Driver com cuidado",
+        "texto": "Atualiza o driver quando o jogo sair, não antes.\n\nDriver novo às vezes vem com bug."
+      },
+      {
+        "titulo": "13/ Veja a temperatura jogando",
+        "texto": "Na NVIDIA, **Alt + R** abre o overlay de desempenho.\n\nOutra opção: **MSI Afterburner**."
+      },
+      {
+        "titulo": "14/ Limpe a poeira",
+        "texto": "Poeira no cooler é temperatura alta e FPS caindo em jogo pesado.\n\nAr comprimido, com o PC desligado."
+      },
+      {
+        "titulo": "15/ Onde sai o anúncio",
+        "texto": "Anúncio oficial sai no **Rockstar Newswire** e nas redes da Rockstar.\n\nNotícia sem fonte é boato."
+      },
+      {
+        "titulo": "16/ Pré-venda falsa",
+        "texto": "\"Pré-venda do GTA 6 PC\" barata é golpe.\n\nSó compra na Steam, na Epic ou na loja da Rockstar quando anunciarem."
+      },
+      {
+        "titulo": "17/ Vídeo de \"GTA 6 rodando no PC\"",
+        "texto": "São projetos não oficiais com a versão vazada do Xbox.\n\nIsso é pirataria, sai do ar a toda hora, e o \"download\" que aparece junto é golpe."
+      },
+      {
+        "titulo": "18/ Guarde em vez de gastar",
+        "texto": "Separa um valor por mês.\n\nQuando sair o requisito, você compra a peça certa pelo preço do dia."
       }
     ]
   },
@@ -420,6 +663,55 @@
         "texto": "Rola a página pra baixo e pra cima."
       }
     ]
+  },
+  {
+    "id": "109",
+    "status": "pendente",
+    "palavra_chave": "BOOST",
+    "legenda": "PC lento ou FPS baixo? 5 configurações de fábrica que roubam desempenho e como achar todas de graça 👇\n\nComenta \"BOOST\" que eu te mando no direct o link do DT Boost, o meu programa pra Windows.\n\n• Memória RAM sem XMP ou EXPO\n• Pente único em single channel\n• Monitor de 144 Hz travado em 60 Hz\n• Cabo do monitor limitando a taxa\n• Resizable BAR desligado\n\nSalva pra não esquecer e compartilha com aquele amigo que montou o PC e nunca entrou na BIOS.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#pclento #fps #windows11 #pcgamer #otimizacao",
+    "rodape": "Comenta ==\"BOOST\"== pra receber o DT Boost grátis.",
+    "slides": [
+      {
+        "texto": "Seu PC pode estar perdendo desempenho por configuração de fábrica.\n\nVem desligado e quase ninguém confere.\n\nOlha o que checar:"
+      },
+      {
+        "titulo": "1/ RAM sem XMP ou EXPO",
+        "texto": "Sem **XMP** (Intel) ou **EXPO** (AMD) ligado na BIOS, a RAM roda abaixo da velocidade da caixa.\n\nConfere em **Gerenciador de Tarefas > Desempenho > Memória > Velocidade**."
+      },
+      {
+        "titulo": "2/ Pente único",
+        "texto": "Um pente só roda em single channel.\n\nDois pentes iguais rodam em dual channel e ajudam em jogo que puxa o processador."
+      },
+      {
+        "titulo": "3/ Monitor em 60 Hz",
+        "texto": "**Configurações > Sistema > Tela > Tela avançada > Escolher uma taxa de atualização**.\n\nMonitor de 144 Hz às vezes vem em 60."
+      },
+      {
+        "titulo": "4/ Cabo errado",
+        "texto": "Cabo HDMI antigo pode limitar a taxa do monitor.\n\nUsa o cabo que veio com ele ou DisplayPort."
+      },
+      {
+        "titulo": "5/ Resizable BAR",
+        "texto": "Em placa e processador compatíveis, ativa na BIOS.\n\nConfere em **Painel de Controle NVIDIA > Ajuda > Informações do sistema**."
+      },
+      {
+        "titulo": "6/ O DT Boost acha sozinho",
+        "texto": "O ==DT Boost==, meu programa pra Windows, procura esses ganhos escondidos no seu PC.\n\nTem versão grátis, pro Windows 10 e 11."
+      },
+      {
+        "titulo": "7/ Só aplica o que você marcar",
+        "texto": "Cada ajuste tem caixa de marcar e guarda o valor original. Desfaz com 1 clique.\n\nE não desliga Defender, Firewall nem Windows Update."
+      },
+      {
+        "titulo": "8/ Mede antes e depois",
+        "texto": "Ele mede o FPS antes e depois.\n\nSe a diferença for só variação normal, ele não chama de ganho."
+      }
+    ],
+    "link_dm": {
+      "url": "https://dtboost.pages.dev/",
+      "botao": "Baixar grátis",
+      "texto": "Pronto, aqui está o DT Boost 👇\n\nSe aparecer \"O Windows protegeu o computador\", é porque o instalador ainda não tem assinatura digital paga. Toca em Mais informações > Executar assim mesmo."
+    }
   },
   {
     "id": "006",
