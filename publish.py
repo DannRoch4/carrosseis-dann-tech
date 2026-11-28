@@ -70,7 +70,8 @@ def main():
                   ("graph.facebook.com", "me/accounts", "name,instagram_business_account{id,username}"),
                   ("graph.facebook.com", "me", "instagram_business_account{id,username}")]
         r = requests.get(f"https://graph.facebook.com/{v}/debug_token",
-                         params={"input_token": tok, "access_token": tok}, timeout=30).json().get("data", {})
+                         params={"input_token": tok, "access_token": tok}, timeout=30).json()
+        print("debug_token bruto:", str(r)[:600]); r = r.get("data", {})
         print("debug_token:", {k: r.get(k) for k in ("type", "app_id", "is_valid", "expires_at", "scopes", "granular_scopes", "profile_id", "user_id")})
         for host, caminho, campos in testes:
             r = requests.get(f"https://{host}/{v}/{caminho}", params={"fields": campos, "access_token": tok}, timeout=30)
