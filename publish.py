@@ -73,6 +73,8 @@ def main():
                          params={"input_token": tok, "access_token": tok}, timeout=30).json()
         print("debug_token bruto:", str(r)[:600]); r = r.get("data", {})
         print("debug_token:", {k: r.get(k) for k in ("type", "app_id", "is_valid", "expires_at", "scopes", "granular_scopes", "profile_id", "user_id")})
+        if os.environ.get("IG_USER_ID"):
+            testes.append(("graph.facebook.com", os.environ["IG_USER_ID"], "id,username,media_count"))
         for host, caminho, campos in testes:
             r = requests.get(f"https://{host}/{v}/{caminho}", params={"fields": campos, "access_token": tok}, timeout=30)
             print(host, caminho, "->", r.status_code, r.text[:400])
