@@ -13,6 +13,12 @@ PAGE = os.environ["FB_PAGE_ID"].strip()
 TOK = os.environ["FB_PAGE_TOKEN"].strip()
 BASE = os.environ["IMAGE_BASE_URL"].rstrip("/")
 
+# Secret pode ser o token do usuário do sistema (não expira): troca pelo token da Página,
+# que herda o "nunca expira". Se já for token de Página, a chamada devolve ele mesmo.
+_pt = requests.get(f"{API}/{PAGE}", params={"fields": "access_token", "access_token": TOK}, timeout=30).json()
+if _pt.get("access_token"):
+    TOK = _pt["access_token"]
+
 
 def legenda(p):  # o bot de DM só existe no Instagram: mandar a pessoa pra lá
     kw = p.get("palavra_chave")
@@ -27,7 +33,7 @@ if sys.argv[1:] == ["check"]:  # testa o token sem publicar: gh workflow run fac
     pg = requests.get(f"{API}/{PAGE}", params={"fields": "name", "access_token": TOK}, timeout=30).json()
     dbg = requests.get(f"{API}/debug_token", params={"input_token": TOK, "access_token": TOK}, timeout=30).json().get("data", {})
     exp = dbg.get("expires_at")
-    print("Página:", pg.get("name") or pg.get("error", {}).get("message"))
+    print("Página:", pg.get("name") or pg.get("error", {}).get("message"), "| token da Página obtido:", bool(_pt.get("access_token")))
     print("tipo:", dbg.get("type"), "| válido:", dbg.get("is_valid"), "| expira:", "nunca" if exp == 0 else exp)
     print("permissões:", dbg.get("scopes"))
     sys.exit(0 if pg.get("name") and dbg.get("is_valid") else 1)
