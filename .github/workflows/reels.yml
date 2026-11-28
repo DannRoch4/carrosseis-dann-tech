@@ -6,6 +6,10 @@ on:
     # igual ao postar.yml. O 2º disparo vê que o dia já foi postado e só procura Shorts novos.
     - cron: "10,35 20 * * *"
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "agora = posta já | agendado = respeita o horário e pula se já postou (usado pelo cron-job.org)"
+        default: agora
 
 permissions:
   contents: write
@@ -38,7 +42,7 @@ jobs:
       - name: Esperar 18h de Brasília
         id: hora
         env:
-          EVENTO: ${{ github.event_name }}
+          EVENTO: ${{ github.event_name == 'schedule' && 'schedule' || (inputs.modo == 'agendado' && 'schedule' || github.event_name) }}
         run: |
           python - <<'PY'
           import json, os, time
