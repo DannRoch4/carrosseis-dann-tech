@@ -31,12 +31,19 @@ def esperar(cid):
         time.sleep(5)
 
 
+def cta(p):
+    """Link curto do post no Instagram (instagram.com/p/XXXX), sem https nem www.
+    Sem permalink (post antigo), manda pro perfil."""
+    link = (p.get("permalink") or "").split("://")[-1].removeprefix("www.").rstrip("/") or "instagram.com/dann.tech"
+    onde = "nesse post do Instagram" if p.get("permalink") else "no meu Instagram @dann.tech"
+    return f'Comenta "{p["palavra_chave"]}" {onde} que eu te mando no direct 👉 {link}'
+
+
 def legenda(p):  # Threads aceita até 500 caracteres
     t = p["legenda"].split("\n\n#")[0]
     kw = p.get("palavra_chave")
     if kw:  # o bot de DM só existe no Instagram: mandar a pessoa pra lá
-        t = "\n\n".join(f'Comenta "{kw}" no meu Instagram @dann.tech que eu te mando no direct 👉 instagram.com/dann.tech'
-                        if bloco.startswith("Comenta") else bloco for bloco in t.split("\n\n"))
+        t = "\n\n".join(cta(p) if bloco.startswith("Comenta") else bloco for bloco in t.split("\n\n"))
     return t if len(t) <= 500 else t[:497] + "..."
 
 

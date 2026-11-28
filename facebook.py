@@ -20,12 +20,19 @@ if _pt.get("access_token"):
     TOK = _pt["access_token"]
 
 
+def cta(p):
+    """Link curto do post no Instagram (instagram.com/p/XXXX), sem https nem www.
+    Sem permalink (post antigo), manda pro perfil."""
+    link = (p.get("permalink") or "").split("://")[-1].removeprefix("www.").rstrip("/") or "instagram.com/dann.tech"
+    onde = "nesse post do Instagram" if p.get("permalink") else "no meu Instagram @dann.tech"
+    return f'Comenta "{p["palavra_chave"]}" {onde} que eu te mando no direct 👉 {link}'
+
+
 def legenda(p):  # o bot de DM só existe no Instagram: mandar a pessoa pra lá
     kw = p.get("palavra_chave")
     blocos = p["legenda"].split("\n\n")
     if kw:
-        blocos = [f'Comenta "{kw}" no meu Instagram @dann.tech que eu te mando no direct 👉 instagram.com/dann.tech'
-                  if b.startswith("Comenta") else b for b in blocos]
+        blocos = [cta(p) if b.startswith("Comenta") else b for b in blocos]
     return "\n\n".join(blocos)
 
 

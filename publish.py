@@ -130,6 +130,11 @@ def main():
                       children=",".join(filhos), caption=post["legenda"])["id"]
     esperar_pronto(cont)
     media_id = chamar("POST", f"{usuario}/media_publish", creation_id=cont)["id"]
+    try:  # link do post (Facebook e Threads mandam a pessoa comentar direto nele)
+        post["permalink"] = requests.get(f"{API}/{media_id}", params={
+            "fields": "permalink", "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30).json().get("permalink")
+    except Exception as e:
+        print("Sem permalink:", repr(e))
 
     # Story divulgando o post (falha aqui não derruba o post)
     story = ROOT / "saida" / post_id / "story" / "story.jpg"
