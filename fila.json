@@ -1,7 +1,7 @@
 [
   {
     "id": "001",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "ATALHO",
     "legenda": "Comenta \"ATALHO\" e eu te mando a lista completa no direct.\n\n5 atalhos do Windows que quase ninguém usa e que economizam horas por semana.\n\nSalva esse post pra não esquecer e manda pra um amigo que ainda faz tudo no mouse.\n\n#windows #produtividade #dicasdepc",
     "rodape": "Comenta ==\"ATALHO\"== pra receber a lista completa.",
@@ -29,6 +29,8 @@
         "titulo": "5/ Win + Ctrl + D",
         "texto": "Cria uma área de trabalho virtual nova.\n\nUma pra trabalho, outra pro resto. Troca com **Win + Ctrl + setas**."
       }
-    ]
+    ],
+    "media_id": "18130644568669592",
+    "postado_em": "2026-11-28T05:05:05+00:00"
   }
 ]
