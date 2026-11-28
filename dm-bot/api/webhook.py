@@ -113,8 +113,11 @@ def tratar_comentario(v: dict):
             continue
         if _normalizar(chave) in texto.split() or _normalizar(chave) in texto:
             _req("POST", f"{v['id']}/replies", {"message": "Te chamei no direct 📩"})
+            link = post.get("link_dm") or {}
+            urls = [b.get("url", "") for b in (link.get("botoes") or [link])]
+            oque = ("o vídeo" if any("youtu" in u for u in urls) else "o link") if link else "o PDF completo"
             _enviar({"comment_id": v["id"]}, _rapida(
-                "Opa, curtiu o conteúdo? 🙌 Toca no botão aqui embaixo que eu já te mando o PDF completo!",
+                f"Opa, curtiu o conteúdo? 🙌 Toca no botão aqui embaixo que eu já te mando {oque}!",
                 "Me envie", f"PDF:{post['id']}"))
             return
 
