@@ -51,6 +51,14 @@ jobs:
           IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.push.outputs.sha }}
         run: python publish.py ${{ steps.render.outputs.id }}
 
+      - name: Postar no Threads (se THREADS_TOKEN existir)
+        if: steps.render.outputs.id != ''
+        continue-on-error: true
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.push.outputs.sha }}
+        run: test -z "$THREADS_TOKEN" || python threads.py ${{ steps.render.outputs.id }}
+
       - name: Marcar como postado
         if: steps.render.outputs.id != ''
         run: |

@@ -1,0 +1,22 @@
+name: Postar no Threads
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "ids da fila separados por espaço (ex.: 001 002)"
+        required: true
+
+jobs:
+  threads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+        run: python threads.py ${{ inputs.ids }}
