@@ -87,4 +87,5 @@ Toda decisão de conteúdo segue estas regras. Ordem de prioridade: compartilham
 - **Reels**: carrossel sozinho não leva a 5k. Cada Short do YouTube vira Reels no mesmo dia (o usuário posta; sugerir legenda com o mesmo padrão SEO + palavra-chave).
 - **Primeira hora**: avisar o usuário pra responder comentários na 1ª hora do post (o bot já responde a palavra-chave).
 - **Concorrentes/referência**: @fabianocarvalhojr, @xerifetech, @aloisio. Ver o que viralizou lá e adaptar ao nicho Windows/PC/Android (nunca copiar texto).
+- **Dados**: ler só o último `relatorios/*.md` (gerado toda segunda pelo workflow `insights.yml`; rodar na mão: `gh workflow run insights.yml --repo DannRoch4/carrosseis-dann-tech`). Nunca chamar a API pra isso.
 - **Medir toda semana** (com `instagram_manage_insights`): alcance, salvamentos, compartilhamentos e seguidores por post; dobrar o que funciona, cortar o que não funciona; ajustar horários pelo pico dos seguidores.
