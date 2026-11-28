@@ -1,1 +1,0 @@
-# só biblioteca padrão do Python

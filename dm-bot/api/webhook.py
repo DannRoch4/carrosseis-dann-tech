@@ -11,7 +11,7 @@ Variáveis de ambiente (Vercel):
   VERIFY_TOKEN      texto qualquer, igual ao configurado no painel da Meta
   APP_SECRET        "Instagram app secret" do app na Meta (valida a assinatura)
   IG_ACCESS_TOKEN   mesmo token usado no GitHub
-  IG_USER_ID        id da conta (python publish.py --whoami)
+  IG_USER_ID        opcional; se vazio, descobre pelo token
   REPO_RAW_URL      https://raw.githubusercontent.com/USUARIO/REPO/main
   PERFIL            dann.tech
 """
@@ -45,6 +45,16 @@ def _req(metodo: str, caminho: str, corpo: dict | None = None, params: dict | No
         return {}
 
 
+_MEU_ID: str | None = None
+
+
+def _meu_id() -> str:
+    global _MEU_ID
+    if not _MEU_ID:
+        _MEU_ID = os.environ.get("IG_USER_ID") or str(_req("GET", "me", params={"fields": "user_id"}).get("user_id", ""))
+    return _MEU_ID
+
+
 def _normalizar(s: str) -> str:
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return "".join(c for c in s.upper() if c.isalnum() or c.isspace())
@@ -65,7 +75,7 @@ def _pdf_url(post_id: str) -> str:
 
 
 def _enviar(destino: dict, mensagem: dict):
-    _req("POST", f"{os.environ['IG_USER_ID']}/messages", {"recipient": destino, "message": mensagem})
+    _req("POST", f"{_meu_id()}/messages", {"recipient": destino, "message": mensagem})
 
 
 def _botoes(texto: str, botoes: list) -> dict:
@@ -79,7 +89,7 @@ def _botao_ja_sigo(post_id: str) -> dict:
 
 def tratar_comentario(v: dict):
     autor = v.get("from", {})
-    if autor.get("id") == os.environ["IG_USER_ID"]:
+    if autor.get("id") == _meu_id():
         return  # comentário meu
     texto = _normalizar(v.get("text", ""))
     media_id = v.get("media", {}).get("id")

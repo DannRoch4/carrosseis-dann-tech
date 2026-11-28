@@ -35,11 +35,11 @@ Pipeline grátis: `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub 
 - Postar agora: GitHub → Actions → "Postar carrossel" → Run workflow. Automático todo dia 19h (Brasília), 1 pendente por vez.
 
 ## Arquivos
-- `config.json`: nome, @, avatar (`assets/avatar.jpg`), cores, fonte.
+- `config.json`: nome, @, avatar (`assets/avatar.jpg`), cores, fonte, `links_pdf` (botões da última página do PDF: YouTube, Insta, vigiatech, DT Boost).
 - `render.py`: HTML + Playwright → JPEG + PDF.
 - `publish.py`: Instagram Graph API (`graph.instagram.com`), carrossel até 10 imagens.
 - `.github/workflows/postar.yml`: cron diário. `renovar-token.yml`: renova o token toda segunda (GitHub + Vercel).
-- `dm-bot/api/webhook.py`: webhook na Vercel (comentário → DM com botão → checa `is_user_follow_business` → link do PDF).
+- `dm-bot/api/webhook.py` (+ `pyproject.toml` com entrypoint): webhook em https://dann-tech-dm-bot.vercel.app/api/webhook (comentário → DM com botão → checa `is_user_follow_business` → link do PDF).
 - `SETUP.md`: passo a passo de configuração (só ler se o usuário pedir ajuda no setup).
 
 ## Regras de segurança

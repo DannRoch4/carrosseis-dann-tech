@@ -7,7 +7,7 @@ Uso:
 
 Variáveis de ambiente:
   IG_ACCESS_TOKEN   token do Instagram (Instagram API com login do Instagram)
-  IG_USER_ID        id da conta (descubra com --whoami)
+  IG_USER_ID        opcional; se vazio, descobre sozinho pelo token
   IMAGE_BASE_URL    URL pública da raiz do repo, ex.:
                     https://raw.githubusercontent.com/USUARIO/REPO/<commit>
   GRAPH_VERSION     opcional, padrão v23.0
@@ -82,7 +82,7 @@ def main():
         print("Legenda:\n" + post["legenda"] + "\n\nImagens:\n" + "\n".join(urls))
         return
 
-    usuario = os.environ["IG_USER_ID"]
+    usuario = os.environ.get("IG_USER_ID") or chamar("GET", "me", fields="user_id")["user_id"]
     for u in urls:
         esperar_url(u)
 
