@@ -1,8 +1,8 @@
 {
   ".github/workflows/postar.yml": {
-    "mtime": 1795860827.7648025,
-    "seen": 1795860842.4132767,
-    "ast_hash": "e213e81e32063c80431bdca1140a65fa",
+    "mtime": 1795879154.3839428,
+    "seen": 1795879272.2783425,
+    "ast_hash": "4d6d1968d8f5870a750cd60df1d0613b",
     "semantic_hash": ""
   },
   "config.json": {
@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "dm-bot/api/webhook.py": {
-    "mtime": 1795860168.5637145,
-    "seen": 1795860196.9742422,
-    "ast_hash": "c378959aeade8b43f4493b22de9dc4fc",
+    "mtime": 1795880690.717563,
+    "seen": 1795880713.5854478,
+    "ast_hash": "9e383304f38f6e7ca72fafdc03f61aea",
     "semantic_hash": ""
   },
   "fila.json": {
-    "mtime": 1795861380.1359632,
-    "seen": 1795861382.5760798,
-    "ast_hash": "1608368aaec7c4872aba459e4adc9f03",
+    "mtime": 1795879435.890593,
+    "seen": 1795879455.6716647,
+    "ast_hash": "0fdcf8e1fd1ef738c22de344af925a7d",
     "semantic_hash": ""
   },
   "publish.py": {
@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "render.py": {
-    "mtime": 1795854411.3284826,
-    "seen": 1795859099.5412138,
+    "mtime": 1795868966.0648265,
+    "seen": 1795877151.7391112,
     "ast_hash": "f5df2a2b00cec8cc82b2d57fab897b27",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795861886.5201035,
-    "seen": 1795861926.441005,
-    "ast_hash": "c0882c6186df5e31b336ed8dd841d088",
+    "mtime": 1795880751.0119014,
+    "seen": 1795880753.9006608,
+    "ast_hash": "144741d5a1419b8d2acdcf5f1c0f5bb0",
     "semantic_hash": ""
   },
   "SETUP.md": {
@@ -384,9 +384,51 @@
     "semantic_hash": ""
   },
   "validar.py": {
-    "mtime": 1795861858.3859391,
-    "seen": 1795861926.441005,
-    "ast_hash": "caf0b7cf84e2275abbef7063181a02c2",
+    "mtime": 1795879155.0135455,
+    "seen": 1795879272.2783425,
+    "ast_hash": "1b25fba5bd42e02500baaf381753b641",
+    "semantic_hash": ""
+  },
+  "roteiros/kit-crescimento-2026-11-28.md": {
+    "mtime": 1795877485.951365,
+    "seen": 1795877642.4772582,
+    "ast_hash": "0af6ad14fc4317f5297052f9f788086d",
+    "semantic_hash": ""
+  },
+  ".github/workflows/reels.yml": {
+    "mtime": 1795879139.161448,
+    "seen": 1795879272.2783425,
+    "ast_hash": "f56eb7baea2055b0876a6d507241c88b",
+    "semantic_hash": ""
+  },
+  "reels.json": {
+    "mtime": 1795879139.0777628,
+    "seen": 1795879272.2783425,
+    "ast_hash": "416d2ad63a387cf1a21ef467ef50c498",
+    "semantic_hash": ""
+  },
+  "reels.py": {
+    "mtime": 1795879138.9784896,
+    "seen": 1795879272.2783425,
+    "ast_hash": "d210ad85b376853faa48753c4ce7000b",
+    "semantic_hash": ""
+  },
+  "assets/produtos/memreduct.jpg": {
+    "mtime": 1795879404.9910958,
+    "seen": 1795879455.6716647,
+    "ast_hash": "71cc8607a9e51a5ae8bd7f4a20083149",
+    "semantic_hash": ""
+  },
+  "assets/produtos/sharex.jpg": {
+    "mtime": 1795879435.8595676,
+    "seen": 1795879455.6716647,
+    "ast_hash": "ebac48135bf80c4534bbda72754dc7dc",
+    "semantic_hash": ""
+  },
+  "dm-bot/api/yt.py": {
+    "mtime": 1795880690.7165647,
+    "seen": 1795880713.5854478,
+    "ast_hash": "381aeeecc0e5b11c0363cd6e63f1a4d5",
     "semantic_hash": ""
   }
 }

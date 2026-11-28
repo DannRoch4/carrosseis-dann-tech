@@ -2,6 +2,8 @@
 
 Este arquivo é carregado automaticamente em toda sessão do Claude Code aberta nesta pasta. **Seguir à risca.** Em conflito, as regras de segurança vencem; depois, as de economia de tokens.
 
+**Este repo é só do @dann.tech.** O @vigia.promos (achadinhos Shopee + AliExpress) é outro projeto, totalmente separado (repo, app Meta, token, bot e Vercel próprios): `C:\Users\Administrador\Documents\carrosseis-vigia-promos`. Nunca misturar.
+
 Pipeline (100% grátis): `fila.json` → `render.py` (JPEG 1080x1350 + PDF) → GitHub Actions posta via API oficial no Instagram (carrossel + story), Threads e Facebook → `dm-bot` (Vercel) entrega PDF ou link por DM a quem comenta a palavra-chave **e segue** @dann.tech.
 
 ## 1. Economia de tokens (obrigatório, sempre)
@@ -59,6 +61,8 @@ O Instagram indexa a legenda na busca: escrever pra quem pesquisa, não só pra 
 Fluxo: comentário com a palavra-chave no post da fila → resposta pública "Te chamei no direct 📩" → DM com resposta rápida **Me envie** → checa `is_user_follow_business` → segue: botão com PDF/link + 2ª mensagem pedindo inscrição no YouTube (botão `sub_confirmation`) | não segue: pede pra tocar no nome no topo da conversa, seguir e tocar em **Seguindo** (checa de novo).
 - Para quem não segue, o Instagram bloqueia botão/template ("só poderá enviar mídia se essa pessoa seguir você"): usar só texto + `quick_replies`. Link no texto abre o navegador, não o app.
 - Não existe API para fazer alguém seguir. Não tentar.
+- Comentário sem palavra-chave: resposta pública automática por regra ("não recebi", marcou amigo, elogio); pergunta (com "?") fica pro dono. Botão do YouTube aponta pra `/api/yt` (abre o app no celular, web de reserva).
+- **Reels** (`reels.json` + `reels.py` + `reels.yml`, 1/dia às 18h): Shorts novos do canal (desde 01/11/2026, com facecam) viram Reels. `reels.py novos` põe Short novo como `rascunho` (nunca posta); preencher `palavra_chave` + `entrega` (id do post do `fila.json` com a mesma palavra, cuja entrega vai na DM) + `legenda` e trocar pra `pendente`. Vídeo fica na release `reels` (`python reels.py baixar` no PC se o Actions for bloqueado pelo YouTube; `FFMPEG` = ffmpeg do ShareX em `%LOCALAPPDATA%\sharex-portable`). Entrega em PDF só depois do carrossel postado.
 - O bot lê o `fila.json` do GitHub (`main`) a cada evento: post novo funciona sem redeploy. Mudou o código do bot → `cd dm-bot && vercel deploy --prod --yes`.
 - A conta precisa estar inscrita: `subscribed_apps` com `comments,messages,messaging_postbacks` (já feito).
 
