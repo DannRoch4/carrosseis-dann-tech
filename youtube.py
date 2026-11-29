@@ -133,7 +133,7 @@ def main():
     if sys.argv[1:2] == ["--publicar"]:
         return publicar(sys.argv[2:])
     fila = json.loads((ROOT / "fila.json").read_text(encoding="utf-8"))
-    ids = sys.argv[1:]
+    ids = [a for a in sys.argv[1:] if a != "--sem-abrir"]
     posts = [p for p in fila if (p["id"] in ids if ids else p.get("status") == "postado")]
     posts.sort(key=lambda p: p.get("postado_em", ""), reverse=True)
     if not posts:
@@ -144,7 +144,8 @@ def main():
     destino = ROOT / "saida" / "youtube.html"
     destino.write_text(pagina(posts), encoding="utf-8")
     print(f"{len(posts)} posts em {destino}")
-    webbrowser.open(destino.as_uri())
+    if "--sem-abrir" not in sys.argv:
+        webbrowser.open(destino.as_uri())
 
 
 if __name__ == "__main__":
