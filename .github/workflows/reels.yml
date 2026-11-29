@@ -9,7 +9,7 @@ on:
     inputs:
       modo:
         description: "agora = posta já | agendado = respeita o horário e pula se já postou (usado pelo cron-job.org)"
-        default: agora  # testar = envia o vídeo e confere, sem publicar
+        default: agora  # testar = envia o vídeo e confere, sem publicar | gerar = só gera 2 Reels animados
 
 permissions:
   contents: write
@@ -70,10 +70,10 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python reels.py motion 1
+        run: python reels.py motion ${{ inputs.modo == 'gerar' && '2' || '1' }}
 
       - name: Esperar o horário (Brasília)
-        if: steps.hora.outputs.go == 'true' && steps.hora.outputs.alvo != ''
+        if: steps.hora.outputs.go == 'true' && steps.hora.outputs.alvo != '' && inputs.modo != 'gerar'
         env:
           ALVO: ${{ steps.hora.outputs.alvo }}
         run: |
@@ -81,7 +81,7 @@ jobs:
           if [ "$E" -gt 0 ]; then echo "esperando ${E}s"; sleep "$E"; fi
 
       - name: Publicar Reels
-        if: steps.hora.outputs.go == 'true'
+        if: steps.hora.outputs.go == 'true' && inputs.modo != 'gerar'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

@@ -33,28 +33,30 @@ a{color:var(--ag)}.cp{font:inherit;font-size:12px;padding:3px 8px;border:1px sol
 <div class="ctl">
 <input id="q" placeholder="Buscar palavra-chave ou tema">
 <select id="fs"><option value="">Todos</option><option value="ag">Agendados</option><option value="ok">Postados</option></select>
-<select id="ft"><option value="">Todos os tipos</option><option value="PDF">PDF</option><option value="Vídeo">Vídeo do canal</option><option value="Link">Link</option></select>
+<select id="ft"><option value="">Todos os tipos</option><option value="PDF">PDF</option><option value="Vídeo">Vídeo do canal</option><option value="Link">Link</option><option value="Reels">Reels</option></select>
 <button id="rf">Atualizar</button>
 </div></div></header>
 <main class="wrap" id="lista"><p>Carregando…</p></main>
 <script>
 const RAW = "https://raw.githubusercontent.com/DannRoch4/carrosseis-dann-tech/main/";
 const SLOTS = [10, 15, 24]; // UTC: 07h, 12h, 21h (Brasília, UTC-3)
+const SLOTS_R = [18, 21]; // UTC: Reels 15h e 18h (Brasília)
 const fmtD = new Intl.DateTimeFormat("pt-BR", {timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "2-digit"});
 const fmtH = new Intl.DateTimeFormat("pt-BR", {timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit"});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/==(.+?)==/g, "<b>$1</b>").replace(/\n/g, "<br>");
-let fila = [];
+let fila = [], reels = [], todos = [];
 
-function proxSlot(t) { // primeiro horário fixo depois de t
+function proxSlot(t, slots = SLOTS) { // primeiro horário fixo depois de t
   const d = new Date(t); d.setUTCMinutes(0, 0, 0);
   for (let i = 0; i < 4 * 24; i++) {
     const base = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-    for (const h of SLOTS) { const s = base + h * 3600e3; if (s > t) return s; }
+    for (const h of slots) { const s = base + h * 3600e3; if (s > t) return s; }
     d.setUTCDate(d.getUTCDate() + 1);
   }
 }
 function tipo(p) {
+  if (p._reel) return "Reels";
   if (!p.link_dm) return "PDF";
   const urls = (p.link_dm.botoes || [p.link_dm]).map(b => b.url || "");
   return urls.some(u => u.includes("youtu")) ? "Vídeo" : "Link";
@@ -70,18 +72,42 @@ function agenda() {
     p._t = t; p._s = t < agora - 3600e3 ? "at" : "ag"; t = proxSlot(t);
   }
 }
+function agendaReels() {
+  // Mesma regra do reels.py: a cada horário gera 1 Reels animado do carrossel postado mais recente
+  // e publica o 1º pendente pronto (entrega já postada) na ordem do reels.json.
+  const porId = Object.fromEntries(fila.map(p => [p.id, p]));
+  const pronta = (id, t) => { const e = porId[id]; return e && (e.link_dm || e._t <= t); };
+  const out = reels.map(r => ({...r, _reel: true, _v: r.fonte === "motion" ? "Animado do #" + r.post : "Short do canal"}));
+  const pend = out.filter(r => r.status === "pendente"), feitos = new Set(out.filter(r => r.fonte === "motion").map(r => r.post));
+  for (const r of out) if (r.status === "postado") { r._t = r.postado_em ? Date.parse(r.postado_em) : 0; r._s = "ok"; }
+  const post = out.filter(r => r._s === "ok" && r._t);
+  const agora = Date.now();
+  let t = proxSlot(Math.max(agora - 3600e3, ...post.map(r => r._t + 1800e3)), SLOTS_R);
+  for (let i = 0; i < 60 && t < Date.now() + 40 * 864e5; i++, t = proxSlot(t, SLOTS_R)) {
+    const nova = fila.filter(p => p.palavra_chave && !feitos.has(p.id) && p._t <= t).sort((a, b) => b._t - a._t)[0];
+    if (nova) { feitos.add(nova.id); const r = {id: "M" + nova.id, status: "pendente", fonte: "motion", post: nova.id, entrega: nova.id,
+      palavra_chave: nova.palavra_chave, legenda: nova.legenda, _reel: true, _auto: true, _v: "Animado do #" + nova.id + " (gerado sozinho)"};
+      pend.push(r); out.push(r); }
+    const k = pend.findIndex(r => pronta(r.entrega, t));
+    if (k < 0) continue;
+    const r = pend.splice(k, 1)[0]; r._t = t; r._s = t < agora - 3600e3 ? "at" : "ag";
+  }
+  for (const r of pend) { r._t = 0; r._s = "ag"; }
+  return out.filter(r => r._t || r.status === "pendente");
+}
 function render() {
   const q = document.getElementById("q").value.trim().toUpperCase();
   const fs = document.getElementById("fs").value, ft = document.getElementById("ft").value;
-  const ok = fila.filter(p => p._s === "ok").length;
+  const ok = fila.filter(p => p._s === "ok").length, rok = todos.filter(p => p._reel && p._s === "ok").length;
   const ped = fila.length - ok, ult = fila.filter(p => p._s !== "ok").at(-1);
   document.getElementById("stats").innerHTML =
     `<div class="st">Postados <b>${ok}</b></div><div class="st">Agendados <b>${ped}</b></div>` +
     `<div class="st">Vídeos do canal <b>${fila.filter(p => tipo(p) === "Vídeo").length}</b></div>` +
+    `<div class="st">Reels postados <b>${rok}</b> · próximos <b>${todos.filter(p => p._reel && p._s !== "ok" && p._t).length}</b></div>` +
     (ult ? `<div class="st">Fila vai até <b>${fmtD.format(ult._t)}</b></div>` : "");
   document.getElementById("prog").style.width = (100 * ok / Math.max(1, fila.length)) + "%";
   let html = "", dia = "";
-  const lst = [...fila].sort((a, b) => a._t - b._t).filter(p =>
+  const lst = [...todos].filter(p => p._t || !p._reel).sort((a, b) => a._t - b._t).filter(p =>
     (!fs || p._s === fs || (fs === "ag" && p._s === "at")) && (!ft || tipo(p) === ft) &&
     (!q || (p.palavra_chave + " " + p.legenda + " " + p.id).toUpperCase().includes(q)));
   for (const p of lst) {
@@ -89,17 +115,19 @@ function render() {
     if (d !== dia) { dia = d; html += `<div class="dia">${esc(d)}</div>`; }
     const st = {ok: "✅ Postado", ag: "⏳ Agendado", at: "⚠️ Atrasado"}[p._s];
     const l1 = (p.legenda || "").split("\n")[0];
-    const thumb = p._s === "ok" ? `<img class="th" loading="lazy" src="${p.capa_url || RAW + 'saida/' + p.id + '/01.jpg'}" onerror="this.style.visibility='hidden'">` : "";
+    const thumb = p._reel ? `<span class="th" style="display:flex;align-items:center;justify-content:center;font-size:22px">🎬</span>` : p._s === "ok" ? `<img class="th" loading="lazy" src="${p.capa_url || RAW + 'saida/' + p.id + '/01.jpg'}" onerror="this.style.visibility='hidden'">` : "";
     const slides = (p.slides || []).map(s => `<div class="sl">${s.titulo ? `<b>${esc(s.titulo)}</b><br>` : ""}${md(s.texto)}</div>`).join("");
     const extra = (p.pdf_extra || []).map(s => `<div class="sl"><b>${esc(s.titulo)}</b><br>${md(s.texto)}</div>`).join("");
     const bts = p.link_dm ? (p.link_dm.botoes || [p.link_dm]).map(b => `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.botao)}</a>`).join(" · ") : `<a href="${p.pdf_url || RAW + 'saida/' + p.id + '/' + p.id + '.pdf'}" target="_blank" rel="noopener">PDF</a> (existe depois de postar)`;
+    const rid = p._reel ? "r" + p.id : p.id;
     html += `<details class="c"><summary><span class="h">${p._t ? fmtH.format(p._t) : "--"}</span>${thumb}
       <div class="m"><div class="t">${esc(l1)}</div><div class="s">#${esc(p.id)} · comenta <b>${esc(p.palavra_chave)}</b> · <span class="tp">${tipo(p)}</span></div></div>
       <span class="b ${p._s}">${st}</span></summary><div class="det">
-      <h4>Legenda <button class="cp" data-id="${esc(p.id)}">Copiar</button></h4><pre>${esc(p.legenda)}</pre>
-      <h4>Slides do post (${(p.slides || []).length} + slide final automático)</h4>${slides}
+      <h4>Legenda <button class="cp" data-id="${esc(rid)}">Copiar</button></h4><pre>${esc(p.legenda)}</pre>
+      ${p._reel ? `<h4>Vídeo</h4><div>${esc(p._v)}${p.youtube_id ? ` · <a href="https://youtube.com/shorts/${esc(p.youtube_id)}" target="_blank" rel="noopener">abrir Short</a>` : ""}</div>
+      <h4>Entrega na DM (só pra quem segue)</h4><div>a do post #${esc(p.entrega)}</div>` : `<h4>Slides do post (${(p.slides || []).length} + slide final automático)</h4>${slides}`}
       ${extra ? `<h4>Bônus só no PDF (${(p.pdf_extra || []).length})</h4>${extra}` : ""}
-      <h4>Entrega na DM</h4><div>${p.link_dm ? md(p.link_dm.texto) + "<br>" : ""}${bts}</div>
+      ${p._reel ? "" : `<h4>Entrega na DM</h4><div>${p.link_dm ? md(p.link_dm.texto) + "<br>" : ""}${bts}</div>`}
       ${p.media_id ? `<h4>Instagram</h4><div>media_id ${esc(p.media_id)} · ${esc(p.postado_em || "")}</div>` : ""}
       </div></details>`;
   }
@@ -108,12 +136,14 @@ function render() {
 async function carregar() {
   try {
     const r = await fetch(RAW + "fila.json?t=" + Date.now(), {cache: "no-store"});
-    fila = await r.json(); agenda(); render();
+    fila = await r.json(); agenda();
+    try { reels = await (await fetch(RAW + "reels.json?t=" + Date.now(), {cache: "no-store"})).json(); } catch { reels = []; }
+    todos = [...fila, ...agendaReels()]; render();
   } catch (e) { document.getElementById("lista").innerHTML = `<p id="err">Não consegui ler o fila.json: ${esc(e.message)}</p>`; }
 }
 document.getElementById("lista").addEventListener("click", e => {
   const b = e.target.closest(".cp"); if (!b) return;
-  const p = fila.find(x => x.id === b.dataset.id);
+  const p = todos.find(x => (x._reel ? "r" + x.id : x.id) === b.dataset.id);
   navigator.clipboard?.writeText(p.legenda).then(() => { b.textContent = "Copiado"; setTimeout(() => b.textContent = "Copiar", 1500); });
 });
 ["q", "fs", "ft"].forEach(id => document.getElementById(id).addEventListener("input", render));
