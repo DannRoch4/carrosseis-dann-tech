@@ -2,9 +2,9 @@ name: Postar Reels
 
 on:
   schedule:
-    # 1 por dia às 18h de Brasília. O cron do GitHub atrasa e pula disparos: tenta a cada
-    # 15 min das 17h às 23h; horario.py decide e ignora o resto.
-    - cron: "7,22,37,52 20-23,0-1 * * *"
+    # 2 por dia, 15h e 18h de Brasília. O cron do GitHub atrasa e pula disparos: tenta a cada
+    # 15 min das 14h às 22h; horario.py decide e ignora o resto.
+    - cron: "7,22,37,52 17-23,0-1 * * *"
   workflow_dispatch:
     inputs:
       modo:
@@ -56,9 +56,23 @@ jobs:
         if: inputs.modo != 'testar'
         env:
           EVENTO: ${{ github.event_name == 'schedule' && 'schedule' || (inputs.modo == 'agendado' && 'schedule' || github.event_name) }}
-        run: python horario.py reels.json 18
+        run: python horario.py reels.json 15 18
 
-      - name: Esperar 18h de Brasília
+      - name: Preparar vídeo animado (ffmpeg, voz e Chromium)
+        if: steps.hora.outputs.go == 'true' && inputs.modo != 'agora'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -r requirements.txt edge-tts
+          python -m playwright install --with-deps chromium
+
+      - name: Gerar Reels animado dos carrosséis postados
+        if: steps.hora.outputs.go == 'true' && inputs.modo != 'agora'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python reels.py motion 1
+
+      - name: Esperar o horário (Brasília)
         if: steps.hora.outputs.go == 'true' && steps.hora.outputs.alvo != ''
         env:
           ALVO: ${{ steps.hora.outputs.alvo }}
