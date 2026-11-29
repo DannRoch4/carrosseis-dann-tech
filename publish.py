@@ -104,6 +104,16 @@ def main():
         print("Já no Instagram:", achado["id"] if achado else "não encontrado")
         return
 
+    if sys.argv[1] == "--links":  # grava o permalink dos postados que ainda não têm
+        caminho = ROOT / "fila.json"
+        fila = json.loads(caminho.read_text(encoding="utf-8"))
+        for p in fila:
+            if p.get("media_id") and not p.get("permalink"):
+                p["permalink"] = chamar("GET", p["media_id"], fields="permalink")["permalink"]
+                print(p["id"], p["permalink"])
+        caminho.write_text(json.dumps(fila, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return
+
     post_id = sys.argv[1]
     dry = "--dry-run" in sys.argv
     fila_path = ROOT / "fila.json"
