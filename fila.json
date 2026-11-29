@@ -216,7 +216,7 @@
   },
   {
     "id": "106",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "NVIDIA",
     "legenda": "Driver NVIDIA gastando o SSD: como conferir no seu PC em 1 minuto e resolver 👇\n\nComenta \"NVIDIA\" que eu te mando o PDF completo no direct, com o passo a passo pra checar a saúde do seu SSD.\n\n• Drivers 621.14 e 621.24 com relato do bug\n• Como ver no resmon se está acontecendo no seu PC\n• Voltar pro driver 621.01 do jeito certo\n• Paliativo apagando o log\n\nSalva pra não esquecer e compartilha com aquele amigo que tem placa NVIDIA e nunca abriu o Gerenciador de Tarefas.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#nvidia #ssd #geforce #pcgamer #dicasdewindows",
     "rodape": "Comenta ==\"NVIDIA\"== pra receber o passo a passo completo no PDF.",
@@ -290,7 +290,12 @@
         "titulo": "16/ Saiu driver novo?",
         "texto": "Instala, deixa o PC parado 5 minutos e confere o **resmon** de novo.\n\nSe o **nvlog.nvlgstg** não grava mais, está resolvido."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DgTfqt8iU4s/",
+    "media_id": "18116927807076009",
+    "postado_em": "2026-11-29T00:02:11+00:00",
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/106-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/106.pdf"
   },
   {
     "id": "003",
