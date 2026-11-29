@@ -65,10 +65,10 @@ if (Get-Command claude -ErrorAction SilentlyContinue) {
     Write-Host 'Claude Code não encontrado: instale (https://claude.com/claude-code) e rode este script de novo.'
 }
 
-# 9. Statusline claude-usage-line em qualquer projeto (configuração do usuário)
+# 9. Statusline do ccusage em qualquer projeto (configuração do usuário)
 $cl = "$env:USERPROFILE\.claude"
 New-Item -ItemType Directory -Force $cl | Out-Null
-& "$nodeDir\node.exe" -e "const fs=require('fs'),p=process.argv[1];let s={};try{s=JSON.parse(fs.readFileSync(p,'utf8'))}catch{};s.statusLine={type:'command',command:'npx -y claude-usage-line@2.1.0',padding:0};fs.writeFileSync(p,JSON.stringify(s,null,2)+'\n')" "$cl\settings.json"
+& "$nodeDir\node.exe" -e "const fs=require('fs'),p=process.argv[1];let s={};try{s=JSON.parse(fs.readFileSync(p,'utf8'))}catch{};s.statusLine={type:'command',command:'ccusage statusline --visual-burn-rate emoji',padding:0};fs.writeFileSync(p,JSON.stringify(s,null,2)+'\n')" "$cl\settings.json"
 
 Write-Host "`nPronto. Falta (precisa de login seu):"
 Write-Host '  gh auth login --web'
