@@ -7,10 +7,15 @@ Gera saida/youtube.html com os slides, o texto e o botão Copiar, e abre no nave
 """
 import html
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import webbrowser
+import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -98,7 +103,35 @@ document.addEventListener("click", async e => {
 </script></html>"""
 
 
+def publicar(ids: list):
+    """Sobe as imagens 1:1 na release do mês e grava texto + links no fila.json (youtube.html lê)."""
+    caminho = ROOT / "fila.json"
+    fila = json.loads(caminho.read_text(encoding="utf-8"))
+    repo = os.environ.get("GITHUB_REPOSITORY", "DannRoch4/carrosseis-dann-tech")
+    tag = f"midia-{datetime.now(timezone.utc):%Y-%m}"
+    for p in (p for p in fila if p["id"] in ids):
+        pid = p["id"]
+        if not list((ROOT / "saida" / pid).glob("*.jpg")):
+            subprocess.run([sys.executable, str(ROOT / "render.py"), pid], check=True, cwd=ROOT)
+        slides = sorted(quadrados(pid).glob("*.jpg"))
+        with tempfile.TemporaryDirectory() as d:
+            arquivos = [Path(shutil.copy(s, Path(d) / f"{pid}-yt-{s.name}")) for s in slides]
+            pacote = Path(d) / f"{pid}-youtube.zip"
+            with zipfile.ZipFile(pacote, "w") as z:
+                for a in arquivos:
+                    z.write(a, a.name)
+            subprocess.run(["gh", "release", "upload", tag, *map(str, arquivos), str(pacote),
+                            "--clobber", "--repo", repo], check=True)
+        base = f"https://github.com/{repo}/releases/download/{tag}"
+        p["youtube"] = {"texto": texto_post(p), "zip": f"{base}/{pid}-youtube.zip",
+                        "imagens": [f"{base}/{a.name}" for a in arquivos]}
+        print(f"YouTube {pid}: {len(slides)} imagens prontas")
+    caminho.write_text(json.dumps(fila, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
+    if sys.argv[1:2] == ["--publicar"]:
+        return publicar(sys.argv[2:])
     fila = json.loads((ROOT / "fila.json").read_text(encoding="utf-8"))
     ids = sys.argv[1:]
     posts = [p for p in fila if (p["id"] in ids if ids else p.get("status") == "postado")]

@@ -116,6 +116,14 @@ jobs:
           IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.push.outputs.sha }}
         run: test -z "$FB_PAGE_TOKEN" || python facebook.py ${{ steps.render.outputs.id }}
 
+      # Material da Comunidade do YouTube (sem API: o dono cola e publica pela youtube.html)
+      - name: Preparar post do YouTube
+        if: steps.render.outputs.id != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python youtube.py --publicar ${{ steps.render.outputs.id }}
+
       - name: Marcar como postado
         if: steps.render.outputs.id != ''
         env:
