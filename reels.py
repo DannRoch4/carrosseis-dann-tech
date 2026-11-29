@@ -140,12 +140,12 @@ def enviar(r: dict, usuario: str) -> str:
     base = dict(media_type="REELS", caption=r["legenda"], share_to_feed="true")
     with tempfile.TemporaryDirectory() as d:
         gh("release", "download", TAG, "-p", nome, "-D", d)
-        video = Path(d) / nome
+        arq = Path(d) / nome
         cont = chamar("POST", f"{usuario}/media", upload_type="resumable", **base)["id"]
         up = requests.post(f"https://rupload.facebook.com/ig-api-upload/{API.rsplit('/', 1)[1]}/{cont}",
                            headers={"Authorization": f"OAuth {tok}", "offset": "0",
-                                    "file_size": str(video.stat().st_size)},
-                           data=video.read_bytes(), timeout=300)
+                                    "file_size": str(arq.stat().st_size)},
+                           data=arq.read_bytes(), timeout=300)
     erro = f"{up.status_code} {up.text[:300]}" if up.status_code >= 400 else processar(cont)
     if not erro:
         print("Envio direto ok.")
