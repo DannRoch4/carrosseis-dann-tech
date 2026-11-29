@@ -33,7 +33,7 @@ fetch("https://raw.githubusercontent.com/DannRoch4/carrosseis-dann-tech/main/fil
         <div class="slides">${p.youtube.imagens.map(u => `<a href="${esc(u)}"><img src="${esc(u)}" loading="lazy"></a>`).join("")}</div>
         <textarea rows="11">${esc(p.youtube.texto)}</textarea>
         <button data-copiar>Copiar texto</button>
-        <a class="btn" href="${esc(p.youtube.zip)}">Baixar imagens (.zip)</a>
+        <button data-imagens>Baixar imagens</button>
         <button data-feito="${esc(p.id)}">Já postei</button>
       </section>`).join("") || "Nenhum post ainda.";
   })
@@ -48,6 +48,11 @@ document.addEventListener("click", async e => {
     try { await navigator.clipboard.writeText(t.value); }
     catch { t.select(); document.execCommand("copy"); }
     b.textContent = "Copiado";
+  } else if (b.hasAttribute("data-imagens")) {
+    for (const a of s.querySelectorAll(".slides a")) {  // um JPG por vez, na ordem
+      a.click();
+      await new Promise(ok => setTimeout(ok, 700));
+    }
   } else if (b.dataset.feito) {
     const id = b.dataset.feito, v = ler();
     gravar(v.includes(id) ? v.filter(x => x !== id) : [...v, id]);
