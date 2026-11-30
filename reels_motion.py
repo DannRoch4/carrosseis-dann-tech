@@ -1,7 +1,9 @@
 """Gera um Reels animado e narrado (1080x1920) a partir de um carrossel da fila.json. Não publica.
 
-Uso: python reels_motion.py 003 [--leve|--forte]   ->  saida/003/reels.mp4
+Uso: python reels_motion.py 003 [--leve|--forte] [--edge]   ->  saida/003/reels.mp4
 Precisa de ffmpeg no PATH (ou FFMPEG), do pacote edge-tts (voz pt-BR gratuita) e do Chromium do Playwright.
+Voz: no modo forte usa o clone do Dann (Qwen3-TTS em %LOCALAPPDATA%\\voz-clone, ou VOZ_CLONE, fora do repo);
+sem ele, no Actions ou com --edge, usa o edge-tts.
 
 Formato dos Reels virais de tech: gancho na tela no 1º segundo, cada dica com "print" animado
 (tela do Windows, teclas, Executar, busca, terminal ou foto), legenda palavra por palavra,
@@ -174,6 +176,27 @@ def cenas_do_post(p: dict):
                   "fala": f"Comenta {palavra.lower()} aqui embaixo que eu te mando {premio} no direct. "
                           f"Segue o perfil pra receber."})
     return cenas, len(itens)
+
+
+def narrar_clone(cenas: list, pasta: Path):
+    """Voz clonada do Dann (Qwen3-TTS, só no PC com GPU, fora do repo). Retorna os WAVs ou None se não tiver."""
+    base = Path(os.environ.get("VOZ_CLONE", Path(os.environ.get("LOCALAPPDATA", "~")) / "voz-clone")).expanduser()
+    py, script = base / "qwen" / "Scripts" / "python.exe", base / "gerar_voz.py"
+    if MODO != "forte" or "--edge" in sys.argv or not (py.is_file() and script.is_file()):
+        return None
+    falas = pasta / "falas.json"
+    falas.write_text(json.dumps([c["fala"] for c in cenas], ensure_ascii=False), encoding="utf-8")
+    r = subprocess.run([str(py), "-I", str(script), str(falas), str(pasta / "clone.wav"), "--cenas", str(pasta)],
+                       env={**os.environ, "PYTHONUTF8": "1"})
+    saida = pasta / "clone.json"
+    if r.returncode or not saida.is_file():
+        print("Voz clonada falhou; usando edge-tts.")
+        return None
+    tempos = json.loads(saida.read_text(encoding="utf-8"))
+    for c, t in zip(cenas, tempos):
+        c["dur"], c["palavras"] = t["dur"], [tuple(p) for p in t["palavras"]]
+    print("Voz: clone do Dann (Qwen3-TTS)")
+    return [Path(t["wav"]) for t in tempos]
 
 
 def narrar(cena: dict, pasta: Path, i: int) -> Path:
@@ -462,7 +485,7 @@ def gerar(post: dict) -> Path:
 
     with tempfile.TemporaryDirectory() as d:
         pasta = Path(d)
-        wavs = [narrar(c, pasta, i) for i, c in enumerate(cenas)]
+        wavs = narrar_clone(cenas, pasta) or [narrar(c, pasta, i) for i, c in enumerate(cenas)]
         (pasta / "lista.txt").write_text("".join(f"file '{w.as_posix()}'\n" for w in wavs), encoding="utf-8")
         voz, audio = pasta / "voz.wav", pasta / "audio.wav"
         subprocess.run([FFMPEG, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i",

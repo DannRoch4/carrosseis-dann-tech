@@ -180,6 +180,10 @@ def motion(limite: int = 2):
     postados = sorted((p for p in fila().values() if p["status"] == "postado" and p.get("palavra_chave")
                        and (p.get("pdf_url") or p.get("link_dm")) and p["id"] not in feitos),
                       key=lambda p: p.get("postado_em", ""), reverse=True)
+    if os.environ.get("GITHUB_ACTIONS"):  # dá 6 h pro PC gerar com a voz clonada; depois o Actions gera com edge-tts
+        agora = datetime.now(timezone.utc)
+        postados = [p for p in postados if p.get("postado_em") and
+                    (agora - datetime.fromisoformat(p["postado_em"])).total_seconds() > 6 * 3600]
     faltando = [r for r in reels if r.get("fonte") == "motion" and r["status"] == "pendente" and video(r) not in tem]
     novos_itens = [{"id": f"M{p['id']}", "status": "pendente", "fonte": "motion", "post": p["id"],
                     "video": f"motion-{p['id']}.mp4", "palavra_chave": p["palavra_chave"], "entrega": p["id"],
