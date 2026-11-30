@@ -172,6 +172,9 @@ def cenas_do_post(p: dict):
     else:
         premio = f"as {total} no PDF" if total else "o PDF completo"
     palavra = p["palavra_chave"]
+    for c in cenas:
+        if c["tipo"] == "item":
+            c["kw"] = palavra
     cenas.append({"tipo": "cta", "titulo": palavra, "print": {"tipo": "cta", "premio": premio},
                   "fala": f"Comenta {palavra.lower()} aqui embaixo que eu te mando {premio} no direct. "
                           f"Segue o perfil pra receber."})
@@ -283,6 +286,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#06080e;color:#fff;fo
 #barra i{display:block;height:100%;width:0;background:var(--cor)}
 #marca{position:absolute;top:210px;left:80px;display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800}
 #marca img{width:60px;height:60px;border-radius:50%;border:3px solid var(--cor)}
+#kw{display:none;position:absolute;top:214px;right:140px;padding:10px 24px;border-radius:30px;background:var(--cor);color:#06080e;font-size:32px;font-weight:900}
 #cab{position:absolute;top:320px;left:80px;right:140px;display:flex;gap:28px;align-items:center}
 #n{flex:none;width:150px;height:150px;border-radius:36px;background:var(--cor);color:#06080e;font-size:104px;font-weight:900;
  display:flex;align-items:center;justify-content:center}
@@ -349,7 +353,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#06080e;color:#fff;fo
 .dm{margin-top:40px;margin-left:120px;border-radius:30px 30px 6px 30px;background:var(--cor);color:#06080e;padding:30px 36px;font-size:40px;font-weight:800}
 </style>
 <div id="mundo"><div id="fundo"></div><div id="barra"><i></i></div>
-<div id="marca"><img id="av"><span>@dann.tech</span></div>
+<div id="marca"><img id="av"><span>@dann.tech</span></div><div id="kw"></div>
 <div id="cab"><div id="n"></div><div id="titulo"></div></div><div id="gancho"></div>
 <div id="palco"></div><div id="leg"></div></div>
 <script>
@@ -436,6 +440,8 @@ function quadro(c, i, t, total) {
   $("gancho").style.display = g ? "block" : "none";
   $("cab").style.display = $("palco").style.display = $("leg").style.display = g ? "none" : "";
   if (g) { legenda(c, t, $("gancho"), 7); return; }
+  $("kw").style.display = c.kw ? "block" : "none";  // selo fixo com a palavra-chave durante as dicas
+  $("kw").textContent = c.kw ? `Comenta "${c.kw}" 👇` : "";
   $("n").textContent = c.tipo === "cta" ? "↓" : c.n;
   $("titulo").textContent = c.tipo === "cta" ? `Comenta "${c.titulo}"` : c.titulo;
   $("cab").style.transform = `translateX(${(1 - e) * 120}px)`; $("cab").style.opacity = e;
