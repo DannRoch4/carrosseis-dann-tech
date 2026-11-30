@@ -217,6 +217,20 @@ def tratar_postback(evento: dict):
             "Seguindo", f"PDF:{post_id}"))
 
 
+def tratar_dm(evento: dict):
+    """Resposta ao story ou DM com a palavra-chave de um post já publicado: entrega igual ao comentário."""
+    msg = evento["message"]
+    palavras = _normalizar(msg.get("text", "")).split()
+    postados = [p for p in _fila() if p.get("palavra_chave") and p.get("status") == "postado"]
+    postados.sort(key=lambda p: p.get("postado_em", ""), reverse=True)  # chave repetida: vale o mais novo
+    post = next((p for p in postados if _normalizar(p["palavra_chave"]) in palavras), None)
+    if not post:
+        return  # conversa normal: fica pro dono
+    origem = "story" if (msg.get("reply_to") or {}).get("story") else "dm"
+    print("Palavra-chave por", origem, post["id"], post["palavra_chave"])
+    tratar_postback({"sender": evento["sender"], "postback": {"payload": f"PDF:{post['id']}"}})
+
+
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if urllib.parse.urlparse(self.path).path.rstrip("/").endswith("/yt"):
@@ -241,8 +255,13 @@ class handler(BaseHTTPRequestHandler):
                     if mudanca.get("field") == "comments":
                         tratar_comentario(mudanca.get("value", {}))
                 for evento in entrada.get("messaging", []):
-                    if not (evento.get("message") or {}).get("is_echo"):
+                    msg = evento.get("message") or {}
+                    if msg.get("is_echo"):
+                        continue
+                    if evento.get("postback") or msg.get("quick_reply"):
                         tratar_postback(evento)
+                    elif msg.get("text"):
+                        tratar_dm(evento)
         except Exception as e:  # nunca devolver erro pra Meta, senão ela reenvia em loop
             print("Falha ao processar:", repr(e))
         self._responder(200, "ok")

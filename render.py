@@ -286,7 +286,8 @@ def story_html(cfg: dict, capa: Path, kw: str) -> str:
     """Story 1080x1920 que divulga o post novo (a API não aceita sticker de link)."""
     ac = cfg["cor_destaque"] if cfg.get("base") == "tech" else "#22D3EE"
     b64 = base64.b64encode(capa.read_bytes()).decode()
-    chamada = f'Comenta <b style="color:{ac}">"{html.escape(kw)}"</b> no post e recebe o PDF' if kw else "Corre lá ver 👆"
+    chamada = (f'Responde <b style="color:{ac}">"{html.escape(kw)}"</b> aqui no story e recebe no direct'
+               if kw else "Post novo no perfil 👆")
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&display=block" rel="stylesheet">
 <style>*{{margin:0;padding:0;box-sizing:border-box}}
