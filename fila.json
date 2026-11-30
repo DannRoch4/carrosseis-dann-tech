@@ -716,7 +716,7 @@
   },
   {
     "id": "004",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "FPS",
     "promessa": 14,
     "legenda": "Painel de Controle NVIDIA: 14 ajustes pra ganhar FPS e diminuir input lag 👇\n\nComenta \"FPS\" que eu te mando o PDF com os 14 no direct.\n\n• Modo de baixa latência no Ultra\n• Energia em desempenho máximo\n• G-SYNC e Hz do monitor\n• Cache de shader maior\n• NVIDIA Reflex e DLSS\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no PC.\n\nMais dicas de PC gamer e NVIDIA no canal Dann Tech no YouTube.\n\n#nvidia #pcgamer #fps #geforce #dicasdepc",
@@ -783,7 +783,27 @@
         "titulo": "14/ Overlay e gravação",
         "texto": "**Alt + Z** abre o overlay do NVIDIA App.\n\nMostra FPS e grava os melhores momentos."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DgXrdMUGjOX/",
+    "media_id": "18017488847763653",
+    "postado_em": "2026-11-30T15:01:57+00:00",
+    "youtube": {
+      "texto": "Sua placa NVIDIA está entregando menos do que pode.\n\nO Painel de Controle tem ajustes que quase ninguém mexe.\n\nAqui estão 7 dos 14:\n\nQuer o PDF completo? Comenta \"FPS\" no post do Instagram:\n👉 https://www.instagram.com/p/DgXrdMUGjOX/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/004.pdf"
   },
   {
     "id": "005",
