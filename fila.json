@@ -652,7 +652,7 @@
   },
   {
     "id": "012",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "VIGIA",
     "legenda": "Black Friday 2026: promoções de tecnologia atualizadas toda hora num só site, sem cair em oferta falsa 👇\n\nComenta \"VIGIA\" que eu te mando o link das promoções no direct.\n\n• Promoções de tecnologia da Black Friday\n• Ofertas da Shopee e do AliExpress\n• Celular, cabo, fone e acessórios\n• Preços atualizados toda hora\n\nSalva pra não esquecer e compartilha com aquele amigo que está esperando a Black Friday pra comprar.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#blackfriday #promocao #ofertas #tecnologia",
     "rodape": "Comenta ==\"VIGIA\"== pra receber o link das promoções.",
@@ -693,7 +693,26 @@
           "botao": "Ver promoções"
         }
       ]
-    }
+    },
+    "permalink": "https://www.instagram.com/p/DgXJA5HlXgA/",
+    "media_id": "18138032113674922",
+    "postado_em": "2026-11-30T10:00:55+00:00",
+    "youtube": {
+      "texto": "Black Friday com 50 abas abertas procurando promoção?\n\nEu juntei as ofertas tech num site só.\n\nOlha o que ele faz:\n\nQuer o link? Comenta \"VIGIA\" no post do Instagram:\n👉 https://www.instagram.com/p/DgXJA5HlXgA/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-yt-08.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/012.pdf"
   },
   {
     "id": "004",
