@@ -1,7 +1,7 @@
 # Graph Report - Socialpost  (2026-11-30)
 
 ## Corpus Check
-- 46 files · ~70,455 words
+- 46 files · ~70,561 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 4)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `177d8f70`
+- Built from commit: `289e35f2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,7 +41,7 @@
 - Reels da semana (28/11 a 04/12/2026)
 - 1. YouTube → Instagram
 - steps
-- youtube.py
+- json
 - Anúncio DT Boost (Reels e Shorts)
 - sys
 - fala_ptbr.py
@@ -161,17 +161,17 @@ Nodes (11): 1. YouTube → Instagram, 1a. Comentário fixado (colar e fixar), 1b
 Cohesion: 0.06
 Nodes (31): concurrency, ALVO, EVENTO, GH_TOKEN, IG_ACCESS_TOKEN, IG_USER_ID, modo, jobs (+23 more)
 
-### Community 26 - "youtube.py"
-Cohesion: 0.24
-Nodes (7): cartao(), limpo(), main(), pagina(), publicar(), quadrados(), texto_post()
+### Community 26 - "json"
+Cohesion: 0.12
+Nodes (12): decidir(), main(), get(), main(), metricas_post(), cartao(), limpo(), main() (+4 more)
 
 ### Community 27 - "Anúncio DT Boost (Reels e Shorts)"
 Cohesion: 0.40
 Nodes (4): Anúncio DT Boost (Reels e Shorts), Comentário fixado (YouTube), Instagram Reels, YouTube Shorts
 
 ### Community 28 - "sys"
-Cohesion: 0.08
-Nodes (31): cta(), legenda(), decidir(), main(), get(), main(), metricas_post(), chamar() (+23 more)
+Cohesion: 0.10
+Nodes (26): cta(), legenda(), chamar(), esperar_pronto(), esperar_url(), ja_publicado(), _limpar_token(), main() (+18 more)
 
 ### Community 30 - "fala_ptbr.py"
 Cohesion: 0.67

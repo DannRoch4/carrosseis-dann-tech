@@ -55,7 +55,7 @@
   },
   {
     "id": "M005",
-    "status": "pendente",
+    "status": "descartado",
     "fonte": "motion",
     "post": "005",
     "video": "motion-005.mp4",
@@ -74,7 +74,7 @@
   },
   {
     "id": "M004",
-    "status": "pendente",
+    "status": "descartado",
     "fonte": "motion",
     "post": "004",
     "video": "motion-004.mp4",
@@ -93,7 +93,7 @@
   },
   {
     "id": "M002",
-    "status": "pendente",
+    "status": "descartado",
     "fonte": "motion",
     "post": "002",
     "video": "motion-002.mp4",
@@ -103,7 +103,7 @@
   },
   {
     "id": "M012",
-    "status": "pendente",
+    "status": "descartado",
     "fonte": "motion",
     "post": "012",
     "video": "motion-012.mp4",
@@ -122,7 +122,7 @@
   },
   {
     "id": "M107",
-    "status": "pendente",
+    "status": "descartado",
     "fonte": "motion",
     "post": "107",
     "video": "motion-107.mp4",
@@ -141,7 +141,7 @@
   },
   {
     "id": "M110",
-    "status": "pendente",
+    "status": "descartado",
     "fonte": "motion",
     "post": "110",
     "video": "motion-110.mp4",

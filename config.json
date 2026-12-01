@@ -104,6 +104,7 @@
     }
   },
   "reels_motion_pausado": false,
+  "reels_motion_desde": "2026-12-01T01:40:54+00:00",
   "rotacao": [
     "grade-ciano",
     "terminal-verde",

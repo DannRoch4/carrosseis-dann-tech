@@ -39,7 +39,10 @@ RSS = f"https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH{CANAL[2:]}"
 DESDE = "2026-11-01"  # só Shorts novos (com facecam) a partir daqui
 TAG = "reels"
 # config.json "reels_motion_pausado": true = não gera nem posta Reels animado (voz em ajuste)
-PAUSADO = json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("reels_motion_pausado", False)
+_CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+PAUSADO = _CFG.get("reels_motion_pausado", False)
+# só gera Reels animado de carrossel postado a partir desta data (nada de repetir carrossel antigo)
+DESDE = _CFG.get("reels_motion_desde", "")
 
 
 def ler() -> list:
@@ -185,7 +188,8 @@ def motion(limite: int = 2):
            "--notes", "Vídeos usados nos Reels (Shorts do canal e animados).")
     feitos = {r.get("post") for r in reels if r.get("fonte") == "motion"}
     postados = sorted((p for p in fila().values() if p["status"] == "postado" and p.get("palavra_chave")
-                       and (p.get("pdf_url") or p.get("link_dm")) and p["id"] not in feitos),
+                       and (p.get("pdf_url") or p.get("link_dm")) and p["id"] not in feitos
+                       and p.get("postado_em", "") >= DESDE),
                       key=lambda p: p.get("postado_em", ""), reverse=True)
     if os.environ.get("GITHUB_ACTIONS"):  # dá 6 h pro PC gerar com a voz clonada; depois o Actions gera com edge-tts
         agora = datetime.now(timezone.utc)

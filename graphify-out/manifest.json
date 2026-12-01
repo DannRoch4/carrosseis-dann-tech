@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "config.json": {
-    "mtime": 1796088008.56601,
-    "seen": 1796088773.9341688,
-    "ast_hash": "a2d412b930a0e087c35cec5768f080af",
+    "mtime": 1796089254.2973711,
+    "seen": 1796089270.3235,
+    "ast_hash": "6a935c9665e05da4a1f4933d528f1435",
     "semantic_hash": ""
   },
   "dm-bot/api/webhook.py": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796088050.5552506,
-    "seen": 1796088773.9342146,
-    "ast_hash": "427b0fdafbbbfdc2fad00b948a455176",
+    "mtime": 1796089268.5587795,
+    "seen": 1796089270.3235447,
+    "ast_hash": "c5179e7f77fb8f6b8ac6cdb7cbb0759c",
     "semantic_hash": ""
   },
   "SETUP.md": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "calendario.html": {
-    "mtime": 1796082735.1717033,
-    "seen": 1796082805.1417928,
-    "ast_hash": "84ce815551dc2c05aa621be226af5409",
+    "mtime": 1796089268.507583,
+    "seen": 1796089270.323549,
+    "ast_hash": "588439bd784a9fe3f7950e0e5b6c2855",
     "semantic_hash": ""
   },
   "setup-pc.ps1": {
@@ -396,15 +396,15 @@
     "semantic_hash": ""
   },
   "reels.json": {
-    "mtime": 1796088765.5665052,
-    "seen": 1796088773.9341888,
-    "ast_hash": "9eda4924703b58d515a864c621ccfe92",
+    "mtime": 1796089254.2963698,
+    "seen": 1796089270.3235195,
+    "ast_hash": "fcd507f9e48ea4d4937cc7dcdde6e7a3",
     "semantic_hash": ""
   },
   "reels.py": {
-    "mtime": 1796083201.9051628,
-    "seen": 1796088773.9341903,
-    "ast_hash": "10fc049afbb935baadc14a06de134483",
+    "mtime": 1796089254.2983706,
+    "seen": 1796089270.3235207,
+    "ast_hash": "1a5568800341c26b1e22cca9f7f634c6",
     "semantic_hash": ""
   },
   "assets/produtos/memreduct.jpg": {
@@ -450,8 +450,8 @@
     "semantic_hash": ""
   },
   "youtube-tarefa.ps1": {
-    "mtime": 1796083215.7542837,
-    "seen": 1796088773.9342008,
+    "mtime": 1796088775.4698515,
+    "seen": 1796089270.3235319,
     "ast_hash": "93667b6a3543eff34f1767d5bb86bbc3",
     "semantic_hash": ""
   },
@@ -486,8 +486,8 @@
     "semantic_hash": ""
   },
   "reels-tarefa.ps1": {
-    "mtime": 1796083215.7542837,
-    "seen": 1796088773.9341872,
+    "mtime": 1796088775.465852,
+    "seen": 1796089270.3235178,
     "ast_hash": "893c0d48206495c353e52732c25e649a",
     "semantic_hash": ""
   },
