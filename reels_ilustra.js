@@ -1,0 +1,91 @@
+// Ilustrações animadas dos Reels (reels_roteiro.py injeta este arquivo no HTML).
+// Cada visual desenha em SVG/HTML a partir de v (dados da cena), t (segundos na cena), p (0-1) e c (cena).
+function num(a, b, k) { return Math.round(a + (b - a) * Math.min(1, Math.max(0, k))); }
+function pente(y, k, rot, vazio) {
+  if (vazio) return `<rect x="40" y="${y}" width="820" height="200" rx="16" fill="none" stroke="#8886" stroke-width="5" stroke-dasharray="18 14"/>
+    <text x="450" y="${y + 115}" text-anchor="middle" font-size="44" font-weight="800" fill="#8889">slot vazio</text>`;
+  const pinos = Array.from({length: 38}, (_, i) => `<rect x="${60 + i * 21}" y="${y + 196}" width="13" height="34" rx="2" fill="#e0b336"/>`).join("");
+  return `<g transform="translate(${(1 - k) * -1000} 0)" opacity="${Math.min(1, k * 1.5)}">
+    <rect x="40" y="${y}" width="820" height="200" rx="16" fill="#151b26" stroke="var(--cor)" stroke-width="5"/>
+    <path d="M40 ${y + 60} L330 ${y + 60} L380 ${y + 20} L860 ${y + 20}" stroke="var(--cor)" stroke-width="8" fill="none" opacity=".8"/>
+    <text x="450" y="${y + 135}" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">${esc(rot || "DDR4")}</text>
+    ${pinos}<rect x="470" y="${y + 190}" width="18" height="44" fill="var(--bg)"/></g>`;
+}
+function ilustra(v, t, p, c) {
+  const k = ease(t / 0.5);
+  if (v.tipo === "ram") {
+    const dois = v.pentes === 2;
+    let svg = pente(40, k, v.rotulo) + (v.pentes ? pente(300, ease((t - 0.35) / 0.5), dois ? v.rotulo : "", !dois) : "");
+    if (v.pentes) svg += `<text x="880" y="30" text-anchor="end" font-size="32" font-weight="800" fill="var(--cor)">CANAL A</text>` +
+      `<text x="880" y="290" text-anchor="end" font-size="32" font-weight="800" fill="${dois ? "var(--cor)" : "#8888"}">CANAL B</text>`;
+    const vel = v.de ? `<div class="velo">${milhar(num(v.de, v.para, (t - c.dur * 0.35) / (c.dur * 0.35)))} <small>MT/s</small></div>` : "";
+    return `<div class="ilu"><svg viewBox="0 0 900 ${v.pentes ? 540 : 280}" width="100%">${svg}</svg>${vel}</div>`;
+  }
+  if (v.tipo === "bios") {
+    const vira = p > 0.55, tabs = ["Principal", "Overclock", "Avançado", "Boot", "Sair"];
+    return `<div class="bios" style="opacity:${k};transform:scale(${0.9 + 0.1 * k})"><div class="bh">UEFI BIOS · Modo Avançado</div>
+      <div class="bt">${tabs.map(x => `<span class="${x === (v.aba || "Overclock") ? "on" : ""}">${x}</span>`).join("")}</div>
+      ${v.linhas.map(([l, a, d], i) => { const on = i === (v.destaque || 0);
+        const val = vira && d ? d : a, fl = on && vira && d && p < 0.65 ? " fl" : "";
+        return `<div class="br${on ? " sel" : ""}${fl}">${esc(l)}<span>[${esc(val)}]</span></div>`; }).join("")}
+      <div class="bf">F10: Salvar e sair · Esc: Voltar</div></div>`;
+  }
+  if (v.tipo === "gerenciador") {
+    const pts = Array.from({length: 30}, (_, i) => `${i * 22},${120 - 50 * Math.abs(Math.sin(i * 0.7 + t))}`).join(" ");
+    return `<div class="card ger" style="opacity:${k}"><div class="gt">Gerenciador de Tarefas</div><div class="gc">
+      <div class="gl">${["CPU", "Memória", "Disco", "GPU"].map(x => `<div class="${x === (v.aba || "Memória") ? "on" : ""}">${x}</div>`).join("")}</div>
+      <div class="gr"><div class="gh">${esc(v.aba || "Memória")}<b>${esc(v.total || "")}</b></div>
+      <svg viewBox="0 0 640 140" width="100%"><polyline points="${pts}" fill="none" stroke="var(--cor)" stroke-width="4"/></svg>
+      <div class="gg">${v.campos.map(([l, x], i) => `<div class="${i === v.destaque && p > 0.3 ? "on" : ""}"><small>${esc(l)}</small>${esc(x)}</div>`).join("")}</div></div></div></div>`;
+  }
+  if (v.tipo === "gpu") {
+    const giro = t * 540, uso = num(0, v.uso || 0, (t - 0.4) / (c.dur * 0.5));
+    const ventoinha = cx => `<g transform="rotate(${giro} ${cx} 150)"><circle cx="${cx}" cy="150" r="105" fill="#0b0f14" stroke="#ffffff22" stroke-width="4"/>
+      ${Array.from({length: 7}, (_, i) => `<path d="M${cx} 150 Q${cx + 40} 110 ${cx + 92} 130" stroke="#4b5563" stroke-width="22" fill="none" transform="rotate(${i * 51} ${cx} 150)"/>`).join("")}
+      <circle cx="${cx}" cy="150" r="26" fill="var(--cor)"/></g>`;
+    const tp = (t - 0.4) / (c.dur * 0.5);
+    return `<div class="ilu" style="opacity:${k}"><svg viewBox="0 0 900 320" width="100%"><rect x="60" y="30" width="800" height="240" rx="22" fill="#1b2230" stroke="var(--cor)" stroke-width="5"/>
+      ${ventoinha(260)}${ventoinha(640)}<rect x="20" y="30" width="40" height="280" rx="6" fill="#9ca3af"/>
+      ${Array.from({length: 26}, (_, i) => `<rect x="${300 + i * 16}" y="272" width="10" height="34" fill="#e0b336"/>`).join("")}</svg>
+      ${v.uso !== undefined ? `<div class="barra"><span>Uso da placa</span><i style="width:${uso}%"></i><b>${uso}%</b></div>` : ""}
+      ${v.temp ? `<div class="barra"><span>Temperatura</span><i style="width:${num(0, v.temp, tp)}%"></i><b>${num(30, v.temp, tp)}°C</b></div>` : ""}</div>`;
+  }
+  if (v.tipo === "fps") {
+    const n = 60, vis = Math.floor(ease((t - 0.2) / (c.dur * 0.7)) * n);
+    const ys = Array.from({length: n}, (_, i) => (v.picos && [14, 31, 47].includes(i)) ? 60 : 300 + 18 * Math.sin(i * 1.3));
+    const pts = ys.slice(0, vis).map((y, i) => `${i * 15},${y}`).join(" ");
+    const picos = ys.slice(0, vis).map((y, i) => y < 100 ? `<circle cx="${i * 15}" cy="${y}" r="14" fill="#ef4444"/>` : "").join("");
+    return `<div class="ilu" style="opacity:${k}"><div class="fpsl"><span class="pill">FPS médio ${esc(v.media || "")}</span><span class="pill on">1% low ${esc(v.low || "")}</span></div>
+      <svg viewBox="0 0 900 380" width="100%"><text x="0" y="30" font-size="28" fill="#8889">tempo de cada quadro</text>
+      <line x1="0" y1="330" x2="900" y2="330" stroke="#8884" stroke-width="3"/><polyline points="${pts}" fill="none" stroke="var(--cor)" stroke-width="6"/>${picos}</svg></div>`;
+  }
+  if (v.tipo === "dispositivos") {
+    const ida = v.sentido !== "cel>pc";
+    const dots = Array.from({length: 5}, (_, i) => { const f = ((t * 0.8 + i / 5) % 1); const x = ida ? 560 + f * 150 : 710 - f * 150;
+      return `<circle cx="${x}" cy="260" r="12" fill="var(--cor)" opacity="${1 - Math.abs(f - 0.5)}"/>`; }).join("");
+    const tela = v.espelho ? `<rect x="230" y="100" width="110" height="210" rx="16" fill="#0b0f14" stroke="var(--cor)" stroke-width="4"/>
+      <rect x="245" y="125" width="80" height="20" rx="5" fill="var(--cor)"/><rect x="245" y="160" width="80" height="60" rx="8" fill="#ffffff22"/>` : "";
+    const rot = v.rotulos || ["PC", "Celular"];
+    return `<div class="ilu" style="opacity:${k}"><svg viewBox="0 0 900 480" width="100%">
+      <rect x="20" y="60" width="520" height="320" rx="20" fill="#111827" stroke="#ffffff33" stroke-width="5"/>${tela}
+      <rect x="250" y="380" width="60" height="45" fill="#374151"/><rect x="170" y="420" width="220" height="16" rx="8" fill="#374151"/>
+      ${dots}<rect x="720" y="90" width="170" height="330" rx="30" fill="#111827" stroke="var(--cor)" stroke-width="6"/>
+      <rect x="745" y="130" width="120" height="240" rx="12" fill="#ffffff14"/>
+      <text x="280" y="475" text-anchor="middle" font-size="34" font-weight="800" fill="currentColor">${esc(rot[0])}</text>
+      <text x="805" y="475" text-anchor="middle" font-size="34" font-weight="800" fill="currentColor">${esc(rot[1])}</text></svg></div>`;
+  }
+  if (v.tipo === "ssd") {
+    const s = num(100, v.saude || 100, (t - 0.4) / (c.dur * 0.5));
+    return `<div class="ilu" style="opacity:${k}"><svg viewBox="0 0 900 230" width="100%"><rect x="40" y="40" width="800" height="140" rx="10" fill="#14281d" stroke="var(--cor)" stroke-width="4"/>
+      ${[120, 330, 540].map(x => `<rect x="${x}" y="65" width="170" height="90" rx="6" fill="#0b0f14"/>`).join("")}
+      ${Array.from({length: 7}, (_, i) => `<rect x="800" y="${55 + i * 17}" width="40" height="10" fill="#e0b336"/>`).join("")}
+      <circle cx="70" cy="110" r="14" fill="var(--bg)"/><text x="440" y="220" text-anchor="middle" font-size="30" fill="#8889">SSD M.2</text></svg>
+      <div class="barra"><span>Saúde do SSD</span><i style="width:${s}%"></i><b>${s}%</b></div></div>`;
+  }
+  if (v.tipo === "gargalo") {
+    const cpu = num(0, v.cpu, (t - 0.3) / (c.dur * 0.5)), gpu = num(0, v.gpu, (t - 0.3) / (c.dur * 0.5));
+    const col = (nome, val, alerta) => `<div class="col"><div class="tubo"><i style="height:${val}%;background:${alerta ? "#ef4444" : "var(--cor)"}"></i></div><b>${val}%</b><span>${nome}</span></div>`;
+    return `<div class="garg" style="opacity:${k}">${col("Processador", cpu, v.cpu >= 95)}${col("Placa de vídeo", gpu, false)}</div>`;
+  }
+  return null;
+}

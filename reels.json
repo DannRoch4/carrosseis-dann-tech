@@ -177,7 +177,7 @@
       },
       {
         "titulo": "Se chama ==VoiceStudio==",
-        "fala": "Se chama VoiceStudio. Já passou de 120 mil estrelas no GitHub.",
+        "fala": "Se chama... VoiceStudio. Já passou de 120 mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "VoiceStudio",
@@ -275,19 +275,33 @@
         "titulo": "Sua ==memória RAM== pode estar lenta",
         "fala": "Sua memória RAM pode estar rodando mais devagar do que você pagou.",
         "visual": {
-          "tipo": "contador",
-          "valor": 2133,
-          "rotulo": "MT/s, a velocidade padrão"
+          "tipo": "ram",
+          "rotulo": "DDR4 3200",
+          "de": 3200,
+          "para": 2133
         }
       },
       {
         "titulo": "Ela vem no ==modo padrão==",
         "fala": "Muita memória vem ligada numa velocidade padrão, mais baixa que a da caixa.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Caixa: 3200",
-            "Rodando: 2133"
+          "tipo": "bios",
+          "linhas": [
+            [
+              "Perfil de memória (XMP)",
+              "Desativado",
+              ""
+            ],
+            [
+              "Velocidade da DRAM",
+              "2133",
+              ""
+            ],
+            [
+              "Tensão da DRAM",
+              "Auto",
+              ""
+            ]
           ]
         }
       },
@@ -295,25 +309,50 @@
         "titulo": "Confere em ==10 segundos==",
         "fala": "Abre o Gerenciador de Tarefas, vai em Desempenho, Memória, e olha a velocidade.",
         "visual": {
-          "tipo": "passos",
-          "itens": [
-            "Ctrl + Shift + Esc",
-            "Desempenho",
-            "Memória",
-            "Olha a Velocidade"
-          ]
+          "tipo": "gerenciador",
+          "total": "16,0 GB",
+          "campos": [
+            [
+              "Em uso",
+              "7,9 GB"
+            ],
+            [
+              "Velocidade",
+              "2133 MT/s"
+            ],
+            [
+              "Slots usados",
+              "2 de 4"
+            ],
+            [
+              "Formato",
+              "DIMM"
+            ]
+          ],
+          "destaque": 1
         }
       },
       {
         "titulo": "Liga o ==XMP==",
         "fala": "Se tá abaixo, entra na BIOS e liga o XMP. Em placa AMD o nome pode ser EXPO.",
         "visual": {
-          "tipo": "passos",
-          "itens": [
-            "Entra na BIOS",
-            "Procura XMP ou EXPO",
-            "Ativa o perfil",
-            "Salva e reinicia"
+          "tipo": "bios",
+          "linhas": [
+            [
+              "Perfil de memória (XMP)",
+              "Desativado",
+              "Perfil 1"
+            ],
+            [
+              "Velocidade da DRAM",
+              "2133",
+              "3200"
+            ],
+            [
+              "Tensão da DRAM",
+              "Auto",
+              "1.35V"
+            ]
           ]
         }
       },
@@ -357,17 +396,18 @@
         "titulo": "Seu ==Android== na tela do PC",
         "fala": "Dá pra usar o seu Android direto na tela do PC, com mouse e teclado.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Mouse",
-            "Teclado",
-            "Sem app no celular"
-          ]
+          "tipo": "dispositivos",
+          "rotulos": [
+            "PC",
+            "Android"
+          ],
+          "sentido": "cel>pc",
+          "espelho": true
         }
       },
       {
         "titulo": "Se chama ==scrcpy==",
-        "fala": "Se chama scrcpy. É grátis e tem mais de 150 mil estrelas no GitHub.",
+        "fala": "Se chama... scrcpy. É grátis e tem mais de 150 mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "scrcpy",
@@ -528,20 +568,19 @@
         "titulo": "==FPS alto== e o jogo engasgando?",
         "fala": "FPS alto e o jogo engasgando? Isso tem nome: stutter.",
         "visual": {
-          "tipo": "contador",
-          "valor": 144,
-          "rotulo": "FPS médio"
+          "tipo": "fps",
+          "media": "144",
+          "low": "38",
+          "picos": true
         }
       },
       {
         "titulo": "O FPS médio ==esconde==",
         "fala": "O FPS médio esconde a travada. Quem denuncia é o 1% low, os piores quadros.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "FPS médio: 144",
-            "1% low: 38"
-          ]
+          "tipo": "contador",
+          "valor": 38,
+          "rotulo": "1% low, os piores quadros"
         }
       },
       {
@@ -610,17 +649,17 @@
         "titulo": "Para de mandar arquivo pro ==próprio WhatsApp==",
         "fala": "Para de mandar arquivo pro seu próprio WhatsApp pra passar pro PC.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Sem cabo",
-            "Sem internet",
-            "Sem conta"
-          ]
+          "tipo": "dispositivos",
+          "rotulos": [
+            "PC",
+            "Celular"
+          ],
+          "sentido": "cel>pc"
         }
       },
       {
         "titulo": "Se chama ==LocalSend==",
-        "fala": "Usa o LocalSend. É tipo o AirDrop, só que grátis e pra tudo.",
+        "fala": "Usa o... LocalSend. É tipo o AirDrop, só que grátis e pra tudo.",
         "visual": {
           "tipo": "github",
           "repo": "LocalSend",
@@ -705,7 +744,7 @@
       },
       {
         "titulo": "Se chama ==Ollama==",
-        "fala": "Se chama Ollama e já passou de 180 mil estrelas no GitHub.",
+        "fala": "Se chama... Ollama e já passou de 180 mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "ollama",
@@ -781,33 +820,45 @@
         "titulo": "==Um pente== de memória só?",
         "fala": "Seu PC tem um pente de memória só? Ele pode estar perdendo desempenho.",
         "visual": {
-          "tipo": "contador",
-          "valor": 1,
-          "rotulo": "pente"
+          "tipo": "ram",
+          "pentes": 1,
+          "rotulo": "DDR4 16GB"
         }
       },
       {
         "titulo": "Metade da ==estrada==",
         "fala": "Com um pente, a memória usa um canal só. Com dois iguais, abre o segundo canal.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "1 pente: 1 canal",
-            "2 pentes: dual channel"
-          ]
+          "tipo": "ram",
+          "pentes": 2,
+          "rotulo": "DDR4 8GB"
         }
       },
       {
         "titulo": "Confere ==agora==",
         "fala": "No Gerenciador de Tarefas, em Memória, olha quantos slots estão usados.",
         "visual": {
-          "tipo": "passos",
-          "itens": [
-            "Ctrl + Shift + Esc",
-            "Desempenho",
-            "Memória",
-            "Slots usados"
-          ]
+          "tipo": "gerenciador",
+          "total": "16,0 GB",
+          "campos": [
+            [
+              "Em uso",
+              "6,1 GB"
+            ],
+            [
+              "Velocidade",
+              "3200 MT/s"
+            ],
+            [
+              "Slots usados",
+              "1 de 2"
+            ],
+            [
+              "Formato",
+              "DIMM"
+            ]
+          ],
+          "destaque": 2
         }
       },
       {
@@ -871,7 +922,7 @@
       },
       {
         "titulo": "Se chama ==Upscayl==",
-        "fala": "Se chama Upscayl, é código aberto e tem mais de 50 mil estrelas.",
+        "fala": "Se chama... Upscayl, é código aberto e tem mais de 50 mil estrelas.",
         "visual": {
           "tipo": "github",
           "repo": "Upscayl",
@@ -1011,12 +1062,13 @@
         "titulo": "Jogo do ==PC no celular==",
         "fala": "Dá pra jogar o jogo do seu PC no celular ou na TV, pela rede de casa.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Celular",
-            "TV",
-            "Notebook"
-          ]
+          "tipo": "dispositivos",
+          "rotulos": [
+            "PC",
+            "Celular"
+          ],
+          "sentido": "pc>cel",
+          "espelho": true
         }
       },
       {
@@ -1037,12 +1089,7 @@
         "titulo": "Qualquer ==placa==",
         "fala": "Funciona com placa NVIDIA, AMD e Intel.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "NVIDIA",
-            "AMD",
-            "Intel"
-          ]
+          "tipo": "gpu"
         }
       },
       {
@@ -1116,7 +1163,7 @@
       },
       {
         "titulo": "Se chama ==QuickLook==",
-        "fala": "Se chama QuickLook, é grátis e tem mais de 25 mil estrelas no GitHub.",
+        "fala": "Se chama... QuickLook, é grátis e tem mais de 25 mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "QuickLook",
@@ -1186,7 +1233,7 @@
       },
       {
         "titulo": "Se chama ==Open WebUI==",
-        "fala": "Se chama Open WebUI e passou de 150 mil estrelas no GitHub.",
+        "fala": "Se chama... Open WebUI e passou de 150 mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "open-webui",
@@ -1262,9 +1309,8 @@
         "titulo": "Confere o ==SSD==",
         "fala": "Olha a saúde e quanto o SSD já foi usado. SSD gasto é dor de cabeça.",
         "visual": {
-          "tipo": "contador",
-          "valor": 92,
-          "rotulo": "% de vida do SSD"
+          "tipo": "ssd",
+          "saude": 92
         }
       },
       {
@@ -1284,12 +1330,8 @@
         "titulo": "Testa ==esquentando==",
         "fala": "Roda um jogo pesado por uns minutos e vê se a temperatura fica sob controle.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Jogo pesado",
-            "Alguns minutos",
-            "Olha a temperatura"
-          ]
+          "tipo": "gpu",
+          "temp": 72
         }
       },
       {
@@ -1342,7 +1384,7 @@
       },
       {
         "titulo": "Se chama ==Buzz==",
-        "fala": "Se chama Buzz. Ele usa o Whisper, a IA de transcrição, dentro do seu PC.",
+        "fala": "Se chama... Buzz. Ele usa o Whisper, a IA de transcrição, dentro do seu PC.",
         "visual": {
           "tipo": "github",
           "repo": "Buzz",
@@ -1412,7 +1454,7 @@
       },
       {
         "titulo": "Se chama ==Claude Code==",
-        "fala": "Se chama Claude Code e o repositório passou de 150 mil estrelas.",
+        "fala": "Se chama... Claude Code e o repositório passou de 150 mil estrelas.",
         "visual": {
           "tipo": "github",
           "repo": "claude-code",
@@ -1561,7 +1603,7 @@
       },
       {
         "titulo": "Se chama ==RustDesk==",
-        "fala": "Se chama RustDesk. É uma alternativa ao TeamViewer, de código aberto.",
+        "fala": "Se chama... RustDesk. É uma alternativa ao TeamViewer, de código aberto.",
         "visual": {
           "tipo": "github",
           "repo": "RustDesk",
@@ -1707,20 +1749,17 @@
         "titulo": "O que é ==gargalo==",
         "fala": "Gargalo é quando uma peça segura a outra. A placa fica esperando o processador.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "CPU no limite",
-            "GPU esperando"
-          ]
+          "tipo": "gargalo",
+          "cpu": 100,
+          "gpu": 61
         }
       },
       {
         "titulo": "Como ==ver==",
         "fala": "No jogo, se a placa fica bem abaixo de 100% de uso, o processador pode estar segurando.",
         "visual": {
-          "tipo": "contador",
-          "valor": 61,
-          "rotulo": "% de uso da placa"
+          "tipo": "gpu",
+          "uso": 61
         }
       },
       {
@@ -1772,7 +1811,7 @@
       },
       {
         "titulo": "Se chama ==Immich==",
-        "fala": "Se chama Immich e tem mais de 120 mil estrelas no GitHub.",
+        "fala": "Se chama... Immich e tem mais de 120 mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "Immich",

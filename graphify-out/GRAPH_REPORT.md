@@ -1,17 +1,17 @@
 # Graph Report - Socialpost  (2026-11-30)
 
 ## Corpus Check
-- 48 files · ~82,310 words
+- 49 files · ~83,795 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 4)
 
 ## Summary
-- 498 nodes · 792 edges · 37 communities (27 shown, 10 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.86)
+- 503 nodes · 794 edges · 38 communities (28 shown, 10 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a2e62e52`
+- Built from commit: `ead5b346`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -44,43 +44,44 @@
 - json
 - Anúncio DT Boost (Reels e Shorts)
 - sys
-- fala_ptbr.py
+- reels_ilustra.js
 - Formato viral de Reels: o que os 7 de referência têm em comum
 - 2026-11-30.md
 - lote-reels-2026-12-01.py
+- reels_roteiro.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `gerar()` - 17 edges
-2. `gerar()` - 15 edges
-3. `env` - 13 edges
-4. `motion()` - 11 edges
-5. `renderizar()` - 11 edges
+2. `env` - 13 edges
+3. `gerar()` - 11 edges
+4. `renderizar()` - 11 edges
+5. `motion()` - 11 edges
 6. `Plano de crescimento @dann.tech: 5k → 100k` - 11 edges
 7. `tratar_comentario()` - 10 edges
-8. `postar()` - 10 edges
-9. `narrar()` - 10 edges
-10. `Carrosséis @dann.tech: regras do projeto` - 10 edges
+8. `publicar()` - 10 edges
+9. `chamar()` - 10 edges
+10. `postar()` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `5. Bot de DM (`dm-bot/api/webhook.py`)` --references--> `tratar_dm()`  [INFERRED]
   CLAUDE.md → dm-bot/api/webhook.py
-- `processar()` --calls--> `chamar()`  [EXTRACTED]
-  reels.py → publish.py
+- `normalizar()` --indirect_call--> `c()`  [INFERRED]
+  fala_ptbr.py → roteiros/lote-reels-2026-12-01.py
+- `main()` --calls--> `narrar()`  [EXTRACTED]
+  reels_dtboost.py → reels_motion.py
 - `enviar()` --calls--> `chamar()`  [EXTRACTED]
   reels.py → publish.py
 - `postar()` --calls--> `chamar()`  [EXTRACTED]
-  reels.py → publish.py
-- `postar()` --calls--> `ja_publicado()`  [EXTRACTED]
   reels.py → publish.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (37 total, 10 thin omitted)
+## Communities (38 total, 10 thin omitted)
 
 ### Community 0 - "webhook.py"
 Cohesion: 0.11
-Nodes (17): 5. Bot de DM (`dm-bot/api/webhook.py`), _botoes(), _enviar(), _fila(), handler, _limpar_token(), _meu_id(), _normalizar() (+9 more)
+Nodes (16): _botoes(), _enviar(), _fila(), handler, _limpar_token(), _meu_id(), _normalizar(), _pdf_url() (+8 more)
 
 ### Community 1 - "render.py"
 Cohesion: 0.19
@@ -95,8 +96,8 @@ Cohesion: 0.10
 Nodes (19): concurrency, IG_ACCESS_TOKEN, IG_USER_ID, jobs, relatorio, name, on, schedule (+11 more)
 
 ### Community 5 - "Carrosséis @dann.tech: regras do projeto"
-Cohesion: 0.20
-Nodes (9): 1. Economia de tokens (obrigatório, sempre), 2. Formato de um carrossel (`fila.json`, array), 3. Texto dos slides, 4. Legenda com SEO de Instagram (obrigatório), 6. Comandos, 7. Arquivos e contas, 8. Segurança (inegociável), 9. Crescimento: metas 5k, 10k, 15k, 20k, 30k, 50k, 75k, 100k (SEO + engajamento) (+1 more)
+Cohesion: 0.18
+Nodes (10): 1. Economia de tokens (obrigatório, sempre), 2. Formato de um carrossel (`fila.json`, array), 3. Texto dos slides, 4. Legenda com SEO de Instagram (obrigatório), 5. Bot de DM (`dm-bot/api/webhook.py`), 6. Comandos, 7. Arquivos e contas, 8. Segurança (inegociável) (+2 more)
 
 ### Community 6 - "Falta (só você pode fazer: envolve login e tokens)"
 Cohesion: 0.18
@@ -115,8 +116,8 @@ Cohesion: 0.11
 Nodes (18): IMAGE_BASE_URL, THREADS_TOKEN, description, required, ids, jobs, threads, name (+10 more)
 
 ### Community 12 - "reels_motion.py"
-Cohesion: 0.09
-Nodes (28): main(), cenas_do_post(), _clique(), _encoder(), eventos_som(), falavel(), frases(), gerar() (+20 more)
+Cohesion: 0.11
+Nodes (21): main(), cenas_do_post(), _clique(), _encoder(), eventos_som(), falavel(), frases(), gerar() (+13 more)
 
 ### Community 13 - "steps"
 Cohesion: 0.10
@@ -163,28 +164,32 @@ Cohesion: 0.06
 Nodes (31): concurrency, ALVO, EVENTO, GH_TOKEN, IG_ACCESS_TOKEN, IG_USER_ID, modo, jobs (+23 more)
 
 ### Community 26 - "json"
-Cohesion: 0.11
-Nodes (12): decidir(), main(), get(), main(), metricas_post(), cartao(), limpo(), main() (+4 more)
+Cohesion: 0.13
+Nodes (9): decidir(), main(), cartao(), limpo(), main(), pagina(), publicar(), quadrados() (+1 more)
 
 ### Community 27 - "Anúncio DT Boost (Reels e Shorts)"
 Cohesion: 0.40
 Nodes (4): Anúncio DT Boost (Reels e Shorts), Comentário fixado (YouTube), Instagram Reels, YouTube Shorts
 
 ### Community 28 - "sys"
-Cohesion: 0.10
-Nodes (26): cta(), legenda(), chamar(), esperar_pronto(), esperar_url(), ja_publicado(), _limpar_token(), main() (+18 more)
+Cohesion: 0.09
+Nodes (29): cta(), legenda(), get(), main(), metricas_post(), chamar(), esperar_pronto(), esperar_url() (+21 more)
 
-### Community 30 - "fala_ptbr.py"
-Cohesion: 0.67
-Nodes (4): _data(), _decimal(), extenso(), normalizar()
+### Community 30 - "reels_ilustra.js"
+Cohesion: 0.83
+Nodes (3): ilustra(), num(), pente()
 
 ### Community 31 - "Formato viral de Reels: o que os 7 de referência têm em comum"
 Cohesion: 0.40
 Nodes (4): Como copiar no @dann.tech, Formato viral de Reels: o que os 7 de referência têm em comum, Ideias (fato técnico confirmado; conferir versão/site antes de postar), Padrões (FATO, pela legenda)
 
 ### Community 35 - "lote-reels-2026-12-01.py"
-Cohesion: 0.21
-Nodes (5): c(), chips(), cta(), dt_cena(), item()
+Cohesion: 0.16
+Nodes (9): _data(), _decimal(), extenso(), normalizar(), c(), chips(), cta(), dt_cena() (+1 more)
+
+### Community 36 - "reels_roteiro.py"
+Cohesion: 0.26
+Nodes (7): capturar(), gerar(), main(), preparar_cenas(), quadros(), renderizar(), tema()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `dann-tech-dm-bot`
@@ -194,14 +199,14 @@ Nodes (5): c(), chips(), cta(), dt_cena(), item()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `5. Bot de DM (`dm-bot/api/webhook.py`)` connect `webhook.py` to `Carrosséis @dann.tech: regras do projeto`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `tratar_dm()` connect `webhook.py` to `Carrosséis @dann.tech: regras do projeto`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **What connects `dann-tech-dm-bot` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `webhook.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.10756302521008404 - nodes in this community are weakly interconnected._
-- **Why does `Carrosséis @dann.tech: regras do projeto` connect `Carrosséis @dann.tech: regras do projeto` to `webhook.py`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+  _Cohesion score 0.11229946524064172 - nodes in this community are weakly interconnected._
+- **Why does `5. Bot de DM (`dm-bot/api/webhook.py`)` connect `Carrosséis @dann.tech: regras do projeto` to `webhook.py`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.05128205128205128 - nodes in this community are weakly interconnected._
 - **Should `insights.yml` be split into smaller, more focused modules?**

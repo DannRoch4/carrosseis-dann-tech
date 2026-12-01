@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "reels.json": {
-    "mtime": 1796090874.2944772,
-    "seen": 1796090921.15518,
-    "ast_hash": "3370be9181eaf4902d72effc141da0c3",
+    "mtime": 1796091607.2007544,
+    "seen": 1796091615.3438075,
+    "ast_hash": "67d83ea1c7f3f368f11a202735825767",
     "semantic_hash": ""
   },
   "reels.py": {
@@ -450,8 +450,8 @@
     "semantic_hash": ""
   },
   "youtube-tarefa.ps1": {
-    "mtime": 1796090614.7601845,
-    "seen": 1796090921.1551974,
+    "mtime": 1796090923.5553942,
+    "seen": 1796091615.343823,
     "ast_hash": "93667b6a3543eff34f1767d5bb86bbc3",
     "semantic_hash": ""
   },
@@ -480,14 +480,14 @@
     "semantic_hash": ""
   },
   "fala_ptbr.py": {
-    "mtime": 1796087984.1742022,
-    "seen": 1796088773.934179,
-    "ast_hash": "c4bd32e20b23749ed69403da64d0d06d",
+    "mtime": 1796091189.5838468,
+    "seen": 1796091615.3437989,
+    "ast_hash": "a5c6675dc00505054b752f38a2a35b15",
     "semantic_hash": ""
   },
   "reels-tarefa.ps1": {
-    "mtime": 1796090614.7591848,
-    "seen": 1796090921.1551785,
+    "mtime": 1796090923.553394,
+    "seen": 1796091615.3438063,
     "ast_hash": "893c0d48206495c353e52732c25e649a",
     "semantic_hash": ""
   },
@@ -504,15 +504,21 @@
     "semantic_hash": ""
   },
   "reels_roteiro.py": {
-    "mtime": 1796090896.777569,
-    "seen": 1796090921.1551857,
-    "ast_hash": "c383ea1eb2eea8a4ffb91f248a85f30e",
+    "mtime": 1796091607.1972487,
+    "seen": 1796091615.3438148,
+    "ast_hash": "f04f57fd381ca52cd27cdb47d6f64b4c",
     "semantic_hash": ""
   },
   "roteiros/lote-reels-2026-12-01.py": {
-    "mtime": 1796090867.9353466,
-    "seen": 1796090921.1551886,
-    "ast_hash": "0fc667104a41cb82ec47657c6c37cbc9",
+    "mtime": 1796091582.3324342,
+    "seen": 1796091615.3438175,
+    "ast_hash": "c4925ff690ca7c0303842785f2e2cf82",
+    "semantic_hash": ""
+  },
+  "reels_ilustra.js": {
+    "mtime": 1796091582.3324342,
+    "seen": 1796091615.3438115,
+    "ast_hash": "42c8f793b3f7857488887150820bc719",
     "semantic_hash": ""
   }
 }

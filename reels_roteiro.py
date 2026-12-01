@@ -14,6 +14,9 @@ Visuais ("visual.tipo"):
   foto     {"src": "assets/prints/x.png"} ou {"url": "https://..."}  (print real; a URL é capturada na hora)
   flash    {}                                    (tela cheia na cor do tema, só o título)
   cta      {"premio": "o link"}                  (caixa de comentário com a palavra-chave + DM)
+  Ilustrações (reels_ilustra.js): ram {pentes 0|1|2, rotulo, de, para} · bios {linhas [[rótulo, antes, depois]], destaque, aba}
+  · gerenciador {aba, total, campos [[rótulo, valor]], destaque} · gpu {uso, temp} · fps {media, low, picos}
+  · dispositivos {rotulos [a, b], sentido "pc>cel"|"cel>pc", espelho} · ssd {saude} · gargalo {cpu, gpu}
 Tema (rodízio pelo id se faltar): neon, rosa, creme, verde.
 Vídeo: saida/<id>/reels.mp4. A voz e o render reaproveitam o reels_motion.py.
 """
@@ -90,6 +93,33 @@ body.creme #tit .hl{font-family:'Instrument Serif',serif;font-style:italic;font-
 .cmt .in img{width:70px;height:70px;border-radius:50%}
 .cmt .dm{margin:44px 0 0 140px;border-radius:34px 34px 8px 34px;background:var(--cor);color:var(--tx);padding:32px 40px;font-size:42px;font-weight:800}
 .cmt .seg{margin-top:30px;font-size:34px;opacity:.75;text-align:right}
+.ilu{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:24px;color:var(--fg)}
+.velo{font-family:'JetBrains Mono',monospace;font-size:120px;font-weight:900;color:var(--cor);text-align:center;line-height:1}
+.velo small{font-size:48px;color:var(--fg);opacity:.7}
+.bios{position:absolute;inset:0;background:#0a1a33;border:4px solid #3b82f6;border-radius:18px;font-family:'JetBrains Mono',monospace;color:#e5ecf5;overflow:hidden}
+.bios .bh{background:#1e3a8a;padding:20px 28px;font-size:40px;font-weight:700}
+.bios .bt{display:flex;gap:30px;padding:16px 28px;font-size:30px;border-bottom:2px solid #1e3a8a;color:#93a4c3}
+.bios .bt .on{color:#fde047;border-bottom:4px solid #fde047}
+.bios .br{display:flex;justify-content:space-between;padding:26px 28px;font-size:42px}
+.bios .br span{color:#fde047}
+.bios .sel{background:#1d4ed8}
+.bios .fl{background:#fde047;color:#0a1a33}.bios .fl span{color:#0a1a33}
+.bios .bf{position:absolute;bottom:0;left:0;right:0;padding:16px 28px;font-size:26px;color:#93a4c3;border-top:2px solid #1e3a8a}
+.ger{padding:0}.ger .gt{padding:18px 30px;font-size:30px;opacity:.8;border-bottom:2px solid var(--borda)}
+.ger .gc{display:flex;height:calc(100% - 70px)}.ger .gl{width:230px;padding:20px;border-right:2px solid var(--borda)}
+.ger .gl div{padding:16px;font-size:34px;border-radius:12px;opacity:.6}.ger .gl .on{opacity:1;background:#8882;box-shadow:inset 6px 0 0 var(--cor)}
+.ger .gr{flex:1;padding:22px 30px}.ger .gh{display:flex;justify-content:space-between;font-size:54px;font-weight:800}.ger .gh b{opacity:.7;font-size:34px}
+.ger .gg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.ger .gg div{font-size:50px;font-weight:800;padding:10px 16px;border-radius:12px;border:3px solid transparent}
+.ger .gg small{display:block;font-size:30px;font-weight:600;opacity:.6}
+.ger .gg .on{border-color:var(--cor);background:var(--glow)}
+.barra{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800}
+.barra span{width:270px}.barra i{display:block;height:34px;border-radius:17px;background:var(--cor);min-width:10px;max-width:440px}.barra b{font-family:'JetBrains Mono',monospace}
+.fpsl{display:flex;gap:20px;justify-content:center}.fpsl .on{background:#ef4444;color:#fff;border-color:#ef4444}
+.garg{position:absolute;inset:0;display:flex;justify-content:center;gap:120px;align-items:flex-end}
+.garg .col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.garg .tubo{width:170px;height:400px;border-radius:24px;border:4px solid var(--borda);display:flex;align-items:flex-end;overflow:hidden;background:var(--card)}
+.garg .tubo i{display:block;width:100%}.garg b{font-size:70px;font-family:'JetBrains Mono',monospace}.garg span{font-size:36px;font-weight:800}
 </style>
 <body><div id="fundo"></div><div id="barra"><i></i></div>
 <div id="marca"><img id="av"><span>@dann.tech</span></div><div id="kw"></div>
@@ -124,6 +154,8 @@ function legenda(c, t) {
 }
 function palco(c, t, p) {
   const v = c.visual || {}, e = back(t / 0.45);
+  const il = ilustra(v, t, p, c);
+  if (il !== null) return il;
   const tr = `style="transform:translateY(${(1 - e) * 220}px) scale(${0.85 + 0.15 * e});opacity:${Math.min(1, t / 0.25)}"`;
   if (v.tipo === "github") {
     const est = v.estrelas * ease((t - 0.3) / (c.dur * 0.55));
@@ -175,6 +207,9 @@ function quadro(c, i, t, tot) {
   $("leg").innerHTML = legenda(c, t);
 }
 </script>"""
+
+
+HTML = HTML.replace("<script>", "<script>" + chr(10) + (ROOT / "reels_ilustra.js").read_text(encoding="utf-8"), 1)
 
 
 def renderizar(trechos: list, pasta: str, dados: dict, duracao: float):

@@ -18,10 +18,25 @@ FEM = r"(horas?|vezes|semanas?|telas?|abas?|dicas?|pastas?|placas?|versões|port
 # siglas lidas letra a letra em pt-BR (deixar fora as que o modelo já fala bem, ex.: PC, USB)
 SIGLAS = {"GTA": "gê tê á", "KB": "cá bê", "SSD": "ésse ésse dê", "HD": "agá dê", "RTX": "érre tê xis",
           "GTX": "gê tê xis", "CPU": "cê pê u", "GPU": "gê pê u", "RAM": "rám", "FPS": "éfe pê ésse",
-          "BIOS": "báios", "DNS": "dê ene ésse", "VPN": "vê pê ene", "IA": "i á", "PS5": "PS cinco",
+          "BIOS": "báius", "DNS": "dê ene ésse", "VPN": "vê pê ene", "IA": "i á", "PS5": "PS cinco",
           "PS4": "PS quatro", "Xbox": "équis box", "4K": "quatro cá", "8K": "oito cá", "5G": "cinco gê",
           "4G": "quatro gê", "Wi-Fi": "uái fái", "WiFi": "uái fái", "NVMe": "ene vê eme é", "HDMI": "agá dê eme i",
-          "NVIDIA": "Êne vídia", "Nvidia": "Êne vídia"}
+          "NVIDIA": "Êne vídia", "Nvidia": "Êne vídia", "XMP": "xis eme pê", "AMD": "a eme dê", "PDF": "pê dê éfe",
+          "n8n": "ene oito ene", "VRAM": "vê rám", "GOG": "gê ó gê"}
+# palavras em inglês do jeito que se fala no Brasil (sem diferenciar maiúscula); a legenda mantém a grafia original
+TERMOS = {"bios": "báius", "expo": "ékspo", "scrcpy": "scrin cópi", "github": "guíti rábi", "localsend": "lôucau sénd",
+          "upscayl": "âpskêiu", "ollama": "olâma", "open webui": "ôupen uéb iú ái", "sunshine": "sânxaine",
+          "moonlight": "múnlaiti", "quicklook": "cuíqui lúqui", "playnite": "plêi náiti", "rustdesk": "rãst désqui",
+          "teamviewer": "tím viúer", "anydesk": "éni désqui", "immich": "ímiqui", "buzz": "bâz", "whisper": "uísper",
+          "claude": "clód", "claude code": "clód côud", "skill": "squíl", "skills": "squíls", "plugin": "plâguin",
+          "plugins": "plâguins", "stutter": "stâter", "dual channel": "duál tchénel", "channel": "tchénel",
+          "deepseek": "dípsik", "gemma": "jéma", "qwen": "cuén", "gpt-oss": "gê pê tê ó ésse ésse",
+          "chatgpt": "tchát gê pê tê", "steam": "stím", "epic": "épiqui", "airdrop": "ér drópi", "google": "gúgou",
+          "whatsapp": "uótsápi", "low": "lôu", "shader": "xêider", "driver": "dráiver", "benchmark": "bêntchmarqui",
+          "overclock": "ôverclóqui", "marketplace": "márquetiplêis", "backup": "béquiâpi", "iphone": "ái fôni",
+          "mac": "méqui", "linux": "línucs", "elevenlabs": "ilévenlébs", "voicestudio": "vóici stúdio",
+          "slots": "slóts", "download": "daunlôudi", "gamer": "guêimer", "launcher": "lóntcher", "launchers": "lóntchers",
+          "dt boost": "dê tê bûst", "boost": "bûst", "pro": "pró"}
 UNIDADES = {"GB": "gigas", "TB": "terabytes", "MB": "megas", "KB": "kilobytes", "GHz": "gigahertz",
             "MHz": "megahertz", "Hz": "hertz", "mAh": "miliamperes", "W": "watts", "ms": "milissegundos",
             "Mbps": "megas", "Gbps": "gigas", "fps": "FPS", "pol": "polegadas", "%": "por cento"}
@@ -121,6 +136,8 @@ def normalizar(t: str) -> str:
     for k in sorted(SIGLAS, key=len, reverse=True):
         if not re.search(r"\d", k):
             t = re.sub(rf"(?<![\w-]){re.escape(k)}(?![\w-])", SIGLAS[k], t)
+    for k in sorted(TERMOS, key=len, reverse=True):
+        t = re.sub(rf"(?<![\w-]){re.escape(k)}(?![\w-])", TERMOS[k], t, flags=re.I)
     t = re.sub(r"[\"“”*=_#]", "", t)
     t = re.sub(r"\s+([,.!?])", r"\1", t)
     return re.sub(r"\s+", " ", t).strip()
