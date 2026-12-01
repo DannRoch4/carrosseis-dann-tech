@@ -54,10 +54,10 @@ python -m playwright install chromium
 graphify hook install
 graphify update .
 
-# 6b. Headroom (comprime o contexto do Claude Code): proxy local 127.0.0.1:8787 que sobe sozinho
-#     (tarefas agendadas headroom-default-startup/health) e ANTHROPIC_BASE_URL do usuario. Desfazer: headroom install remove
+# 6b. Headroom (comprime o contexto do Claude Code): só o CLI, sem proxy global.
+#     Proxy fixo + ANTHROPIC_BASE_URL derrubava o Claude Code (ECONNREFUSED) quando caía.
+#     Uso sob demanda: headroom wrap claude (proxy só daquela sessão).
 & "$bin\uv.exe" tool install --python 3.13 "headroom-ai[all]"
-headroom install apply --preset persistent-task --providers manual --target claude
 
 # 7. ccusage + vercel (globais no node portátil)
 & "$nodeDir\npm.cmd" install -g ccusage vercel
