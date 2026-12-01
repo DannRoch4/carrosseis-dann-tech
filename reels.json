@@ -148,5 +148,109 @@
     "palavra_chave": "CASHBACK",
     "entrega": "110",
     "legenda": "Cashback na Black Friday: como ganhar dinheiro de volta nas compras da Cyber Monday com o Méliuz 👇\n\nComenta \"CASHBACK\" aqui que eu te mando no direct o meu link do Méliuz: você já começa com R$ 5 de saldo pendente.\n\n• Ative o cashback antes de comprar\n• Extensão do Méliuz no PC\n• Cashback pendente x confirmado\n• Resgate em dinheiro a partir de R$ 20\n\nO bônus de R$ 5 libera com R$ 200 em compras válidas em até 90 dias. É o meu link de indicação.\n\nSalva pra não esquecer e compartilha com aquele amigo que vai comprar na Cyber Monday.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#cashback #meliuz #blackfriday #cybermonday #economizar"
+  },
+  {
+    "id": "N001",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N001.mp4",
+    "tema": "neon",
+    "palavra_chave": "VOZ",
+    "legenda": "Clonar voz com IA de graça no PC: o VoiceStudio é a alternativa grátis à ElevenLabs 👇\n\nComenta \"VOZ\" que eu te mando o link no direct.\n\n1. Clona sua voz com poucos segundos de áudio\n2. Dubla vídeo, transcreve áudio e narra audiolivro\n3. Roda no seu PC, sem conta e sem pagar por minuto\n4. Código aberto no GitHub, mais de 120 mil estrelas\n\nUse só com a sua voz ou com autorização.\n\nSalva pra testar depois e compartilha com aquele amigo que faz vídeo e ainda paga por narração.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#inteligenciaartificial #clonarvoz #ia #github #elevenlabs",
+    "link_dm": {
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "botao": "Abrir no GitHub",
+      "texto": "Pronto, aqui está 👇\n\nLembra: use só com a sua voz ou com autorização."
+    },
+    "cenas": [
+      {
+        "titulo": "Para de pagar pra ==clonar voz==",
+        "fala": "Para de pagar pra clonar voz. Essa ferramenta faz isso de graça, direto no seu PC.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "R$ 0",
+            "Sem conta",
+            "No seu PC"
+          ]
+        }
+      },
+      {
+        "titulo": "Se chama ==VoiceStudio==",
+        "fala": "Se chama VoiceStudio. Já passou de 120 mil estrelas no GitHub.",
+        "visual": {
+          "tipo": "github",
+          "repo": "VoiceStudio",
+          "desc": "Alternativa local e grátis à ElevenLabs",
+          "estrelas": 120942,
+          "chips": [
+            "Código aberto",
+            "AGPL-3.0"
+          ]
+        }
+      },
+      {
+        "titulo": "Faz o que a ==ElevenLabs== faz",
+        "fala": "Clona voz, dubla vídeo, transcreve áudio e narra audiolivro.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Clonar voz",
+            "Dublar vídeo",
+            "Transcrever",
+            "Audiolivro"
+          ]
+        }
+      },
+      {
+        "titulo": "Em ==646== idiomas",
+        "fala": "E o projeto diz que funciona em 646 idiomas.",
+        "visual": {
+          "tipo": "contador",
+          "valor": 646,
+          "rotulo": "idiomas"
+        }
+      },
+      {
+        "titulo": "Como ==usar==",
+        "fala": "Baixa o instalador, deixa ele montar o ambiente e manda uns dez segundos da sua voz.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Baixa o instalador",
+            "Instala o ambiente",
+            "Grava 10 s da sua voz",
+            "Digita o texto"
+          ]
+        }
+      },
+      {
+        "titulo": "Essa voz aqui? Fiz nele.",
+        "fala": "Sabe essa voz que você tá ouvindo? Fiz nele.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "Só com a ==sua voz==",
+        "fala": "Usa só com a sua voz ou com autorização. Clonar a voz dos outros é golpe.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Sua voz",
+            "Com autorização",
+            "Voz dos outros: não"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta voz que eu te mando o link no direct. Só chega pra quem segue o perfil.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
   }
 ]

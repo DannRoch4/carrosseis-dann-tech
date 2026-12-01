@@ -1,0 +1,295 @@
+"""Reels com conteúdo próprio (não derivado de carrossel), em motion graphics, narrado com a voz clonada.
+
+Uso: python reels_roteiro.py <id>        (item do reels.json com "fonte": "roteiro")
+     python reels_roteiro.py <id> --quadros   (só tira 1 quadro por cena pra conferir o visual, sem voz)
+
+Cada cena do item ("cenas"):
+  {"titulo": "texto grande na tela, ==destaque==", "fala": "o que a voz fala", "visual": {...}}
+Visuais ("visual.tipo"):
+  github   {"repo": "dono/nome", "desc": "...", "estrelas": 120942, "chips": ["AGPL-3.0", "Python"]}
+  chips    {"itens": ["Clona voz", "Dubla vídeo"]}
+  contador {"valor": 646, "rotulo": "idiomas"}
+  passos   {"itens": ["Baixa o instalador", "..."]}
+  terminal {"linhas": ["> comando", "saída"]}
+  foto     {"src": "assets/prints/x.png"}       (print real)
+  flash    {}                                    (tela cheia na cor do tema, só o título)
+  cta      {"premio": "o link"}                  (caixa de comentário com a palavra-chave + DM)
+Tema (rodízio pelo id se faltar): neon, rosa, creme, verde.
+Vídeo: saida/<id>/reels.mp4. A voz e o render reaproveitam o reels_motion.py.
+"""
+import concurrent.futures as cf
+import base64
+import json
+import math
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+import reels_motion as rm
+
+ROOT = rm.ROOT
+TEMAS = ["neon", "rosa", "creme", "verde"]
+SOM = {"cta": "cta", "passos": "config", "terminal": "config"}  # tipo do efeito sonoro do reels_motion
+
+HTML = """<!doctype html><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,'Segoe UI',sans-serif;background:var(--bg);color:var(--fg)}
+body.neon{--bg:#05070d;--fg:#f8fafc;--cor:#38bdf8;--tx:#04121c;--card:#0d1522;--borda:#1e2b3d;--glow:#38bdf855}
+body.rosa{--bg:#08040a;--fg:#fdf2f8;--cor:#f43f5e;--tx:#fff;--card:#160b12;--borda:#3a1626;--glow:#f43f5e44}
+body.creme{--bg:#f4efe6;--fg:#1c1917;--cor:#c2410c;--tx:#fff;--card:#ffffff;--borda:#e7dccb;--glow:#c2410c22}
+body.verde{--bg:#03090a;--fg:#ecfdf5;--cor:#22c55e;--tx:#03140a;--card:#0b1712;--borda:#173326;--glow:#22c55e44}
+#fundo{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,var(--glow),transparent 60%)}
+body.creme #fundo{background:radial-gradient(circle at 20% 10%,#fde68a55,transparent 50%),radial-gradient(circle at 90% 80%,#bfdbfe66,transparent 50%)}
+#barra{position:absolute;top:120px;left:80px;right:80px;height:10px;border-radius:5px;background:#8882;overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:var(--cor)}
+#marca{position:absolute;top:160px;left:80px;display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800}
+#marca img{width:62px;height:62px;border-radius:50%;border:3px solid var(--cor)}
+#kw{position:absolute;top:166px;right:80px;padding:10px 26px;border-radius:30px;background:var(--cor);color:var(--tx);font-size:32px;font-weight:900;display:none}
+#tit{position:absolute;left:80px;right:80px;top:330px;font-size:88px;font-weight:900;line-height:1.06;letter-spacing:-2px;text-transform:uppercase}
+#tit.g{top:420px;font-size:112px}
+body.creme #tit{text-transform:none;font-weight:800;letter-spacing:-1px}
+#tit span{display:inline-block;margin-right:22px}
+#tit .hl{color:var(--cor)}
+body.creme #tit .hl{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#1e3a8a;font-size:1.12em;text-transform:none}
+#palco{position:absolute;left:80px;right:80px;top:800px;height:600px}
+#tit.g ~ #palco{top:960px;height:500px}
+#leg{position:absolute;left:60px;right:60px;top:1520px;text-align:center;font-size:62px;font-weight:800;line-height:1.35}
+#leg span{display:inline-block;margin:6px 8px;padding:2px 14px;border-radius:14px}
+#leg .on{background:var(--cor);color:var(--tx)}
+#flash{position:absolute;inset:0;background:var(--cor);color:var(--tx);display:none;align-items:center;justify-content:center;
+ font-size:150px;font-weight:900;letter-spacing:-4px;text-align:center;padding:80px;line-height:1.02;text-transform:uppercase}
+.card{position:absolute;inset:0;border-radius:36px;background:var(--card);border:3px solid var(--borda);box-shadow:0 30px 60px #0006;padding:56px;overflow:hidden}
+.gh .top{display:flex;align-items:center;gap:20px;font-size:40px;font-weight:700;opacity:.85}
+.gh .nome{font-size:72px;font-weight:900;margin-top:24px;letter-spacing:-2px}
+.gh .d{font-size:40px;line-height:1.3;margin-top:22px;opacity:.8}
+.gh .est{display:flex;align-items:center;gap:22px;margin-top:26px;font-size:96px;font-weight:900;color:var(--cor);font-family:'JetBrains Mono',monospace}
+.gh .ch{display:flex;gap:16px;margin-top:22px}
+.pill{padding:12px 28px;border-radius:40px;border:3px solid var(--borda);font-size:36px;font-weight:700}
+.chips{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:30px;align-content:center;justify-content:center}
+.chips .pill{font-size:56px;padding:26px 48px;background:var(--card)}
+.chips .pill.on{background:var(--cor);color:var(--tx);border-color:var(--cor)}
+.cont{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cont .v{font-size:300px;font-weight:900;color:var(--cor);font-family:'JetBrains Mono',monospace;letter-spacing:-12px;line-height:1}
+.cont .r{font-size:70px;font-weight:800;margin-top:20px}
+.passo{display:flex;align-items:center;gap:30px;margin-bottom:34px;font-size:50px;font-weight:700}
+.passo b{flex:none;width:96px;height:96px;border-radius:26px;background:var(--borda);display:flex;align-items:center;justify-content:center;font-size:56px}
+.passo.on b{background:var(--cor);color:var(--tx)}
+.term{font-family:'JetBrains Mono',monospace;font-size:42px;line-height:1.6;background:#0a0a0a;color:#e5e5e5}
+.term .bar{display:flex;gap:14px;margin-bottom:30px}.term .bar i{width:26px;height:26px;border-radius:50%;background:#555}
+.term .p{color:var(--cor)}
+.car{display:inline-block;width:5px;height:50px;background:currentColor;vertical-align:middle;margin-left:4px}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.foto{padding:16px}
+.cmt .h{font-size:34px;opacity:.7;margin-bottom:30px}
+.cmt .in{height:120px;border-radius:60px;background:#8881;display:flex;align-items:center;padding:0 40px;font-size:58px;font-weight:900;gap:20px;border:3px solid var(--borda)}
+.cmt .in img{width:70px;height:70px;border-radius:50%}
+.cmt .dm{margin:44px 0 0 140px;border-radius:34px 34px 8px 34px;background:var(--cor);color:var(--tx);padding:32px 40px;font-size:42px;font-weight:800}
+.cmt .seg{margin-top:30px;font-size:34px;opacity:.75;text-align:right}
+</style>
+<body><div id="fundo"></div><div id="barra"><i></i></div>
+<div id="marca"><img id="av"><span>@dann.tech</span></div><div id="kw"></div>
+<div id="tit"></div><div id="palco"></div><div id="leg"></div><div id="flash"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const back = x => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+let AV = "", KW = "";
+function preparar(d) { AV = d.avatar; KW = d.kw; document.body.className = d.tema; $("av").src = AV; }
+function milhar(n) { return Math.round(n).toLocaleString("pt-BR"); }
+function titulo(c, t) {
+  // palavras entram uma a uma no ritmo da fala; ==x== vira destaque
+  const partes = []; let hl = false;
+  for (const w of c.titulo.split(/\\s+/)) {
+    let x = w; const a = x.startsWith("=="), z = x.endsWith("==");
+    x = x.replace(/==/g, ""); if (a) hl = true;
+    partes.push([x, hl]); if (z) hl = false;
+  }
+  const n = partes.length, vel = Math.max(0.12, Math.min(0.28, (c.dur * 0.45) / n));
+  return partes.map(([w, h], i) => {
+    const k = ease((t - i * vel) / 0.18);
+    return `<span class="${h ? "hl" : ""}" style="opacity:${k};transform:translateY(${(1 - k) * 40}px) scale(${0.9 + 0.1 * k})">${esc(w)}</span>`;
+  }).join("");
+}
+function legenda(c, t) {
+  const p = c.palavras || []; if (!p.length) return "";
+  let k = 0; for (let i = 0; i < p.length; i++) if (p[i][0] <= t) k = i;
+  const ini = Math.floor(k / 4) * 4;
+  return p.slice(ini, ini + 4).map(([_, w], i) => `<span class="${ini + i === k ? "on" : ""}">${esc(w)}</span>`).join("");
+}
+function palco(c, t, p) {
+  const v = c.visual || {}, e = back(t / 0.45);
+  const tr = `style="transform:translateY(${(1 - e) * 220}px) scale(${0.85 + 0.15 * e});opacity:${Math.min(1, t / 0.25)}"`;
+  if (v.tipo === "github") {
+    const est = v.estrelas * ease((t - 0.3) / (c.dur * 0.55));
+    return `<div class="card gh" ${tr}><div class="top">⌂ GitHub · Public</div><div class="nome">${esc(v.repo)}</div>
+      <div class="d">${esc(v.desc || "")}</div><div class="est">★ ${milhar(est)}</div>
+      <div class="ch">${(v.chips || []).map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div></div>`;
+  }
+  if (v.tipo === "chips") {
+    const n = v.itens.length, passo = (c.dur * 0.8) / n;
+    return `<div class="chips">${v.itens.map((x, i) => { const k = back((t - i * passo) / 0.35);
+      const on = t >= i * passo && t < (i + 1) * passo;
+      return `<span class="pill ${on ? "on" : ""}" style="opacity:${Math.min(1, k)};transform:scale(${0.6 + 0.4 * k})">${esc(x)}</span>`; }).join("")}</div>`;
+  }
+  if (v.tipo === "contador") {
+    return `<div class="cont" ${tr}><div class="v">${milhar(v.valor * ease((t - 0.2) / (c.dur * 0.6)))}</div><div class="r">${esc(v.rotulo)}</div></div>`;
+  }
+  if (v.tipo === "passos") {
+    const n = v.itens.length, passo = (c.dur * 0.85) / n;
+    return `<div class="card" ${tr}>${v.itens.map((x, i) => { const k = ease((t - i * passo) / 0.3);
+      return `<div class="passo ${t >= i * passo ? "on" : ""}" style="opacity:${0.25 + 0.75 * k}"><b>${i + 1}</b>${esc(x)}</div>`; }).join("")}</div>`;
+  }
+  if (v.tipo === "terminal") {
+    const tudo = v.linhas.join("\\n"), q = Math.round(ease((t - 0.3) / (c.dur * 0.6)) * tudo.length);
+    const txt = esc(tudo.slice(0, q)).replace(/^(&gt;.*)$/gm, '<span class="p">$1</span>').replace(/\\n/g, "<br>");
+    return `<div class="card term" ${tr}><div class="bar"><i></i><i></i><i></i></div>${txt}<span class="car"></span></div>`;
+  }
+  if (v.tipo === "foto") {
+    return `<div class="card foto" ${tr}><img src="${v.src}" style="transform:scale(${1 + 0.08 * p})"></div>`;
+  }
+  if (v.tipo === "cta") {
+    const q = Math.round(ease((t - 0.3) / 0.8) * KW.length);
+    return `<div class="card cmt" ${tr}><div class="h">Comentários</div>
+      <div class="in"><img src="${AV}">${esc(KW.slice(0, q))}<span class="car"></span></div>
+      ${p > 0.5 ? `<div class="dm" style="opacity:${ease((p - 0.5) / 0.1)}">Te mandei ${esc(v.premio || "o link")} no direct 📩</div>
+      <div class="seg" style="opacity:${ease((p - 0.6) / 0.1)}">só pra quem segue o perfil ✓</div>` : ""}</div>`;
+  }
+  return "";
+}
+function quadro(c, i, t, tot) {
+  const p = Math.min(1, t / c.dur), v = c.visual || {};
+  $("barra").firstChild.style.width = (100 * tot) + "%";
+  const fl = v.tipo === "flash";
+  $("flash").style.display = fl ? "flex" : "none";
+  if (fl) { const k = back(t / 0.35); $("flash").innerHTML = `<div style="transform:scale(${0.7 + 0.3 * k})">${esc(c.titulo.replace(/==/g, ""))}</div>`; return; }
+  $("kw").style.display = i > 0 && v.tipo !== "cta" ? "block" : "none";
+  $("kw").textContent = `Comenta "${KW}" 👇`;
+  $("tit").className = i === 0 ? "g" : "";
+  $("tit").innerHTML = titulo(c, t);
+  $("palco").innerHTML = palco(c, t, p);
+  $("leg").innerHTML = legenda(c, t);
+}
+</script>"""
+
+
+def renderizar(trechos: list, pasta: str, dados: dict, duracao: float):
+    """Igual ao reels_motion.renderizar, com o HTML do motion graphics."""
+    with sync_playwright() as p:
+        navegador = p.chromium.launch(args=rm.CFG["args"])
+        pagina = navegador.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=rm.ESCALA)
+        pagina.set_content(HTML, wait_until="networkidle")
+        pagina.evaluate("document.fonts.ready")
+        pagina.evaluate("d => preparar(d)", dados)
+        cdp = pagina.context.new_cdp_session(pagina)
+        for i, c, q0, q1, inicio in trechos:
+            enc = subprocess.Popen(
+                [rm.FFMPEG, "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(rm.FPS), "-i", "-",
+                 "-vf", "scale=out_range=tv,format=yuv420p", *rm.ENCODER,
+                 "-r", str(rm.FPS), str(Path(pasta) / f"c{i}.mp4")], stdin=subprocess.PIPE)
+            for n in range(q0, q1):
+                pagina.evaluate("([c, i, t, tot]) => quadro(c, i, t, tot)", [c, i, n / rm.FPS - inicio, n / rm.FPS / duracao])
+                img = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 88, "optimizeForSpeed": True})
+                enc.stdin.write(base64.b64decode(img["data"]))
+            enc.stdin.close()
+            if enc.wait():
+                raise RuntimeError(f"ffmpeg falhou na cena {i}")
+        navegador.close()
+
+
+def preparar_cenas(item: dict) -> list:
+    cenas = []
+    for k, c in enumerate(item["cenas"]):
+        v = dict(c.get("visual") or {})
+        if v.get("tipo") == "foto":
+            v["src"] = rm.imagem_data(ROOT / v["src"])
+        cenas.append({"tipo": "gancho" if k == 0 else "item", "titulo": c["titulo"], "fala": c["fala"],
+                      "visual": v, "print": {"tipo": SOM.get(v.get("tipo"), "nada")}})
+    return cenas
+
+
+def tema(item: dict) -> str:
+    return item.get("tema") or TEMAS[sum(map(ord, item["id"])) % len(TEMAS)]
+
+
+def quadros(item: dict):
+    """1 PNG por cena (meio da cena), sem voz, pra conferir o visual rápido."""
+    cenas = preparar_cenas(item)
+    pasta = ROOT / "saida" / item["id"] / "quadros"
+    pasta.mkdir(parents=True, exist_ok=True)
+    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": item["palavra_chave"], "tema": tema(item)}
+    with sync_playwright() as p:
+        nav = p.chromium.launch()
+        pg = nav.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=0.5)
+        pg.set_content(HTML, wait_until="networkidle")
+        pg.evaluate("document.fonts.ready")
+        pg.evaluate("d => preparar(d)", dados)
+        for i, c in enumerate(cenas):
+            c["dur"] = 4.0
+            c["palavras"] = [(k * 0.3, w) for k, w in enumerate(c["fala"].split())]
+            pg.evaluate("([c, i, t, tot]) => quadro(c, i, t, tot)", [c, i, 2.6, (i + 0.6) / len(cenas)])
+            pg.screenshot(path=str(pasta / f"{i}.png"))
+        nav.close()
+    print("Quadros em", pasta)
+
+
+def gerar(item: dict) -> Path:
+    cenas = preparar_cenas(item)
+    destino = ROOT / "saida" / item["id"] / "reels.mp4"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": item["palavra_chave"], "tema": tema(item)}
+    musica = ROOT / "assets" / "musica.mp3"
+    with tempfile.TemporaryDirectory() as d:
+        pasta = Path(d)
+        wavs = rm.narrar_clone(cenas, pasta) or [rm.narrar(c, pasta, i) for i, c in enumerate(cenas)]
+        (pasta / "lista.txt").write_text("".join(f"file '{w.as_posix()}'\n" for w in wavs), encoding="utf-8")
+        voz, audio = pasta / "voz.wav", pasta / "audio.wav"
+        subprocess.run([rm.FFMPEG, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i",
+                        str(pasta / "lista.txt"), "-c", "copy", str(voz)], check=True)
+        rm.mixar(voz, cenas, audio)
+        duracao = sum(c["dur"] for c in cenas)
+        trechos, t = [], 0.0
+        for i, c in enumerate(cenas):
+            trechos.append((i, c, math.ceil(t * rm.FPS), math.ceil((t + c["dur"]) * rm.FPS), t))
+            t += c["dur"]
+        nucleos = min(len(trechos), rm._nucleos())
+        grupos = [trechos[k::nucleos] for k in range(nucleos)]
+        with cf.ProcessPoolExecutor(nucleos) as ex:
+            list(ex.map(renderizar, grupos, [str(pasta)] * nucleos, [dados] * nucleos, [duracao] * nucleos))
+        (pasta / "videos.txt").write_text("".join(f"file '{(pasta / f'c{i}.mp4').as_posix()}'\n"
+                                                  for i in range(len(cenas))), encoding="utf-8")
+        entradas = ["-f", "concat", "-safe", "0", "-i", str(pasta / "videos.txt"), "-i", str(audio)]
+        mapa = ["-map", "0:v", "-map", "1:a"]
+        if musica.is_file():
+            entradas += ["-stream_loop", "-1", "-i", str(musica)]
+            mapa = ["-filter_complex", "[2:a]volume=0.07[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]",
+                    "-map", "0:v", "-map", "[a]"]
+        subprocess.run([rm.FFMPEG, "-v", "error", "-y", *entradas, *mapa, "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                        "-movflags", "+faststart", "-shortest", str(destino)], check=True)
+    # cópia durável fora do repo pra subir também como Short no YouTube (vídeo + texto da legenda)
+    pasta_pc = Path.home() / "Videos" / "Reels Dann Tech"
+    pasta_pc.mkdir(parents=True, exist_ok=True)
+    nome = f"{item['id']} - {item['palavra_chave']}"
+    (pasta_pc / f"{nome}.mp4").write_bytes(destino.read_bytes())
+    (pasta_pc / f"{nome}.txt").write_text(item.get("legenda", ""), encoding="utf-8")
+    print(f"Reels pronto: {destino} ({duracao:.0f}s, tema {dados['tema']}) | cópia: {pasta_pc / (nome + '.mp4')}")
+    return destino
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    reels = json.loads((ROOT / "reels.json").read_text(encoding="utf-8"))
+    item = next((r for r in reels if r["id"] == sys.argv[1]), None)
+    if not item or item.get("fonte") != "roteiro":
+        sys.exit(f"{sys.argv[1]} não é um Reels com roteiro próprio no reels.json")
+    quadros(item) if "--quadros" in sys.argv else gerar(item)
+
+
+if __name__ == "__main__":
+    main()

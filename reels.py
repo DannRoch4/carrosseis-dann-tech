@@ -117,7 +117,8 @@ def baixar():
 
 
 def pronto(r: dict, posts: dict, tem: set) -> bool:
-    p = posts.get(r.get("entrega", ""), {})
+    # Reels com conteúdo próprio (fonte "roteiro") entrega o próprio link_dm/pdf_url; os outros, o post do fila.json
+    p = posts.get(r.get("entrega", ""), {}) if r.get("entrega") else r
     if PAUSADO and r.get("fonte") == "motion":
         return False
     return (r["status"] == "pendente" and video(r) in tem

@@ -64,9 +64,20 @@ reels = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else []
 por_id = {p["id"]: p for p in f}
 for k, n in Counter(r["id"] for r in reels).items():
     if n > 1: erros.append(f"reels: id repetido {k}")
+# palavra-chave de Reels com conteúdo próprio não pode repetir a de nenhum post (Reels e carrossel nunca iguais)
+chaves_fila = {p.get("palavra_chave") for p in f if p.get("palavra_chave")}
+chaves_reels = Counter(r.get("palavra_chave") for r in reels if r.get("fonte") == "roteiro" and r["status"] != "descartado")
+for r in reels:
+    if r.get("fonte") != "roteiro" or r["status"] != "pendente": continue
+    k = r.get("palavra_chave")
+    if not k: erros.append(f"{r['id']}: sem palavra_chave")
+    elif k in chaves_fila or chaves_reels[k] > 1: erros.append(f"{r['id']}: palavra_chave {k} já usada (Reels tem que ser assunto novo)")
+    if not (r.get("link_dm") or r.get("pdf_url")): erros.append(f"{r['id']}: Reels próprio sem link_dm/pdf_url pra entregar na DM")
+    for b in (r.get("link_dm") or {}).get("botoes") or [r.get("link_dm") or {}]:
+        if len(b.get("botao", "")) > 20: erros.append(f"{r['id']}: botão >20 caracteres")
 for r in reels:
     if r["status"] != "pendente": continue
-    alvo = por_id.get(r.get("entrega", ""))
+    alvo = por_id.get(r.get("entrega", "")) if r.get("fonte") != "roteiro" else r
     if not alvo: erros.append(f"{r['id']}: entrega {r.get('entrega')!r} não existe no fila.json"); continue
     if r.get("palavra_chave") != alvo.get("palavra_chave"):
         erros.append(f"{r['id']}: palavra_chave {r.get('palavra_chave')} ≠ {alvo.get('palavra_chave')} do post {alvo['id']}")

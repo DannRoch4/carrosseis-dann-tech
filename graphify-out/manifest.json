@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "config.json": {
-    "mtime": 1796089254.2973711,
-    "seen": 1796089270.3235,
-    "ast_hash": "6a935c9665e05da4a1f4933d528f1435",
+    "mtime": 1796089365.6261508,
+    "seen": 1796089940.969725,
+    "ast_hash": "ca9ff99b518d06c7c3e186a0ac6adf82",
     "semantic_hash": ""
   },
   "dm-bot/api/webhook.py": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796089268.5587795,
-    "seen": 1796089270.3235447,
-    "ast_hash": "c5179e7f77fb8f6b8ac6cdb7cbb0759c",
+    "mtime": 1796089938.5505984,
+    "seen": 1796089940.9697914,
+    "ast_hash": "626dd6f7f13dba1d19fa979a7f7b392c",
     "semantic_hash": ""
   },
   "SETUP.md": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "calendario.html": {
-    "mtime": 1796089268.507583,
-    "seen": 1796089270.323549,
-    "ast_hash": "588439bd784a9fe3f7950e0e5b6c2855",
+    "mtime": 1796089930.7463627,
+    "seen": 1796089940.9697974,
+    "ast_hash": "f4000a5a395fcf9f44bcfb9a8b03d5fe",
     "semantic_hash": ""
   },
   "setup-pc.ps1": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "validar.py": {
-    "mtime": 1795908718.1791039,
-    "seen": 1795987761.0430355,
-    "ast_hash": "174a21ae955fa068959a9fc043cf3089",
+    "mtime": 1796089684.2982981,
+    "seen": 1796089940.9697704,
+    "ast_hash": "b6cec99600fb3dabbaf8f0fb8b29266a",
     "semantic_hash": ""
   },
   "roteiros/kit-crescimento-2026-11-28.md": {
@@ -396,15 +396,15 @@
     "semantic_hash": ""
   },
   "reels.json": {
-    "mtime": 1796089254.2963698,
-    "seen": 1796089270.3235195,
-    "ast_hash": "fcd507f9e48ea4d4937cc7dcdde6e7a3",
+    "mtime": 1796089802.9014347,
+    "seen": 1796089940.9697518,
+    "ast_hash": "0f57cd09ffccc79f0ca4f1e9252cb36f",
     "semantic_hash": ""
   },
   "reels.py": {
-    "mtime": 1796089254.2983706,
-    "seen": 1796089270.3235207,
-    "ast_hash": "1a5568800341c26b1e22cca9f7f634c6",
+    "mtime": 1796089684.2982981,
+    "seen": 1796089940.9697535,
+    "ast_hash": "6f9bdd666667fb31a61af2ec690fc358",
     "semantic_hash": ""
   },
   "assets/produtos/memreduct.jpg": {
@@ -450,8 +450,8 @@
     "semantic_hash": ""
   },
   "youtube-tarefa.ps1": {
-    "mtime": 1796088775.4698515,
-    "seen": 1796089270.3235319,
+    "mtime": 1796089271.656824,
+    "seen": 1796089940.9697726,
     "ast_hash": "93667b6a3543eff34f1767d5bb86bbc3",
     "semantic_hash": ""
   },
@@ -486,8 +486,8 @@
     "semantic_hash": ""
   },
   "reels-tarefa.ps1": {
-    "mtime": 1796088775.465852,
-    "seen": 1796089270.3235178,
+    "mtime": 1796089271.6557224,
+    "seen": 1796089940.9697497,
     "ast_hash": "893c0d48206495c353e52732c25e649a",
     "semantic_hash": ""
   },
@@ -501,6 +501,12 @@
     "mtime": 1796084402.6091187,
     "seen": 1796088773.934226,
     "ast_hash": "089d4b5c7caba6cd0166bfd3267b26bc",
+    "semantic_hash": ""
+  },
+  "reels_roteiro.py": {
+    "mtime": 1796089858.3420303,
+    "seen": 1796089940.96976,
+    "ast_hash": "cb271fe210ad2761f2f160eba8c356e3",
     "semantic_hash": ""
   }
 }

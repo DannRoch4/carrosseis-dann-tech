@@ -77,7 +77,7 @@ function agendaReels() {
   // e publica o 1º pendente pronto (entrega já postada) na ordem do reels.json.
   const porId = Object.fromEntries(fila.map(p => [p.id, p]));
   const pronta = (id, t) => { const e = porId[id]; return e && (e.link_dm || e._t <= t); };
-  const out = reels.map(r => ({...r, _reel: true, _v: r.fonte === "motion" ? "Animado do #" + r.post : "Short do canal"}));
+  const out = reels.map(r => ({...r, _reel: true, _v: r.fonte === "motion" ? "Animado do #" + r.post : r.fonte === "roteiro" ? "Reels novo (motion)" : "Short do canal"}));
   const pend = out.filter(r => r.status === "pendente"), feitos = new Set(out.filter(r => r.fonte === "motion").map(r => r.post));
   for (const r of out) if (r.status === "postado") { r._t = r.postado_em ? Date.parse(r.postado_em) : 0; r._s = "ok"; }
   const post = out.filter(r => r._s === "ok" && r._t);
