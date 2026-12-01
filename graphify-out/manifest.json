@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "dm-bot/api/webhook.py": {
-    "mtime": 1796082499.3734853,
-    "seen": 1796082805.141748,
-    "ast_hash": "04aca0292c6b22a5aa3ef14e29b47064",
+    "mtime": 1796090193.4534326,
+    "seen": 1796090921.155162,
+    "ast_hash": "c6faac28f6fdc453cf0eef45faa8997f",
     "semantic_hash": ""
   },
   "fila.json": {
-    "mtime": 1796084402.600116,
-    "seen": 1796088773.9341812,
-    "ast_hash": "d0dc6b866b8040a52c495355c76587c8",
+    "mtime": 1796090583.1841786,
+    "seen": 1796090921.1551728,
+    "ast_hash": "4dd09c96e5bb931fff197bc210c9578f",
     "semantic_hash": ""
   },
   "publish.py": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796089938.5505984,
-    "seen": 1796089940.9697914,
-    "ast_hash": "626dd6f7f13dba1d19fa979a7f7b392c",
+    "mtime": 1796090202.6425233,
+    "seen": 1796090921.1552086,
+    "ast_hash": "dfa2cc11e83fcb20ab25a6171850cc97",
     "semantic_hash": ""
   },
   "SETUP.md": {
@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "roteiros/kit-crescimento-2026-11-28.md": {
-    "mtime": 1795908142.8531468,
-    "seen": 1795987761.0430582,
-    "ast_hash": "78cfde32dd3753810f80e175f1825f9f",
+    "mtime": 1796090202.6273923,
+    "seen": 1796090921.1552238,
+    "ast_hash": "f80c0bf2396559ab158692d68f6db6b1",
     "semantic_hash": ""
   },
   ".github/workflows/reels.yml": {
@@ -396,15 +396,15 @@
     "semantic_hash": ""
   },
   "reels.json": {
-    "mtime": 1796089802.9014347,
-    "seen": 1796089940.9697518,
-    "ast_hash": "0f57cd09ffccc79f0ca4f1e9252cb36f",
+    "mtime": 1796090874.2944772,
+    "seen": 1796090921.15518,
+    "ast_hash": "3370be9181eaf4902d72effc141da0c3",
     "semantic_hash": ""
   },
   "reels.py": {
-    "mtime": 1796089684.2982981,
-    "seen": 1796089940.9697535,
-    "ast_hash": "6f9bdd666667fb31a61af2ec690fc358",
+    "mtime": 1796090202.617879,
+    "seen": 1796090921.1551816,
+    "ast_hash": "6fba9873ab01f49c6b185a4012f37b91",
     "semantic_hash": ""
   },
   "assets/produtos/memreduct.jpg": {
@@ -444,14 +444,14 @@
     "semantic_hash": ""
   },
   "reels_motion.py": {
-    "mtime": 1796088765.5026362,
-    "seen": 1796088773.9341934,
-    "ast_hash": "fe5684a0025ca284ae69d6096e822a72",
+    "mtime": 1796090202.6188798,
+    "seen": 1796090921.155184,
+    "ast_hash": "b2dd9db0dd6eb99fc85e14fb3ec0da17",
     "semantic_hash": ""
   },
   "youtube-tarefa.ps1": {
-    "mtime": 1796089271.656824,
-    "seen": 1796089940.9697726,
+    "mtime": 1796090614.7601845,
+    "seen": 1796090921.1551974,
     "ast_hash": "93667b6a3543eff34f1767d5bb86bbc3",
     "semantic_hash": ""
   },
@@ -486,8 +486,8 @@
     "semantic_hash": ""
   },
   "reels-tarefa.ps1": {
-    "mtime": 1796089271.6557224,
-    "seen": 1796089940.9697497,
+    "mtime": 1796090614.7591848,
+    "seen": 1796090921.1551785,
     "ast_hash": "893c0d48206495c353e52732c25e649a",
     "semantic_hash": ""
   },
@@ -504,9 +504,15 @@
     "semantic_hash": ""
   },
   "reels_roteiro.py": {
-    "mtime": 1796089858.3420303,
-    "seen": 1796089940.96976,
-    "ast_hash": "cb271fe210ad2761f2f160eba8c356e3",
+    "mtime": 1796090896.777569,
+    "seen": 1796090921.1551857,
+    "ast_hash": "c383ea1eb2eea8a4ffb91f248a85f30e",
+    "semantic_hash": ""
+  },
+  "roteiros/lote-reels-2026-12-01.py": {
+    "mtime": 1796090867.9353466,
+    "seen": 1796090921.1551886,
+    "ast_hash": "0fc667104a41cb82ec47657c6c37cbc9",
     "semantic_hash": ""
   }
 }

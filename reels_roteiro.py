@@ -157,7 +157,7 @@ function palco(c, t, p) {
     const q = Math.round(ease((t - 0.3) / 0.8) * KW.length);
     return `<div class="card cmt" ${tr}><div class="h">Comentários</div>
       <div class="in"><img src="${AV}">${esc(KW.slice(0, q))}<span class="car"></span></div>
-      ${p > 0.5 ? `<div class="dm" style="opacity:${ease((p - 0.5) / 0.1)}">Te mandei ${esc(v.premio || "o link")} no direct 📩</div>` : ""}</div>`;
+      ${p > 0.5 ? `<div class="dm" style="opacity:${ease((p - 0.5) / 0.1)}">Te mandei ${esc(v.premio || "o link")} no direct</div>` : ""}</div>`;
   }
   return "";
 }
@@ -208,7 +208,9 @@ def capturar(url: str, destino: Path) -> Path:
     destino.parent.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         nav = p.chromium.launch()
-        pg = nav.new_page(viewport={"width": 1080, "height": 1200}, color_scheme="dark", locale="pt-BR")
+        # layout de celular: cabeçalho e README em letra grande (legível no Reels)
+        pg = nav.new_page(viewport={"width": 412, "height": 460}, device_scale_factor=2.6, is_mobile=True,
+                          has_touch=True, color_scheme="dark", locale="pt-BR")
         pg.goto(url, wait_until="networkidle", timeout=60000)
         pg.wait_for_timeout(1500)
         pg.screenshot(path=str(destino))
