@@ -90,7 +90,8 @@ function agendaReels() {
     if (nova) { feitos.add(nova.id); const r = {id: "M" + nova.id, status: "pendente", fonte: "motion", post: nova.id, entrega: nova.id,
       palavra_chave: nova.palavra_chave, legenda: nova.legenda, _reel: true, _auto: true, _v: "Animado do #" + nova.id + " (gerado sozinho)"};
       pend.push(r); out.push(r); }
-    const k = pend.findIndex(r => pronta(r.entrega, t));
+    // Reels com roteiro próprio entrega o próprio link_dm/pdf_url (não depende de carrossel)
+    const k = pend.findIndex(r => r.fonte === "roteiro" ? !!(r.link_dm || r.pdf_url) : pronta(r.entrega, t));
     if (k < 0) continue;
     const r = pend.splice(k, 1)[0]; r._t = t; r._s = t < agora - 3600e3 ? "at" : "ag";
   }
@@ -127,7 +128,7 @@ function render() {
       <span class="b ${p._s}">${st}</span></summary><div class="det">
       <h4>Legenda <button class="cp" data-id="${esc(rid)}">Copiar</button></h4><pre>${esc(p.legenda)}</pre>
       ${p._reel ? `<h4>Vídeo</h4><div>${esc(p._v)}${p.youtube_id ? ` · <a href="https://youtube.com/shorts/${esc(p.youtube_id)}" target="_blank" rel="noopener">abrir Short</a>` : ""}</div>
-      <h4>Entrega na DM (só pra quem segue)</h4><div>a do post #${esc(p.entrega)}</div>` : `<h4>Slides do post (${(p.slides || []).length} + slide final automático)</h4>${slides}`}
+      <h4>Entrega na DM</h4><div>${p.entrega ? `a do post #${esc(p.entrega)}` : (p.link_dm ? md(p.link_dm.texto) + "<br>" + bts : "")}</div>` : `<h4>Slides do post (${(p.slides || []).length} + slide final automático)</h4>${slides}`}
       ${extra ? `<h4>Bônus só no PDF (${(p.pdf_extra || []).length})</h4>${extra}` : ""}
       ${p._reel ? "" : `<h4>Entrega na DM</h4><div>${p.link_dm ? md(p.link_dm.texto) + "<br>" : ""}${bts}</div>`}
       ${p.media_id ? `<h4>Instagram</h4><div>media_id ${esc(p.media_id)} · ${esc(p.postado_em || "")}</div>` : ""}

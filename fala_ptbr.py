@@ -23,20 +23,8 @@ SIGLAS = {"GTA": "gê tê á", "KB": "cá bê", "SSD": "ésse ésse dê", "HD": 
           "4G": "quatro gê", "Wi-Fi": "uái fái", "WiFi": "uái fái", "NVMe": "ene vê eme é", "HDMI": "agá dê eme i",
           "NVIDIA": "Êne vídia", "Nvidia": "Êne vídia", "XMP": "xis eme pê", "AMD": "a eme dê", "PDF": "pê dê éfe",
           "n8n": "ene oito ene", "VRAM": "vê rám", "GOG": "gê ó gê"}
-# palavras em inglês do jeito que se fala no Brasil (sem diferenciar maiúscula); a legenda mantém a grafia original
-TERMOS = {"bios": "bíus", "expo": "ékspo", "scrcpy": "iscrím... cópi", "github": "guíti rábi", "localsend": "lôucau sénd",
-          "upscayl": "âpskêiu", "ollama": "olâma", "open webui": "ôupen uéb iú ái", "sunshine": "sânxaine",
-          "moonlight": "múnlaiti", "quicklook": "cuíqui lúqui", "playnite": "plêi náiti", "rustdesk": "rãst désqui",
-          "teamviewer": "tím viúer", "anydesk": "éni désqui", "immich": "ímiqui", "buzz": "bâz", "whisper": "uísper",
-          "claude": "clód", "claude code": "clód côud", "skill": "squíl", "skills": "squíls", "plugin": "plâguin",
-          "plugins": "plâguins", "stutter": "stâter", "dual channel": "duál tchénel", "channel": "tchénel",
-          "deepseek": "dípsik", "gemma": "jéma", "qwen": "cuén", "gpt-oss": "gê pê tê ó ésse ésse",
-          "chatgpt": "tchát gê pê tê", "steam": "stím", "epic": "épiqui", "airdrop": "ér drópi", "google": "gúgou",
-          "whatsapp": "uótsápi", "low": "lôu", "shader": "xêider", "driver": "dráiver", "benchmark": "bêntchmarqui",
-          "overclock": "ôverclóqui", "marketplace": "márquetiplêis", "backup": "béquiâpi", "iphone": "ái fôni",
-          "mac": "méqui", "linux": "línucs", "elevenlabs": "ilévenlébs", "voicestudio": "vóici stúdio",
-          "slots": "slóts", "download": "daunlôudi", "gamer": "guêimer", "launcher": "lóntcher", "launchers": "lóntchers",
-          "dt boost": "dê tê bûst", "boost": "bûst", "pro": "pró"}
+# palavra em inglês que a voz pronuncia errado, escrita como se fala no Brasil (sem diferenciar maiúscula)
+TERMOS = {"bios": "bíus", "scrcpy": "iscrím... cópi"}  # só o que a voz erra; o resto vai na grafia original
 UNIDADES = {"GB": "gigas", "TB": "terabytes", "MB": "megas", "KB": "kilobytes", "GHz": "gigahertz",
             "MHz": "megahertz", "Hz": "hertz", "mAh": "miliamperes", "W": "watts", "ms": "milissegundos",
             "Mbps": "megas", "Gbps": "gigas", "fps": "FPS", "pol": "polegadas", "%": "por cento"}

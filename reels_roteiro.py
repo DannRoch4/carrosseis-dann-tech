@@ -34,6 +34,8 @@ from playwright.sync_api import sync_playwright
 import reels_motion as rm
 
 ROOT = rm.ROOT
+# o "impacto" do gancho soava como latido e cobria a 1ª palavra: aqui o gancho entra só com o whoosh, mais baixo
+rm._impacto = lambda dur=0.45, forte=0.5: rm._whoosh(0.3, 0.2)
 TEMAS = ["neon", "rosa", "creme", "verde"]
 SOM = {"cta": "cta", "passos": "config", "terminal": "config"}  # tipo do efeito sonoro do reels_motion
 

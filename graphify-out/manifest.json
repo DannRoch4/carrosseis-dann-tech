@@ -360,8 +360,8 @@
     "semantic_hash": ""
   },
   "calendario.html": {
-    "mtime": 1796092365.9865916,
-    "seen": 1796094344.5352552,
+    "mtime": 1796094345.9596632,
+    "seen": 1796095475.8864892,
     "ast_hash": "be4140a06db2d38646dd6ff83cbea7ac",
     "semantic_hash": ""
   },
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "reels.json": {
-    "mtime": 1796091607.2007544,
-    "seen": 1796091615.3438075,
-    "ast_hash": "67d83ea1c7f3f368f11a202735825767",
+    "mtime": 1796095469.9484668,
+    "seen": 1796095475.8864372,
+    "ast_hash": "efe5f9bbef7372e909b9a088f9243587",
     "semantic_hash": ""
   },
   "reels.py": {
@@ -450,8 +450,8 @@
     "semantic_hash": ""
   },
   "youtube-tarefa.ps1": {
-    "mtime": 1796092020.426252,
-    "seen": 1796094344.53524,
+    "mtime": 1796094345.9721866,
+    "seen": 1796095475.8864627,
     "ast_hash": "93667b6a3543eff34f1767d5bb86bbc3",
     "semantic_hash": ""
   },
@@ -480,14 +480,14 @@
     "semantic_hash": ""
   },
   "fala_ptbr.py": {
-    "mtime": 1796093874.939159,
-    "seen": 1796094344.5352156,
+    "mtime": 1796094345.9646623,
+    "seen": 1796095475.8864217,
     "ast_hash": "0020741427c5aba30199970e0b5e463f",
     "semantic_hash": ""
   },
   "reels-tarefa.ps1": {
-    "mtime": 1796092020.426252,
-    "seen": 1796094344.5352232,
+    "mtime": 1796094345.965665,
+    "seen": 1796095475.8864348,
     "ast_hash": "893c0d48206495c353e52732c25e649a",
     "semantic_hash": ""
   },
@@ -504,8 +504,8 @@
     "semantic_hash": ""
   },
   "reels_roteiro.py": {
-    "mtime": 1796093700.932264,
-    "seen": 1796094344.5352318,
+    "mtime": 1796094345.9721866,
+    "seen": 1796095475.8864489,
     "ast_hash": "c554d825ea63d5f4bf34aa34b44f9134",
     "semantic_hash": ""
   },
