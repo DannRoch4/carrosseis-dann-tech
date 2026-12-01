@@ -11,7 +11,7 @@ Visuais ("visual.tipo"):
   contador {"valor": 646, "rotulo": "idiomas"}
   passos   {"itens": ["Baixa o instalador", "..."]}
   terminal {"linhas": ["> comando", "saída"]}
-  foto     {"src": "assets/prints/x.png"}       (print real)
+  foto     {"src": "assets/prints/x.png"} ou {"url": "https://..."}  (print real; a URL é capturada na hora)
   flash    {}                                    (tela cheia na cor do tema, só o título)
   cta      {"premio": "o link"}                  (caixa de comentário com a palavra-chave + DM)
 Tema (rodízio pelo id se faltar): neon, rosa, creme, verde.
@@ -83,7 +83,7 @@ body.creme #tit .hl{font-family:'Instrument Serif',serif;font-style:italic;font-
 .term .bar{display:flex;gap:14px;margin-bottom:30px}.term .bar i{width:26px;height:26px;border-radius:50%;background:#555}
 .term .p{color:var(--cor)}
 .car{display:inline-block;width:5px;height:50px;background:currentColor;vertical-align:middle;margin-left:4px}
-.foto img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px}
 .foto{padding:16px}
 .cmt .h{font-size:34px;opacity:.7;margin-bottom:30px}
 .cmt .in{height:120px;border-radius:60px;background:#8881;display:flex;align-items:center;padding:0 40px;font-size:58px;font-weight:900;gap:20px;border:3px solid var(--borda)}
@@ -201,12 +201,28 @@ def renderizar(trechos: list, pasta: str, dados: dict, duracao: float):
         navegador.close()
 
 
+def capturar(url: str, destino: Path) -> Path:
+    """Print real da página (site oficial ou GitHub), tema escuro, guardado em saida/<id>/ pra não repetir."""
+    if destino.is_file():
+        return destino
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        nav = p.chromium.launch()
+        pg = nav.new_page(viewport={"width": 1080, "height": 1200}, color_scheme="dark", locale="pt-BR")
+        pg.goto(url, wait_until="networkidle", timeout=60000)
+        pg.wait_for_timeout(1500)
+        pg.screenshot(path=str(destino))
+        nav.close()
+    return destino
+
+
 def preparar_cenas(item: dict) -> list:
     cenas = []
     for k, c in enumerate(item["cenas"]):
         v = dict(c.get("visual") or {})
         if v.get("tipo") == "foto":
-            v["src"] = rm.imagem_data(ROOT / v["src"])
+            arq = capturar(v["url"], ROOT / "saida" / item["id"] / f"print{k}.png") if v.get("url") else ROOT / v["src"]
+            v["src"] = rm.imagem_data(arq)
         cenas.append({"tipo": "gancho" if k == 0 else "item", "titulo": c["titulo"], "fala": c["fala"],
                       "visual": v, "print": {"tipo": SOM.get(v.get("tipo"), "nada")}})
     return cenas

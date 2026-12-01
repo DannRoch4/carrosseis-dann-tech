@@ -2965,47 +2965,6 @@
     ]
   },
   {
-    "id": "038",
-    "status": "pendente",
-    "palavra_chave": "RAM",
-    "legenda": "Como ver a frequência da memória RAM pelo CMD (sem programa): descubra quantos MHz tem seu PC 👇\n\nComenta \"RAM\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Frequência da RAM em MHz\n• Comando do CMD\n• XMP e DOCP ativado\n\nSalva pra não esquecer e compartilha com aquele amigo que montou o PC e nunca ativou o XMP.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#memoriaram #pcgamer #windows11 #dicasdepc",
-    "rodape": "Comenta ==\"RAM\"== pra receber o vídeo no direct.",
-    "slides": [
-      {
-        "texto": "Sua RAM de 3200 MHz pode estar rodando bem abaixo disso.\n\nDá pra conferir em segundos, sem instalar nada.\n\nOlha como:"
-      },
-      {
-        "titulo": "1/ Pelo CMD",
-        "texto": "Um comando no Prompt de Comando mostra a velocidade da memória em MHz."
-      },
-      {
-        "titulo": "2/ Pelo Gerenciador",
-        "texto": "**Ctrl + Shift + Esc** > Desempenho > Memória também mostra a **Velocidade**."
-      },
-      {
-        "titulo": "3/ Abaixo do esperado?",
-        "texto": "Memória costuma vir em velocidade padrão. Ative o **XMP** (Intel) ou **EXPO/DOCP** (AMD) na BIOS."
-      },
-      {
-        "titulo": "4/ Dual channel",
-        "texto": "Dois pentes iguais nos slots certos rendem mais que um pente só."
-      },
-      {
-        "titulo": "5/ Passo a passo",
-        "texto": "No vídeo eu mostro o comando na prática."
-      }
-    ],
-    "link_dm": {
-      "texto": "Pronto, aqui está o vídeo com o comando pra ver a frequência da RAM 👇",
-      "botoes": [
-        {
-          "url": "https://www.youtube.com/shorts/26CRi6X1e-s",
-          "botao": "Assistir vídeo"
-        }
-      ]
-    }
-  },
-  {
     "id": "039",
     "status": "pendente",
     "palavra_chave": "DNS",
@@ -5167,7 +5126,7 @@
     "rodape": "Comenta ==\"IAGRATIS\"== pra receber os 12 no PDF.",
     "slides": [
       {
-        "texto": "ChatGPT é só o começo.\n\nTem IA grátis pra quase tudo, e pouca gente usa.\n\nAqui estão 7 das 12:"
+        "texto": "ChatGPT é só o começo.\n\nTem IA grátis pra quase tudo, e pouca gente usa.\n\nAqui estão 6 das 12:"
       },
       {
         "titulo": "1/ Perplexity",
@@ -5192,32 +5151,32 @@
       {
         "titulo": "6/ Canva",
         "texto": "Tem ferramentas de IA pra gerar imagem e remover fundo, com limite no plano grátis."
-      },
-      {
-        "titulo": "7/ Upscayl",
-        "texto": "Programa grátis e de código aberto que aumenta a resolução de fotos usando IA, no seu PC."
       }
     ],
     "pdf_extra": [
       {
-        "titulo": "8/ Ollama",
+        "titulo": "7/ Ollama",
         "texto": "Roda modelos de IA direto no seu PC, sem internet. Precisa de um PC razoável."
       },
       {
-        "titulo": "9/ Microsoft Designer",
+        "titulo": "8/ Microsoft Designer",
         "texto": "Gera imagens e artes pra post, com plano grátis."
       },
       {
-        "titulo": "10/ Google AI Studio",
+        "titulo": "9/ Google AI Studio",
         "texto": "Pra testar os modelos do Google de graça, direto no navegador."
       },
       {
-        "titulo": "11/ Legendas automáticas",
+        "titulo": "10/ Legendas automáticas",
         "texto": "Editores como o CapCut geram legenda automática com IA."
       },
       {
-        "titulo": "12/ Plano grátis tem limite",
+        "titulo": "11/ Plano grátis tem limite",
         "texto": "Quase toda IA grátis limita o uso por dia. Alterne entre elas."
+      },
+      {
+        "titulo": "12/ Upscayl",
+        "texto": "Programa grátis e de código aberto que aumenta a resolução de fotos usando IA, no seu PC."
       }
     ]
   },
@@ -5880,57 +5839,57 @@
     "rodape": "Comenta ==\"BIOS\"== pra receber os 12 no PDF.",
     "slides": [
       {
-        "texto": "Tem desempenho escondido na BIOS do seu PC.\n\nE vem desligado de fábrica.\n\nAqui estão 7 dos 12 ajustes:"
+        "texto": "Tem desempenho escondido na BIOS do seu PC.\n\nE vem desligado de fábrica.\n\nAqui estão 6 dos 12 ajustes:"
       },
       {
         "titulo": "1/ Como entrar",
         "texto": "Aperte **Del** ou **F2** ao ligar o PC. Ou no Windows: Recuperação > Inicialização avançada > Configurações de firmware UEFI."
       },
       {
-        "titulo": "2/ XMP ou EXPO",
-        "texto": "Faz a RAM rodar na velocidade da caixa. Sem isso ela fica bem abaixo."
-      },
-      {
-        "titulo": "3/ Resizable BAR",
+        "titulo": "2/ Resizable BAR",
         "texto": "Deixa o processador acessar toda a memória da placa de vídeo. Ganho de FPS em vários jogos."
       },
       {
-        "titulo": "4/ Ordem de boot",
+        "titulo": "3/ Ordem de boot",
         "texto": "Coloque o SSD do Windows em primeiro. O boot fica mais rápido."
       },
       {
-        "titulo": "5/ Ventoinhas",
+        "titulo": "4/ Ventoinhas",
         "texto": "Ajuste a curva das ventoinhas pra acelerar mais cedo quando esquentar."
       },
       {
-        "titulo": "6/ TPM e Secure Boot",
+        "titulo": "5/ TPM e Secure Boot",
         "texto": "Necessários pro Windows 11. Ative **fTPM** (AMD) ou **PTT** (Intel)."
       },
       {
-        "titulo": "7/ Virtualização",
+        "titulo": "6/ Virtualização",
         "texto": "Ative **SVM** (AMD) ou **VT-x** (Intel) pra usar emulador de Android e máquina virtual."
       }
     ],
     "pdf_extra": [
       {
-        "titulo": "8/ Atualize a BIOS",
+        "titulo": "7/ Atualize a BIOS",
         "texto": "Só com motivo (processador novo, correção). Nunca desligue o PC no meio."
       },
       {
-        "titulo": "9/ Resizable BAR precisa de CSM desligado",
+        "titulo": "8/ Resizable BAR precisa de CSM desligado",
         "texto": "O modo UEFI puro (sem CSM) é exigido pelo Resizable BAR."
       },
       {
-        "titulo": "10/ Voltar ao padrão",
+        "titulo": "9/ Voltar ao padrão",
         "texto": "Deu problema? Use **Load Optimized Defaults** ou limpe a CMOS."
       },
       {
-        "titulo": "11/ Eco mode",
+        "titulo": "10/ Eco mode",
         "texto": "Em processadores AMD, o modo Eco reduz consumo e calor com pouca perda de desempenho."
       },
       {
-        "titulo": "12/ Uma mudança por vez",
+        "titulo": "11/ Uma mudança por vez",
         "texto": "Mude, salve e teste. Assim você sabe o que causou qualquer problema."
+      },
+      {
+        "titulo": "12/ XMP ou EXPO",
+        "texto": "Faz a RAM rodar na velocidade da caixa. Sem isso ela fica bem abaixo."
       }
     ]
   },
@@ -6039,69 +5998,6 @@
     ]
   },
   {
-    "id": "094",
-    "status": "pendente",
-    "palavra_chave": "TRAVANDO",
-    "promessa": 12,
-    "legenda": "Jogo travando mesmo com FPS alto? 12 causas de stutter no PC e como resolver 👇\n\nComenta \"TRAVANDO\" que eu te mando o PDF com os 12 no direct.\n\n• Stutter em jogos no PC\n• Compilação de shaders\n• VRAM cheia\n• 1% low e FPS instável\n\nSalva pra não esquecer e compartilha com aquele amigo que tem FPS alto mas o jogo engasga.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#pcgamer #fps #games #nvidia",
-    "rodape": "Comenta ==\"TRAVANDO\"== pra receber os 12 no PDF.",
-    "slides": [
-      {
-        "texto": "FPS alto e o jogo engasgando?\n\nIsso se chama stutter, e quase nunca é falta de placa.\n\nAqui estão 7 das 12 causas:"
-      },
-      {
-        "titulo": "1/ Shaders",
-        "texto": "Na primeira vez que o jogo carrega efeitos, ele compila shaders e trava. Deixe compilar no menu e jogue de novo."
-      },
-      {
-        "titulo": "2/ VRAM cheia",
-        "texto": "Textura acima da memória da placa causa engasgo. Baixe a qualidade de textura."
-      },
-      {
-        "titulo": "3/ 16 GB de RAM",
-        "texto": "Com 8 GB, jogos novos usam o disco como memória e travam."
-      },
-      {
-        "titulo": "4/ Jogo no HD",
-        "texto": "Jogo moderno no HD mecânico engasga carregando. Instale no SSD."
-      },
-      {
-        "titulo": "5/ FPS instável",
-        "texto": "Limite o FPS um pouco abaixo do máximo que o PC aguenta. Fica mais liso."
-      },
-      {
-        "titulo": "6/ Programas em segundo plano",
-        "texto": "Navegador, overlays e gravação disputando o PC causam engasgos."
-      },
-      {
-        "titulo": "7/ Temperatura",
-        "texto": "Peça muito quente reduz o desempenho no meio do jogo."
-      }
-    ],
-    "pdf_extra": [
-      {
-        "titulo": "8/ 1% low",
-        "texto": "Veja o **1% low** no contador de FPS. É ele que mostra os engasgos, não a média."
-      },
-      {
-        "titulo": "9/ G-SYNC ou FreeSync",
-        "texto": "Ative no monitor e no painel da placa. Diminui a sensação de engasgo."
-      },
-      {
-        "titulo": "10/ XMP",
-        "texto": "RAM na velocidade certa melhora o 1% low."
-      },
-      {
-        "titulo": "11/ Driver",
-        "texto": "Teste um driver mais novo ou o anterior, se começou depois de atualizar."
-      },
-      {
-        "titulo": "12/ Modo de Jogo",
-        "texto": "Deixe ativado em Configurações > Jogos."
-      }
-    ]
-  },
-  {
     "id": "095",
     "status": "pendente",
     "palavra_chave": "MEMORIA",
@@ -6141,69 +6037,6 @@
         }
       ]
     }
-  },
-  {
-    "id": "096",
-    "status": "pendente",
-    "palavra_chave": "REPOS",
-    "promessa": 12,
-    "legenda": "Apps grátis do GitHub pro Android: 12 apps de código aberto que deixam seu celular melhor 👇\n\nComenta \"REPOS\" que eu te mando o PDF com os 12 no direct.\n\n• Espelhar Android no PC com scrcpy\n• Enviar arquivo pro PC com LocalSend\n• F-Droid\n• Apps sem propaganda\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com app cheio de propaganda.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #github #opensource #dicasandroid",
-    "rodape": "Comenta ==\"REPOS\"== pra receber os 12 no PDF.",
-    "slides": [
-      {
-        "texto": "Tem app grátis, sem propaganda e de código aberto pra quase tudo no Android.\n\nE muita coisa está no GitHub.\n\nAqui estão 7 dos 12:"
-      },
-      {
-        "titulo": "1/ scrcpy",
-        "texto": "Espelha e controla o Android no PC pelo cabo ou Wi-Fi, com mouse e teclado. Roda no PC."
-      },
-      {
-        "titulo": "2/ LocalSend",
-        "texto": "Manda arquivo entre celular e PC pela rede de casa, sem internet e sem cabo. Funciona em Windows, Android e iPhone."
-      },
-      {
-        "titulo": "3/ KDE Connect",
-        "texto": "Integra celular e PC: notificações, área de transferência e arquivos."
-      },
-      {
-        "titulo": "4/ F-Droid",
-        "texto": "Loja de apps de código aberto."
-      },
-      {
-        "titulo": "5/ Obtainium",
-        "texto": "Instala e atualiza apps direto das páginas de lançamento no GitHub."
-      },
-      {
-        "titulo": "6/ Aegis",
-        "texto": "Autenticador de 2 fatores com backup criptografado."
-      },
-      {
-        "titulo": "7/ Fossify",
-        "texto": "Galeria, telefone, calendário e outros apps simples, sem propaganda."
-      }
-    ],
-    "pdf_extra": [
-      {
-        "titulo": "8/ Material Files",
-        "texto": "Gerenciador de arquivos limpo e completo."
-      },
-      {
-        "titulo": "9/ Termux",
-        "texto": "Terminal Linux no Android, pra quem gosta de comando."
-      },
-      {
-        "titulo": "10/ Catima",
-        "texto": "Guarda cartões de fidelidade e de desconto."
-      },
-      {
-        "titulo": "11/ Shizuku",
-        "texto": "Permite que alguns apps façam ajustes avançados sem root."
-      },
-      {
-        "titulo": "12/ Cuidado",
-        "texto": "Baixe só do GitHub oficial do projeto ou do F-Droid. APK de site aleatório é risco."
-      }
-    ]
   },
   {
     "id": "097",
@@ -6277,7 +6110,7 @@
     "rodape": "Comenta ==\"UPGRADE\"== pra receber os 12 no PDF.",
     "slides": [
       {
-        "texto": "Você não precisa de um PC novo.\n\nUm upgrade certo resolve a maioria dos casos.\n\nAqui estão 7 das 12 trocas, da mais barata pra mais cara:"
+        "texto": "Você não precisa de um PC novo.\n\nUm upgrade certo resolve a maioria dos casos.\n\nAqui estão 6 das 12 trocas, da mais barata pra mais cara:"
       },
       {
         "titulo": "1/ Limpeza",
@@ -6292,42 +6125,42 @@
         "texto": "Saia de 8 GB pra 16 GB. Use 2 pentes iguais pra ter dual channel."
       },
       {
-        "titulo": "4/ XMP",
-        "texto": "Se a RAM já é boa, ative o XMP na BIOS. Grátis."
-      },
-      {
-        "titulo": "5/ Placa de vídeo",
+        "titulo": "4/ Placa de vídeo",
         "texto": "Pra jogo, é o upgrade que mais aumenta FPS."
       },
       {
-        "titulo": "6/ Fonte",
+        "titulo": "5/ Fonte",
         "texto": "Placa nova pode pedir fonte melhor. Não economize nela."
       },
       {
-        "titulo": "7/ Monitor",
+        "titulo": "6/ Monitor",
         "texto": "Pra jogo, um monitor de 144 Hz muda a experiência se o PC já passa de 60 FPS."
       }
     ],
     "pdf_extra": [
       {
-        "titulo": "8/ Descubra o gargalo",
+        "titulo": "7/ Descubra o gargalo",
         "texto": "Com o contador de FPS (Alt + R na NVIDIA), veja se a GPU está em 99% ou se é o processador."
       },
       {
-        "titulo": "9/ Compatibilidade",
+        "titulo": "8/ Compatibilidade",
         "texto": "Use o CPU-Z pra ver sua placa-mãe e o tipo de RAM antes de comprar."
       },
       {
-        "titulo": "10/ Cooler",
+        "titulo": "9/ Cooler",
         "texto": "Processador esquentando demais perde desempenho. Um cooler melhor resolve."
       },
       {
-        "titulo": "11/ Rede",
+        "titulo": "10/ Rede",
         "texto": "Cabo de rede ou adaptador Wi-Fi melhor resolve ping e queda de conexão."
       },
       {
-        "titulo": "12/ Windows limpo",
+        "titulo": "11/ Windows limpo",
         "texto": "Às vezes, formatar do jeito certo é o \"upgrade\" que faltava."
+      },
+      {
+        "titulo": "12/ XMP",
+        "texto": "Se a RAM já é boa, ative o XMP na BIOS. Grátis."
       }
     ]
   },
