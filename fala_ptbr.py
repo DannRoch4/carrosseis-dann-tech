@@ -20,7 +20,8 @@ SIGLAS = {"GTA": "gê tê á", "KB": "cá bê", "SSD": "ésse ésse dê", "HD": 
           "GTX": "gê tê xis", "CPU": "cê pê u", "GPU": "gê pê u", "RAM": "rám", "FPS": "éfe pê ésse",
           "BIOS": "báios", "DNS": "dê ene ésse", "VPN": "vê pê ene", "IA": "i á", "PS5": "PS cinco",
           "PS4": "PS quatro", "Xbox": "équis box", "4K": "quatro cá", "8K": "oito cá", "5G": "cinco gê",
-          "4G": "quatro gê", "Wi-Fi": "uái fái", "WiFi": "uái fái", "NVMe": "ene vê eme é", "HDMI": "agá dê eme i"}
+          "4G": "quatro gê", "Wi-Fi": "uái fái", "WiFi": "uái fái", "NVMe": "ene vê eme é", "HDMI": "agá dê eme i",
+          "NVIDIA": "Êne vídia", "Nvidia": "Êne vídia"}
 UNIDADES = {"GB": "gigas", "TB": "terabytes", "MB": "megas", "KB": "kilobytes", "GHz": "gigahertz",
             "MHz": "megahertz", "Hz": "hertz", "mAh": "miliamperes", "W": "watts", "ms": "milissegundos",
             "Mbps": "megas", "Gbps": "gigas", "fps": "FPS", "pol": "polegadas", "%": "por cento"}

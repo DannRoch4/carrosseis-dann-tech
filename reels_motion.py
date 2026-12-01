@@ -198,7 +198,7 @@ def narrar_clone(cenas: list, pasta: Path):
     tempos = json.loads(saida.read_text(encoding="utf-8"))
     for c, t in zip(cenas, tempos):
         c["dur"], c["palavras"] = t["dur"], [tuple(p) for p in t["palavras"]]
-    print("Voz: clone do Dann (Qwen3-TTS)")
+    print("Voz: clone do Dann (gerar_voz.py: VoiceStudio ou Qwen)")
     return [Path(t["wav"]) for t in tempos]
 
 

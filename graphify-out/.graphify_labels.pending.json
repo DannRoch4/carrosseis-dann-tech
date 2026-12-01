@@ -1,7 +1,7 @@
 {
   "0": "webhook.py",
   "1": "render.py",
-  "2": "publish.py",
+  "2": "2026-12-01.md",
   "3": "steps",
   "4": "insights.yml",
   "5": "Carrosséis @dann.tech: regras do projeto",
@@ -11,8 +11,8 @@
   "9": "steps",
   "10": "steps",
   "11": "steps",
-  "12": "statusline.js",
-  "13": "postar.yml",
+  "12": "reels_motion.py",
+  "13": "steps",
   "14": "Plano de crescimento @dann.tech: 5k → 100k",
   "15": "Caçador de Virais",
   "16": "Referências aprovadas (posts do fila.json)",
@@ -24,5 +24,15 @@
   "22": "setup-pc.ps1",
   "23": "Reels da semana (28/11 a 04/12/2026)",
   "24": "1. YouTube → Instagram",
-  "25": "steps"
+  "25": "steps",
+  "26": "youtube.py",
+  "27": "Anúncio DT Boost (Reels e Shorts)",
+  "28": "sys",
+  "29": "youtube-tarefa.ps1",
+  "30": "fala_ptbr.py",
+  "31": "Formato viral de Reels: o que os 7 de referência têm em comum",
+  "32": "2026-11-30.md",
+  "33": "reels-tarefa.ps1",
+  "34": "BaseHTTPRequestHandler",
+  "35": "Path"
 }

@@ -1,434 +1,506 @@
 {
   ".github/workflows/postar.yml": {
-    "mtime": 1795880980.091327,
-    "seen": 1795880993.9081635,
-    "ast_hash": "53a9dc1f0b04d0d399ddf86a9d552445",
+    "mtime": 1795919391.6563118,
+    "seen": 1795987761.0430079,
+    "ast_hash": "fbddbc219b61a9858dcbea82d758ad2a",
     "semantic_hash": ""
   },
   "config.json": {
-    "mtime": 1795854411.3117008,
-    "seen": 1795859099.5412138,
-    "ast_hash": "ed57c24b007ef387c9324ef2edda5e15",
+    "mtime": 1796088008.56601,
+    "seen": 1796088773.9341688,
+    "ast_hash": "a2d412b930a0e087c35cec5768f080af",
     "semantic_hash": ""
   },
   "dm-bot/api/webhook.py": {
-    "mtime": 1795880690.717563,
-    "seen": 1795880713.5854478,
-    "ast_hash": "9e383304f38f6e7ca72fafdc03f61aea",
+    "mtime": 1796082499.3734853,
+    "seen": 1796082805.141748,
+    "ast_hash": "04aca0292c6b22a5aa3ef14e29b47064",
     "semantic_hash": ""
   },
   "fila.json": {
-    "mtime": 1795879435.890593,
-    "seen": 1795879455.6716647,
-    "ast_hash": "0fdcf8e1fd1ef738c22de344af925a7d",
+    "mtime": 1796084402.600116,
+    "seen": 1796088773.9341812,
+    "ast_hash": "d0dc6b866b8040a52c495355c76587c8",
     "semantic_hash": ""
   },
   "publish.py": {
-    "mtime": 1795884071.7773614,
-    "seen": 1795884085.160009,
-    "ast_hash": "509f0dc006d75246dbcffbd238984820",
+    "mtime": 1795919045.6218178,
+    "seen": 1795987761.0430243,
+    "ast_hash": "aec492fbdf0faba8fb036a196758cbd9",
     "semantic_hash": ""
   },
   "render.py": {
-    "mtime": 1795868966.0648265,
-    "seen": 1795877151.7391112,
-    "ast_hash": "f5df2a2b00cec8cc82b2d57fab897b27",
+    "mtime": 1796082499.3744867,
+    "seen": 1796082805.1417696,
+    "ast_hash": "ca75b7bbdcf550097713d386f9cf8e7b",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795880805.3996885,
-    "seen": 1795880826.025869,
-    "ast_hash": "4ae218136633fcb9fffed86e97a38c13",
+    "mtime": 1796088050.5552506,
+    "seen": 1796088773.9342146,
+    "ast_hash": "427b0fdafbbbfdc2fad00b948a455176",
     "semantic_hash": ""
   },
   "SETUP.md": {
-    "mtime": 1795854411.3029914,
-    "seen": 1795859099.5412138,
+    "mtime": 1795843482.0408247,
+    "seen": 1795987761.0430503,
     "ast_hash": "0d3bcc668d944d3ec55925300b209d37",
     "semantic_hash": ""
   },
   "requirements.txt": {
-    "mtime": 1795854411.3301272,
-    "seen": 1795859099.5412138,
-    "ast_hash": "d902a3e576ba3be739ff012581ae843d",
+    "mtime": 1795838197.7999537,
+    "seen": 1795987761.0430555,
+    "ast_hash": "c6b64d91984b6984c6a95e89da5027f9",
     "semantic_hash": ""
   },
   "saida/001/001.pdf": {
-    "mtime": 1795854411.3468132,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844166.3336017,
+    "seen": 1795987761.0430622,
     "ast_hash": "62b4d5543a3252d10fe04f8f8bf4acb0",
     "semantic_hash": ""
   },
   "saida/001/01.jpg": {
-    "mtime": 1795854411.3485537,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844155.7929888,
+    "seen": 1795987761.0430753,
     "ast_hash": "f0a729ab8e00849727864b8e8cf9e77f",
     "semantic_hash": ""
   },
   "saida/001/02.jpg": {
-    "mtime": 1795854411.3485537,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844156.342508,
+    "seen": 1795987761.0430765,
     "ast_hash": "0cfa1c43c68df7122e5fe745a4928d89",
     "semantic_hash": ""
   },
   "saida/001/03.jpg": {
-    "mtime": 1795854411.3517175,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844156.8736162,
+    "seen": 1795987761.0430782,
     "ast_hash": "ccc21610b90b5ea872ea2e050e0a3202",
     "semantic_hash": ""
   },
   "saida/001/04.jpg": {
-    "mtime": 1795854411.353456,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844157.4081337,
+    "seen": 1795987761.0430796,
     "ast_hash": "930f766355723c5edfd31e2de058ac7f",
     "semantic_hash": ""
   },
   "saida/001/05.jpg": {
-    "mtime": 1795854411.353456,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844157.943589,
+    "seen": 1795987761.0430808,
     "ast_hash": "3c137ff4fe9124c0bed4596600c946aa",
     "semantic_hash": ""
   },
   "saida/001/06.jpg": {
-    "mtime": 1795854411.353456,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844158.4801505,
+    "seen": 1795987761.043082,
     "ast_hash": "d3ba8e5bbbe8e29aff82d2ae6cee8c1b",
     "semantic_hash": ""
   },
   "assets/avatar.jpg": {
-    "mtime": 1795854411.3029914,
-    "seen": 1795859099.5412138,
+    "mtime": 1795838641.1895623,
+    "seen": 1795987761.0430653,
     "ast_hash": "5e7cb68c21ddec653a0dac50d45b8d81",
     "semantic_hash": ""
   },
   "dm-bot/pyproject.toml": {
-    "mtime": 1795854411.3117008,
-    "seen": 1795859099.5412138,
-    "ast_hash": "45df302fcfaae78dbeac2896ea3ab74b",
+    "mtime": 1795838769.3412445,
+    "seen": 1795987761.0430176,
+    "ast_hash": "db17ad1910b6f207afc583362a2826cd",
     "semantic_hash": ""
   },
   ".github/workflows/descobrir-id.yml": {
-    "mtime": 1795854411.3029914,
-    "seen": 1795859099.5412138,
+    "mtime": 1795841915.7582707,
+    "seen": 1795987761.0429978,
     "ast_hash": "99dfdc7a40f9ab8f9cadaca8926a3111",
     "semantic_hash": ""
   },
   "saida/001/07.jpg": {
-    "mtime": 1795854411.356819,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844165.4588325,
+    "seen": 1795987761.043083,
     "ast_hash": "f9673de7d9cb38e4a9b0c90e61fbe651",
     "semantic_hash": ""
   },
   "saida/002/002.pdf": {
-    "mtime": 1795854411.3751774,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844402.2693121,
+    "seen": 1795987761.043064,
     "ast_hash": "ce15a45cbea905cd16c7fe65e1e3e967",
     "semantic_hash": ""
   },
   "saida/002/01.jpg": {
-    "mtime": 1795854411.3751774,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844402.2753108,
+    "seen": 1795987761.0430999,
     "ast_hash": "ea2114ce464a85f98b4ca34a97f047db",
     "semantic_hash": ""
   },
   "saida/002/02.jpg": {
-    "mtime": 1795854411.3751774,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844402.283625,
+    "seen": 1795987761.043101,
     "ast_hash": "c26b07bb4da153d49b33fc1fe5206bf9",
     "semantic_hash": ""
   },
   "saida/002/03.jpg": {
-    "mtime": 1795854411.3751774,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844402.289128,
+    "seen": 1795987761.0431027,
     "ast_hash": "9d61f6800dfb5acadde90a222c8a9d43",
     "semantic_hash": ""
   },
   "saida/002/04.jpg": {
-    "mtime": 1795854411.3751774,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844402.2951312,
+    "seen": 1795987761.043104,
     "ast_hash": "6a76e156ff583971ea235b4839718226",
     "semantic_hash": ""
   },
   "saida/002/05.jpg": {
-    "mtime": 1795854411.3910036,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844402.3011699,
+    "seen": 1795987761.0431054,
     "ast_hash": "493268386a5fb6ca623c5f7cb85fb75a",
     "semantic_hash": ""
   },
   "saida/002/06.jpg": {
-    "mtime": 1795854411.3910036,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844402.3081696,
+    "seen": 1795987761.0431063,
     "ast_hash": "475317a30f67cb9cdcad816faef1f794",
     "semantic_hash": ""
   },
   "saida/001/extra/01.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844159.021345,
+    "seen": 1795987761.0430849,
     "ast_hash": "57d3442432a06213c676523694d1a551",
     "semantic_hash": ""
   },
   "saida/001/extra/02.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844159.5587442,
+    "seen": 1795987761.043086,
     "ast_hash": "f099fe1ba9baadaa9f12bc8f066473e2",
     "semantic_hash": ""
   },
   "saida/001/extra/03.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844160.093185,
+    "seen": 1795987761.0430877,
     "ast_hash": "a69192b0b4d126b5d4c82e4e15ed9bc7",
     "semantic_hash": ""
   },
   "saida/001/extra/04.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844160.629238,
+    "seen": 1795987761.043089,
     "ast_hash": "313a64d1f38ac3eb4d64cd70f9fb131c",
     "semantic_hash": ""
   },
   "saida/001/extra/05.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844161.1609976,
+    "seen": 1795987761.04309,
     "ast_hash": "c1d51b7d5cf3c961949c92252657ae93",
     "semantic_hash": ""
   },
   "saida/001/extra/06.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844161.696968,
+    "seen": 1795987761.0430913,
     "ast_hash": "7beb8ce369dd1ac7d0f4d33aa19ea791",
     "semantic_hash": ""
   },
   "saida/001/extra/07.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844162.23134,
+    "seen": 1795987761.0430925,
     "ast_hash": "d5676b847d2f956a0dd68bb842c59b7e",
     "semantic_hash": ""
   },
   "saida/001/extra/08.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844162.7716763,
+    "seen": 1795987761.0430934,
     "ast_hash": "5c842d496f09dd3b68e12c5fa66223b7",
     "semantic_hash": ""
   },
   "saida/001/extra/09.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844163.3066494,
+    "seen": 1795987761.0430949,
     "ast_hash": "81780c8a768521327f4ea09a2c294d16",
     "semantic_hash": ""
   },
   "saida/001/extra/10.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844163.8456564,
+    "seen": 1795987761.043096,
     "ast_hash": "44033fc99a4a49635c042456820d418c",
     "semantic_hash": ""
   },
   "saida/001/extra/11.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844164.3782167,
+    "seen": 1795987761.0430973,
     "ast_hash": "4b5ec3cac69e29caa6c4260bd583824c",
     "semantic_hash": ""
   },
   "saida/001/extra/12.jpg": {
-    "mtime": 1795854411.3599532,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844164.9151232,
+    "seen": 1795987761.0430987,
     "ast_hash": "b6ca2f5323060ecfd142a6fce821b69d",
     "semantic_hash": ""
   },
   "assets/produtos/oculos-app.jpg": {
-    "mtime": 1795854411.3117008,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844224.9570465,
+    "seen": 1795987761.0430682,
     "ast_hash": "cbc29a7c565d9c4bf68383e59cab1da6",
     "semantic_hash": ""
   },
   "assets/produtos/oculos-gshield.jpg": {
-    "mtime": 1795854411.3117008,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844213.009383,
+    "seen": 1795987761.0430694,
     "ast_hash": "f77bd24683f16f3ebe49d594e98e8db5",
     "semantic_hash": ""
   },
   "assets/produtos/oculos-rosto.jpg": {
-    "mtime": 1795854411.3117008,
-    "seen": 1795859099.5412138,
+    "mtime": 1795844224.9468825,
+    "seen": 1795987761.0430708,
     "ast_hash": "c1942f840dd8360748ec9439c1130f96",
     "semantic_hash": ""
   },
   ".github/workflows/insights.yml": {
-    "mtime": 1795854411.3029914,
-    "seen": 1795859099.5412138,
-    "ast_hash": "8d351528f027c8df24a7fd52fa6ca0cd",
+    "mtime": 1795846712.823759,
+    "seen": 1795987761.0430033,
+    "ast_hash": "adf3409ed2ff32f079aa33fa101d7e9d",
     "semantic_hash": ""
   },
   "insights.py": {
-    "mtime": 1795858532.8143475,
-    "seen": 1795859099.5412138,
+    "mtime": 1795908142.8501463,
+    "seen": 1795987761.043023,
     "ast_hash": "21e0a04f7daf71fa4cc0d91130b364ca",
     "semantic_hash": ""
   },
   "dann-tech-links/index.html": {
-    "mtime": 1795854411.3117008,
-    "seen": 1795859099.5412138,
+    "mtime": 1795846140.4108937,
+    "seen": 1795987761.0430532,
     "ast_hash": "17502fefa1973e8161366a3b67d6de52",
     "semantic_hash": ""
   },
   "relatorios/2026-11-28.md": {
-    "mtime": 1795854411.3284826,
-    "seen": 1795859099.5412138,
+    "mtime": 1795846791.6884065,
+    "seen": 1795987761.0430543,
     "ast_hash": "12dca66c6e0bd0c7711f9df6c8c20f3a",
     "semantic_hash": ""
   },
   "dann-tech-links/avatar.jpg": {
-    "mtime": 1795854411.3117008,
-    "seen": 1795859099.5412138,
+    "mtime": 1795845932.2199442,
+    "seen": 1795987761.0430741,
     "ast_hash": "5e7cb68c21ddec653a0dac50d45b8d81",
     "semantic_hash": ""
   },
   ".claude/settings.json": {
-    "mtime": 1795859075.2586434,
-    "seen": 1795859099.5412138,
-    "ast_hash": "67e219b8ce859e70c43807ee8e6d5d9b",
-    "semantic_hash": ""
-  },
-  ".claude/statusline.js": {
-    "mtime": 1795859063.3584485,
-    "seen": 1795859099.5412138,
-    "ast_hash": "f2be47bfd4fe4b48fdad3954df9d0be8",
+    "mtime": 1795908431.052043,
+    "seen": 1795987761.0429907,
+    "ast_hash": "84c18e33e4058bd172b53f5779208d7e",
     "semantic_hash": ""
   },
   ".github/workflows/facebook.yml": {
-    "mtime": 1795883912.4138918,
-    "seen": 1795883922.9407504,
-    "ast_hash": "109c9733def79013f99e7eef5b0531c0",
+    "mtime": 1795908142.825963,
+    "seen": 1795987761.0430012,
+    "ast_hash": "484041e66bd1724620d92287745ece37",
     "semantic_hash": ""
   },
   ".github/workflows/threads.yml": {
-    "mtime": 1795854411.3029914,
-    "seen": 1795859099.5412138,
-    "ast_hash": "fd79554aa0ee66b0813f15ca6c1e0e65",
+    "mtime": 1795847371.5701082,
+    "seen": 1795987761.0430107,
+    "ast_hash": "f5e8142a02cfeb0644aab243ba3de9aa",
     "semantic_hash": ""
   },
   "facebook.py": {
-    "mtime": 1795884071.7783587,
-    "seen": 1795884085.160009,
+    "mtime": 1795908142.8410857,
+    "seen": 1795987761.043019,
     "ast_hash": "2549dfa31754081a6a3acf56ae0d4bd9",
     "semantic_hash": ""
   },
   "threads.py": {
-    "mtime": 1795884081.007301,
-    "seen": 1795884085.160009,
+    "mtime": 1795908142.8561473,
+    "seen": 1795987761.043034,
     "ast_hash": "5c7910f7dd2981361bb63fa5c0f2db87",
     "semantic_hash": ""
   },
   ".claude/skills/cacador-de-virais/SKILL.md": {
-    "mtime": 1795858533.6860888,
-    "seen": 1795859099.5412138,
-    "ast_hash": "fea3167d38f80392d3f0bf17ed945318",
+    "mtime": 1795908142.8219488,
+    "seen": 1795987761.0430393,
+    "ast_hash": "a4d733a9ba52b291fddea2a8dd757480",
     "semantic_hash": ""
   },
   ".claude/skills/dna-dann-tech/SKILL.md": {
-    "mtime": 1795858532.9383023,
-    "seen": 1795859099.5412138,
-    "ast_hash": "753d7bf88316152d3452be4f4baa3c37",
+    "mtime": 1795908142.8219488,
+    "seen": 1795987761.0430405,
+    "ast_hash": "18dfef0fcd90b19acd31ee17c91078b7",
     "semantic_hash": ""
   },
   ".claude/skills/dna-dann-tech/perfil.md": {
-    "mtime": 1795858533.0005684,
-    "seen": 1795859099.5412138,
-    "ast_hash": "6f54058b3c4557b35e8fe5ac891a38af",
+    "mtime": 1795908142.822955,
+    "seen": 1795987761.0430415,
+    "ast_hash": "9236519a92945f0b04d40736a13a40c6",
     "semantic_hash": ""
   },
   ".claude/skills/dna-dann-tech/referencias.md": {
-    "mtime": 1795858533.5318172,
-    "seen": 1795859099.5412138,
-    "ast_hash": "002770ae64c07062dce5bb62dbd433c6",
+    "mtime": 1795908142.822955,
+    "seen": 1795987761.043043,
+    "ast_hash": "d3743f61318abae3daedfc83b8783162",
     "semantic_hash": ""
   },
   ".claude/skills/estrategista-de-conteudo/SKILL.md": {
-    "mtime": 1795858534.4713023,
-    "seen": 1795859099.5412138,
-    "ast_hash": "47a059b714375976075a96f444d75d6c",
+    "mtime": 1795908142.8239565,
+    "seen": 1795987761.043044,
+    "ast_hash": "765fa182f97d4399b9ce5705b36b097e",
     "semantic_hash": ""
   },
   ".claude/skills/fabrica-de-ganchos/SKILL.md": {
-    "mtime": 1795858545.1788266,
-    "seen": 1795859099.5412138,
-    "ast_hash": "e3e374884f74b0091cc56f835d8320ea",
+    "mtime": 1795908142.8239565,
+    "seen": 1795987761.0430453,
+    "ast_hash": "f912b1b6cec688a17b38986f86f6271f",
     "semantic_hash": ""
   },
   ".claude/skills/roteirista-de-reels/SKILL.md": {
-    "mtime": 1795858534.1140845,
-    "seen": 1795859099.5412138,
-    "ast_hash": "e78301c3ab009e5d5c96a308ac47f9a7",
+    "mtime": 1795908142.824965,
+    "seen": 1795987761.0430465,
+    "ast_hash": "83ee557f6835b03d415572d4da787a71",
     "semantic_hash": ""
   },
   "PLANO-CRESCIMENTO.md": {
-    "mtime": 1795858569.088644,
-    "seen": 1795859099.5412138,
-    "ast_hash": "b5f1a03a2f098e190a787d8b3e3a1401",
+    "mtime": 1795908142.8360865,
+    "seen": 1795987761.0430489,
+    "ast_hash": "e2e9dc5653ac54b61aff59523899dfae",
     "semantic_hash": ""
   },
   "calendario.html": {
-    "mtime": 1795860169.0370643,
-    "seen": 1795860196.9742422,
-    "ast_hash": "709efa10d7a689db3f592495978b97c6",
+    "mtime": 1796082735.1717033,
+    "seen": 1796082805.1417928,
+    "ast_hash": "84ce815551dc2c05aa621be226af5409",
     "semantic_hash": ""
   },
   "setup-pc.ps1": {
-    "mtime": 1795859254.43556,
-    "seen": 1795859258.0337589,
-    "ast_hash": "301196b68bcf76c69218d367d44c3053",
+    "mtime": 1795921033.8881514,
+    "seen": 1795987761.0430331,
+    "ast_hash": "e2fb91aba37ae0314f9941966eb59a16",
     "semantic_hash": ""
   },
   "roteiros/reels-semana-2026-11-28.md": {
-    "mtime": 1795860385.3504689,
-    "seen": 1795860388.8035834,
-    "ast_hash": "cb216ff6d58e4f3d59aac45ef224c82b",
+    "mtime": 1795908142.854147,
+    "seen": 1795987761.0430593,
+    "ast_hash": "79ec68876e0fcd49485ad556f53cce73",
     "semantic_hash": ""
   },
   "validar.py": {
-    "mtime": 1795879155.0135455,
-    "seen": 1795879272.2783425,
-    "ast_hash": "1b25fba5bd42e02500baaf381753b641",
+    "mtime": 1795908718.1791039,
+    "seen": 1795987761.0430355,
+    "ast_hash": "174a21ae955fa068959a9fc043cf3089",
     "semantic_hash": ""
   },
   "roteiros/kit-crescimento-2026-11-28.md": {
-    "mtime": 1795877485.951365,
-    "seen": 1795877642.4772582,
-    "ast_hash": "0af6ad14fc4317f5297052f9f788086d",
+    "mtime": 1795908142.8531468,
+    "seen": 1795987761.0430582,
+    "ast_hash": "78cfde32dd3753810f80e175f1825f9f",
     "semantic_hash": ""
   },
   ".github/workflows/reels.yml": {
-    "mtime": 1795880940.991181,
-    "seen": 1795880949.8408463,
-    "ast_hash": "f40809cf483ffea9991c84e464a6fe00",
+    "mtime": 1796082735.134186,
+    "seen": 1796082805.1417418,
+    "ast_hash": "819a6b4212abda06ceb97dc2281335b2",
     "semantic_hash": ""
   },
   "reels.json": {
-    "mtime": 1795879139.0777628,
-    "seen": 1795879272.2783425,
-    "ast_hash": "416d2ad63a387cf1a21ef467ef50c498",
+    "mtime": 1796088765.5665052,
+    "seen": 1796088773.9341888,
+    "ast_hash": "9eda4924703b58d515a864c621ccfe92",
     "semantic_hash": ""
   },
   "reels.py": {
-    "mtime": 1795879138.9784896,
-    "seen": 1795879272.2783425,
-    "ast_hash": "d210ad85b376853faa48753c4ce7000b",
+    "mtime": 1796083201.9051628,
+    "seen": 1796088773.9341903,
+    "ast_hash": "10fc049afbb935baadc14a06de134483",
     "semantic_hash": ""
   },
   "assets/produtos/memreduct.jpg": {
-    "mtime": 1795879404.9910958,
-    "seen": 1795879455.6716647,
+    "mtime": 1795908142.8370867,
+    "seen": 1795987761.0430667,
     "ast_hash": "71cc8607a9e51a5ae8bd7f4a20083149",
     "semantic_hash": ""
   },
   "assets/produtos/sharex.jpg": {
-    "mtime": 1795879435.8595676,
-    "seen": 1795879455.6716647,
+    "mtime": 1795908142.8380861,
+    "seen": 1795987761.0430725,
     "ast_hash": "ebac48135bf80c4534bbda72754dc7dc",
     "semantic_hash": ""
   },
   "dm-bot/api/yt.py": {
-    "mtime": 1795880690.7165647,
-    "seen": 1795880713.5854478,
+    "mtime": 1795908142.8400867,
+    "seen": 1795987761.0430162,
     "ast_hash": "381aeeecc0e5b11c0363cd6e63f1a4d5",
+    "semantic_hash": ""
+  },
+  ".github/workflows/links.yml": {
+    "mtime": 1795919041.2926967,
+    "seen": 1795987761.0430055,
+    "ast_hash": "0ed056b07b60c33b5c98250f2e38b066",
+    "semantic_hash": ""
+  },
+  "horario.py": {
+    "mtime": 1795908710.3591921,
+    "seen": 1795987761.0430217,
+    "ast_hash": "fb16767f930b01917a94a670937bb243",
+    "semantic_hash": ""
+  },
+  "reels_dtboost.py": {
+    "mtime": 1795919939.4221323,
+    "seen": 1795987761.0430288,
+    "ast_hash": "42facb239870acd3c80f7725fdfbfb74",
+    "semantic_hash": ""
+  },
+  "reels_motion.py": {
+    "mtime": 1796088765.5026362,
+    "seen": 1796088773.9341934,
+    "ast_hash": "fe5684a0025ca284ae69d6096e822a72",
+    "semantic_hash": ""
+  },
+  "youtube-tarefa.ps1": {
+    "mtime": 1796083215.7542837,
+    "seen": 1796088773.9342008,
+    "ast_hash": "93667b6a3543eff34f1767d5bb86bbc3",
+    "semantic_hash": ""
+  },
+  "youtube.py": {
+    "mtime": 1795920901.642115,
+    "seen": 1795987761.043038,
+    "ast_hash": "6f93632b6242d51d68044be9e2654cda",
+    "semantic_hash": ""
+  },
+  "roteiros/anuncio-dtboost.md": {
+    "mtime": 1795920041.6615057,
+    "seen": 1795987761.043057,
+    "ast_hash": "0670c8ac1167204c3819da74d5dfe033",
+    "semantic_hash": ""
+  },
+  "youtube.html": {
+    "mtime": 1795920182.4204183,
+    "seen": 1795987761.0430605,
+    "ast_hash": "7f82673a4775f90c702a1d415bfccb8d",
+    "semantic_hash": ""
+  },
+  "roteiros/formato-viral-reels.md": {
+    "mtime": 1795987768.574263,
+    "seen": 1795987774.9279742,
+    "ast_hash": "37d0db4d16deb417018bf81b369aad60",
+    "semantic_hash": ""
+  },
+  "fala_ptbr.py": {
+    "mtime": 1796087984.1742022,
+    "seen": 1796088773.934179,
+    "ast_hash": "c4bd32e20b23749ed69403da64d0d06d",
+    "semantic_hash": ""
+  },
+  "reels-tarefa.ps1": {
+    "mtime": 1796083215.7542837,
+    "seen": 1796088773.9341872,
+    "ast_hash": "893c0d48206495c353e52732c25e649a",
+    "semantic_hash": ""
+  },
+  "relatorios/2026-11-30.md": {
+    "mtime": 1796082557.9568758,
+    "seen": 1796082805.1417975,
+    "ast_hash": "29602364f6dff6157a974ab72bd0b307",
+    "semantic_hash": ""
+  },
+  "relatorios/2026-12-01.md": {
+    "mtime": 1796084402.6091187,
+    "seen": 1796088773.934226,
+    "ast_hash": "089d4b5c7caba6cd0166bfd3267b26bc",
     "semantic_hash": ""
   }
 }
