@@ -28,8 +28,8 @@ if ($Rodar) {
 # Posts às 07h, 12h e 21h; o segundo horário de cada um cobre post atrasado.
 $gatilhos = @('07:40', '09:00', '12:40', '14:00', '21:40', '23:00' | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ })
 $gatilhos += New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
-$acao = New-ScheduledTaskAction -Execute 'powershell.exe' -WorkingDirectory $PSScriptRoot `
-    -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Rodar"
+$acao = New-ScheduledTaskAction -Execute 'conhost.exe' -WorkingDirectory $PSScriptRoot `
+    -Argument "--headless powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Rodar"
 $opcoes = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 60)
 Register-ScheduledTask -TaskName $nome -Action $acao -Trigger $gatilhos -Settings $opcoes -Force `
