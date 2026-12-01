@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796090202.6425233,
-    "seen": 1796090921.1552086,
-    "ast_hash": "dfa2cc11e83fcb20ab25a6171850cc97",
+    "mtime": 1796094342.8682148,
+    "seen": 1796094344.5352511,
+    "ast_hash": "edd45ceba32004ab1aa31056ba6cea65",
     "semantic_hash": ""
   },
   "SETUP.md": {
@@ -360,15 +360,15 @@
     "semantic_hash": ""
   },
   "calendario.html": {
-    "mtime": 1796089930.7463627,
-    "seen": 1796089940.9697974,
-    "ast_hash": "f4000a5a395fcf9f44bcfb9a8b03d5fe",
+    "mtime": 1796092365.9865916,
+    "seen": 1796094344.5352552,
+    "ast_hash": "be4140a06db2d38646dd6ff83cbea7ac",
     "semantic_hash": ""
   },
   "setup-pc.ps1": {
-    "mtime": 1795921033.8881514,
-    "seen": 1795987761.0430331,
-    "ast_hash": "e2fb91aba37ae0314f9941966eb59a16",
+    "mtime": 1796094342.8666766,
+    "seen": 1796094344.5352361,
+    "ast_hash": "c3397d6b17f92b385ae3ddb18c1cfe60",
     "semantic_hash": ""
   },
   "roteiros/reels-semana-2026-11-28.md": {
@@ -450,8 +450,8 @@
     "semantic_hash": ""
   },
   "youtube-tarefa.ps1": {
-    "mtime": 1796090923.5553942,
-    "seen": 1796091615.343823,
+    "mtime": 1796092020.426252,
+    "seen": 1796094344.53524,
     "ast_hash": "93667b6a3543eff34f1767d5bb86bbc3",
     "semantic_hash": ""
   },
@@ -480,14 +480,14 @@
     "semantic_hash": ""
   },
   "fala_ptbr.py": {
-    "mtime": 1796091189.5838468,
-    "seen": 1796091615.3437989,
-    "ast_hash": "a5c6675dc00505054b752f38a2a35b15",
+    "mtime": 1796093874.939159,
+    "seen": 1796094344.5352156,
+    "ast_hash": "0020741427c5aba30199970e0b5e463f",
     "semantic_hash": ""
   },
   "reels-tarefa.ps1": {
-    "mtime": 1796090923.553394,
-    "seen": 1796091615.3438063,
+    "mtime": 1796092020.426252,
+    "seen": 1796094344.5352232,
     "ast_hash": "893c0d48206495c353e52732c25e649a",
     "semantic_hash": ""
   },
@@ -504,9 +504,9 @@
     "semantic_hash": ""
   },
   "reels_roteiro.py": {
-    "mtime": 1796091607.1972487,
-    "seen": 1796091615.3438148,
-    "ast_hash": "f04f57fd381ca52cd27cdb47d6f64b4c",
+    "mtime": 1796093700.932264,
+    "seen": 1796094344.5352318,
+    "ast_hash": "c554d825ea63d5f4bf34aa34b44f9134",
     "semantic_hash": ""
   },
   "roteiros/lote-reels-2026-12-01.py": {

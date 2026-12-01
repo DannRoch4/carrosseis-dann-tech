@@ -1,17 +1,17 @@
-# Graph Report - Socialpost  (2026-11-30)
+# Graph Report - Socialpost  (2026-12-01)
 
 ## Corpus Check
-- 49 files · ~83,795 words
+- 49 files · ~83,991 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 4)
 
 ## Summary
-- 503 nodes · 794 edges · 38 communities (28 shown, 10 thin omitted)
+- 503 nodes · 791 edges · 38 communities (28 shown, 10 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ead5b346`
+- Built from commit: `d79d1cad`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -53,14 +53,14 @@
 ## God Nodes (most connected - your core abstractions)
 1. `gerar()` - 17 edges
 2. `env` - 13 edges
-3. `gerar()` - 11 edges
-4. `renderizar()` - 11 edges
-5. `motion()` - 11 edges
-6. `Plano de crescimento @dann.tech: 5k → 100k` - 11 edges
-7. `tratar_comentario()` - 10 edges
-8. `publicar()` - 10 edges
-9. `chamar()` - 10 edges
-10. `postar()` - 10 edges
+3. `renderizar()` - 11 edges
+4. `motion()` - 11 edges
+5. `Plano de crescimento @dann.tech: 5k → 100k` - 11 edges
+6. `gerar()` - 10 edges
+7. `Carrosséis @dann.tech: regras do projeto` - 10 edges
+8. `tratar_comentario()` - 10 edges
+9. `publicar()` - 10 edges
+10. `chamar()` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `5. Bot de DM (`dm-bot/api/webhook.py`)` --references--> `tratar_dm()`  [INFERRED]
@@ -188,12 +188,12 @@ Cohesion: 0.16
 Nodes (9): _data(), _decimal(), extenso(), normalizar(), c(), chips(), cta(), dt_cena() (+1 more)
 
 ### Community 36 - "reels_roteiro.py"
-Cohesion: 0.26
+Cohesion: 0.23
 Nodes (7): capturar(), gerar(), main(), preparar_cenas(), quadros(), renderizar(), tema()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `dann-tech-dm-bot`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 260 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 261 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
