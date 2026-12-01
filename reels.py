@@ -38,6 +38,8 @@ CANAL = "UCDdaJ7XIoqfCI-aYctIG4Qw"
 RSS = f"https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH{CANAL[2:]}"
 DESDE = "2026-11-01"  # só Shorts novos (com facecam) a partir daqui
 TAG = "reels"
+# config.json "reels_motion_pausado": true = não gera nem posta Reels animado (voz em ajuste)
+PAUSADO = json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("reels_motion_pausado", False)
 
 
 def ler() -> list:
@@ -113,6 +115,8 @@ def baixar():
 
 def pronto(r: dict, posts: dict, tem: set) -> bool:
     p = posts.get(r.get("entrega", ""), {})
+    if PAUSADO and r.get("fonte") == "motion":
+        return False
     return (r["status"] == "pendente" and video(r) in tem
             and bool(p.get("link_dm") or p.get("pdf_url")))
 
@@ -172,6 +176,9 @@ def legenda_motion(p: dict) -> str:
 
 def motion(limite: int = 2):
     """Gera até `limite` Reels animados dos carrosséis já postados (mais recente primeiro) e guarda na release."""
+    if PAUSADO:
+        print("Reels animado pausado (config.json: reels_motion_pausado).")
+        return
     reels, tem = ler(), assets()
     if not tem and gh("release", "view", TAG, check=False).returncode != 0:
         gh("release", "create", TAG, "--title", "Vídeos dos Reels", "--latest=false",

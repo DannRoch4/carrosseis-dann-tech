@@ -103,6 +103,7 @@
       "cor_destaque": "#38BDF8"
     }
   },
+  "reels_motion_pausado": true,
   "rotacao": [
     "grade-ciano",
     "terminal-verde",
