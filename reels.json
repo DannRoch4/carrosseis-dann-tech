@@ -151,7 +151,7 @@
   },
   {
     "id": "N001",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N001.mp4",
     "tema": "neon",
@@ -251,7 +251,9 @@
           "premio": "o link"
         }
       }
-    ]
+    ],
+    "media_id": "18156368056538557",
+    "postado_em": "2026-12-01T15:55:07+00:00"
   },
   {
     "id": "N002",
