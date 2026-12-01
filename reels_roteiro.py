@@ -157,8 +157,7 @@ function palco(c, t, p) {
     const q = Math.round(ease((t - 0.3) / 0.8) * KW.length);
     return `<div class="card cmt" ${tr}><div class="h">Comentários</div>
       <div class="in"><img src="${AV}">${esc(KW.slice(0, q))}<span class="car"></span></div>
-      ${p > 0.5 ? `<div class="dm" style="opacity:${ease((p - 0.5) / 0.1)}">Te mandei ${esc(v.premio || "o link")} no direct 📩</div>
-      <div class="seg" style="opacity:${ease((p - 0.6) / 0.1)}">só pra quem segue o perfil ✓</div>` : ""}</div>`;
+      ${p > 0.5 ? `<div class="dm" style="opacity:${ease((p - 0.5) / 0.1)}">Te mandei ${esc(v.premio || "o link")} no direct 📩</div>` : ""}</div>`;
   }
   return "";
 }

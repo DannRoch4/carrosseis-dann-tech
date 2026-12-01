@@ -174,7 +174,7 @@ def legenda_motion(p: dict) -> str:
     pal = p["palavra_chave"]
     leg = p["legenda"].replace(f'Comenta "{pal}"', f'Comenta "{pal}" aqui', 1)
     if leg == p["legenda"]:
-        leg = leg + f'\n\nComenta "{pal}" aqui que eu te mando no direct (só pra quem segue).'
+        leg = leg + f'\n\nComenta "{pal}" aqui que eu te mando no direct.'
     return leg
 
 

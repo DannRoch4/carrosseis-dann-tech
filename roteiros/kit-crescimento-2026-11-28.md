@@ -140,7 +140,7 @@ O bot já responde a palavra-chave. A sua parte são os **outros** comentários:
 
 ### Respostas prontas (adaptar, não colar igual)
 - **Dúvida técnica:** "Boa pergunta! [resposta curta]. Qual o modelo do seu PC/celular? Te falo se vale pra ele."
-- **"Não recebi o PDF":** "Te mandei no direct! Se não apareceu, me segue e toca em **Me envie** lá na conversa. Só chega pra quem segue."
+- **"Não recebi o PDF":** "Te mandei no direct! Se não apareceu, me segue e toca em **Me envie** lá na conversa."
 - **"Já sabia":** "Então você tá na frente de 90% da galera 😄 Qual truque você usa que não tá aqui?"
 - **"Funcionou":** "Aí sim! Quanto melhorou aí? Conta pra galera."
 - **Crítica ou erro:** "Valeu pelo toque! [corrige ou explica]. Vou deixar isso mais claro no próximo."

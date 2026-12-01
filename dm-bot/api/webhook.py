@@ -152,7 +152,7 @@ _GOSTEI = ("FUNCIONOU", "DEU CERTO", "VALEU", "OBRIGADO", "OBRIGADA", "BRIGADO",
 _RESPOSTAS = {
     "nao_recebi": [
         "Te mandei no direct! Se não apareceu, me segue e toca em \"Me envie\" lá na conversa 📩",
-        "Já tá no seu direct! Só chega pra quem me segue: segue e toca em \"Me envie\" na conversa 😉",
+        "Já tá no seu direct! Abre a conversa e toca em \"Me envie\" 😉",
     ],
     "marcou": [
         "Manda pra ele comentar a palavra do post que eu mando o PDF pra ele também 😉",

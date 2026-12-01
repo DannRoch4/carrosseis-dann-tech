@@ -176,8 +176,7 @@ def cenas_do_post(p: dict):
         if c["tipo"] == "item":
             c["kw"] = palavra
     cenas.append({"tipo": "cta", "titulo": palavra, "print": {"tipo": "cta", "premio": premio},
-                  "fala": f"Comenta {palavra.lower()} aqui embaixo que eu te mando {premio} no direct. "
-                          f"Segue o perfil pra receber."})
+                  "fala": f"Comenta {palavra.lower()} aqui embaixo que eu te mando {premio} no direct."})
     return cenas, len(itens)
 
 

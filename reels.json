@@ -245,7 +245,7 @@
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta voz que eu te mando o link no direct. Só chega pra quem segue o perfil.",
+        "fala": "Comenta voz que eu te mando o link no direct.",
         "visual": {
           "tipo": "cta",
           "premio": "o link"
