@@ -891,7 +891,7 @@
   },
   {
     "id": "109",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "BOOST",
     "legenda": "PC lento ou FPS baixo? 5 configurações de fábrica que roubam desempenho e como achar todas de graça 👇\n\nComenta \"BOOST\" que eu te mando no direct o link do DT Boost, o meu programa pra Windows.\n\n• Memória RAM sem XMP ou EXPO\n• Pente único em single channel\n• Monitor de 144 Hz travado em 60 Hz\n• Cabo do monitor limitando a taxa\n• Resizable BAR desligado\n\nSalva pra não esquecer e compartilha com aquele amigo que montou o PC e nunca entrou na BIOS.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#pclento #fps #windows11 #pcgamer #otimizacao",
     "rodape": "Comenta ==\"BOOST\"== pra receber o DT Boost grátis.",
@@ -936,7 +936,28 @@
       "url": "https://dtboost.pages.dev/",
       "botao": "Baixar grátis",
       "texto": "Pronto, aqui está o DT Boost 👇\n\nSe aparecer \"O Windows protegeu o computador\", é porque o instalador ainda não tem assinatura digital paga. Toca em Mais informações > Executar assim mesmo."
-    }
+    },
+    "permalink": "https://www.instagram.com/p/DgZt1PzHSVQ/",
+    "media_id": "17969468666981113",
+    "postado_em": "2026-12-01T10:01:09+00:00",
+    "youtube": {
+      "texto": "Seu PC pode estar perdendo desempenho por configuração de fábrica.\n\nVem desligado e quase ninguém confere.\n\nOlha o que checar:\n\nQuer o link? Comenta \"BOOST\" no post do Instagram:\n👉 https://www.instagram.com/p/DgZt1PzHSVQ/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-09.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-yt-10.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/109.pdf"
   },
   {
     "id": "006",
