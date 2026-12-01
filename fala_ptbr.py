@@ -18,13 +18,13 @@ FEM = r"(horas?|vezes|semanas?|telas?|abas?|dicas?|pastas?|placas?|versões|port
 # siglas lidas letra a letra em pt-BR (deixar fora as que o modelo já fala bem, ex.: PC, USB)
 SIGLAS = {"GTA": "gê tê á", "KB": "cá bê", "SSD": "ésse ésse dê", "HD": "agá dê", "RTX": "érre tê xis",
           "GTX": "gê tê xis", "CPU": "cê pê u", "GPU": "gê pê u", "RAM": "rám", "FPS": "éfe pê ésse",
-          "BIOS": "báius", "DNS": "dê ene ésse", "VPN": "vê pê ene", "IA": "i á", "PS5": "PS cinco",
+          "BIOS": "bíus", "DNS": "dê ene ésse", "VPN": "vê pê ene", "IA": "i á", "PS5": "PS cinco",
           "PS4": "PS quatro", "Xbox": "équis box", "4K": "quatro cá", "8K": "oito cá", "5G": "cinco gê",
           "4G": "quatro gê", "Wi-Fi": "uái fái", "WiFi": "uái fái", "NVMe": "ene vê eme é", "HDMI": "agá dê eme i",
           "NVIDIA": "Êne vídia", "Nvidia": "Êne vídia", "XMP": "xis eme pê", "AMD": "a eme dê", "PDF": "pê dê éfe",
           "n8n": "ene oito ene", "VRAM": "vê rám", "GOG": "gê ó gê"}
 # palavras em inglês do jeito que se fala no Brasil (sem diferenciar maiúscula); a legenda mantém a grafia original
-TERMOS = {"bios": "báius", "expo": "ékspo", "scrcpy": "scrin cópi", "github": "guíti rábi", "localsend": "lôucau sénd",
+TERMOS = {"bios": "bíus", "expo": "ékspo", "scrcpy": "iscrím... cópi", "github": "guíti rábi", "localsend": "lôucau sénd",
           "upscayl": "âpskêiu", "ollama": "olâma", "open webui": "ôupen uéb iú ái", "sunshine": "sânxaine",
           "moonlight": "múnlaiti", "quicklook": "cuíqui lúqui", "playnite": "plêi náiti", "rustdesk": "rãst désqui",
           "teamviewer": "tím viúer", "anydesk": "éni désqui", "immich": "ímiqui", "buzz": "bâz", "whisper": "uísper",
