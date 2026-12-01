@@ -807,7 +807,7 @@
   },
   {
     "id": "005",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "CHROME",
     "promessa": 16,
     "legenda": "Atalhos do Google Chrome: 16 truques de teclado pra navegar 2x mais rápido 👇\n\nComenta \"CHROME\" que eu te mando o PDF com os 16 no direct.\n\n• Reabrir aba fechada\n• Pular direto pra aba certa\n• Gerenciador de Tarefas do Chrome\n• Colar sem formatação\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com 50 abas abertas.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#googlechrome #atalhosdoteclado #produtividade #dicasdepc #chrome",
@@ -882,7 +882,12 @@
         "titulo": "16/ Espaço / Shift + Espaço",
         "texto": "Rola a página pra baixo e pra cima."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DgYpKfXEQFX/",
+    "media_id": "18170600410483936",
+    "postado_em": "2026-12-01T00:01:03+00:00",
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/005-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-11/005.pdf"
   },
   {
     "id": "109",
