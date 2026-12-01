@@ -961,7 +961,7 @@
   },
   {
     "id": "006",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "EXECUTAR",
     "promessa": 20,
     "legenda": "Comandos do Executar (Win + R): 20 atalhos escondidos do Windows que poucos conhecem 👇\n\nComenta \"EXECUTAR\" que eu te mando o PDF com os 20 no direct.\n\n• msconfig, devmgmt.msc e appwiz.cpl\n• %temp% e cleanmgr pra limpar o PC\n• dxdiag e msinfo32 pra ver o hardware\n\nSalva pra não esquecer e compartilha com aquele amigo que vive fuçando no PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows #windows11 #comandosdowindows #dicasdewindows #pc",
@@ -1052,7 +1052,28 @@
         "titulo": "20/ shell:startup",
         "texto": "Pasta de inicialização: o que está aqui abre junto com o Windows."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DgbGUvXj308/",
+    "media_id": "18119456170835869",
+    "postado_em": "2026-12-01T22:54:20+00:00",
+    "youtube": {
+      "texto": "O Win + R abre portas escondidas do Windows.\n\nCada comando vai direto na ferramenta, sem procurar em menu.\n\nAqui estão 8 dos 20:\n\nQuer o PDF completo? Comenta \"EXECUTAR\" no post do Instagram:\n👉 https://www.instagram.com/p/DgbGUvXj308/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-09.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-yt-10.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/006.pdf"
   },
   {
     "id": "007",
