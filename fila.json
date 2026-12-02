@@ -1176,7 +1176,7 @@
   },
   {
     "id": "008",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "GOOGLE",
     "promessa": 15,
     "legenda": "Truques de pesquisa no Google: 15 comandos pra achar qualquer coisa em segundos 👇\n\nComenta \"GOOGLE\" que eu te mando o PDF com os 15 no direct.\n\n• Frase exata com aspas\n• Buscar dentro de um site com site:\n• Achar PDF com filetype:\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca acha nada no Google.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#google #dicasdeinternet #pesquisagoogle #produtividade #tecnologia",
@@ -1248,7 +1248,27 @@
         "texto": "Clique em **Ferramentas** pra filtrar por data e idioma."
       }
     ],
-    "layout": "x"
+    "layout": "x",
+    "permalink": "https://www.instagram.com/p/DgcSsphkieK/",
+    "media_id": "18106953212033352",
+    "postado_em": "2026-12-02T10:01:42+00:00",
+    "youtube": {
+      "texto": "Você pesquisa no Google do jeito mais difícil.\n\nCom esses comandos o resultado certo aparece de primeira.\n\nAqui estão 7 dos 15:\n\nQuer o PDF completo? Comenta \"GOOGLE\" no post do Instagram:\n👉 https://www.instagram.com/p/DgcSsphkieK/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/008.pdf"
   },
   {
     "id": "009",
