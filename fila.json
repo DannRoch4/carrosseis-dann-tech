@@ -1077,7 +1077,7 @@
   },
   {
     "id": "007",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "POWERTOYS",
     "promessa": 16,
     "legenda": "PowerToys no Windows 11: 16 ferramentas grátis da Microsoft que turbinam o PC 👇\n\nComenta \"POWERTOYS\" que eu te mando o PDF com os 16 no direct.\n\n• PowerToys Run pra abrir tudo rápido\n• Copiar texto de imagem com Text Extractor\n• Janela sempre por cima e FancyZones\n\nSalva pra não esquecer e compartilha com aquele amigo que trabalha o dia todo no PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#powertoys #windows11 #produtividade #dicasdewindows #microsoft",
@@ -1152,7 +1152,27 @@
         "titulo": "16/ Mouse Without Borders",
         "texto": "Usa o mesmo mouse e teclado em vários PCs."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DgbODedEtqM/",
+    "media_id": "18117751820156830",
+    "postado_em": "2026-12-02T00:02:04+00:00",
+    "youtube": {
+      "texto": "Tem um app grátis da Microsoft que deixa o Windows muito mais útil.\n\nChama PowerToys e baixa na Microsoft Store.\n\nAqui estão 7 das 16 ferramentas:\n\nQuer o PDF completo? Comenta \"POWERTOYS\" no post do Instagram:\n👉 https://www.instagram.com/p/DgbODedEtqM/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/007.pdf"
   },
   {
     "id": "008",
