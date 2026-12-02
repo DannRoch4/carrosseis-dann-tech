@@ -470,7 +470,7 @@
   },
   {
     "id": "N004",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N004.mp4",
     "tema": "creme",
@@ -550,7 +550,9 @@
           "premio": "o link"
         }
       }
-    ]
+    ],
+    "media_id": "18033118595868897",
+    "postado_em": "2026-12-02T21:00:29+00:00"
   },
   {
     "id": "N005",
