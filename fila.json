@@ -1272,7 +1272,7 @@
   },
   {
     "id": "009",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "PRIVACIDADE",
     "promessa": 14,
     "legenda": "Privacidade no Windows 11: 14 configurações pra parar de entregar seus dados 👇\n\nComenta \"PRIVACIDADE\" que eu te mando o PDF com os 14 no direct.\n\n• ID de anúncio desligado\n• Dados de diagnóstico no mínimo\n• Câmera, microfone e localização sob controle\n\nSalva pra não esquecer e compartilha com aquele amigo que se preocupa com privacidade.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #privacidade #segurancadigital #dicasdewindows #windows",
@@ -1339,7 +1339,27 @@
         "titulo": "14/ Permissões dos apps",
         "texto": "Revise **Documentos**, **Imagens** e **Contatos** de vez em quando."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/Dgc08MMF1of/",
+    "media_id": "18139611139659117",
+    "postado_em": "2026-12-02T15:00:59+00:00",
+    "youtube": {
+      "texto": "O Windows 11 vem configurado pra coletar mais do que precisa.\n\nDá pra mudar isso em poucos minutos.\n\nAqui estão 7 das 14 configurações:\n\nQuer o PDF completo? Comenta \"PRIVACIDADE\" no post do Instagram:\n👉 https://www.instagram.com/p/Dgc08MMF1of/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/009.pdf"
   },
   {
     "id": "010",
