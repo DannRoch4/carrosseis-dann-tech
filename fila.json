@@ -1532,7 +1532,7 @@
   },
   {
     "id": "013",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "BATERIA",
     "promessa": 12,
     "legenda": "Bateria do celular Android acabando rápido? 12 ajustes que fazem durar o dia todo 👇\n\nComenta \"BATERIA\" que eu te mando o PDF com os 12 no direct.\n\n• Brilho adaptável e tela escura\n• Apps gastando bateria em segundo plano\n• Proteção de carga do Android\n• Taxa de atualização da tela\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com o celular no 10%.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #bateria #celular #dicasandroid",
@@ -1591,7 +1591,27 @@
         "titulo": "12/ Atualize o sistema",
         "texto": "Atualizações corrigem bugs de consumo. Veja em Configurações > Atualização de software."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DgfZ0S-jbLu/",
+    "media_id": "18206745226383371",
+    "postado_em": "2026-12-03T15:01:45+00:00",
+    "youtube": {
+      "texto": "A bateria do seu celular não está ruim.\n\nSão as configurações que estão drenando ela.\n\nAqui estão 7 dos 12 ajustes que resolvem:\n\nQuer o PDF completo? Comenta \"BATERIA\" no post do Instagram:\n👉 https://www.instagram.com/p/DgfZ0S-jbLu/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/013.pdf"
   },
   {
     "id": "014",
