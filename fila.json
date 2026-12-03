@@ -1363,7 +1363,7 @@
   },
   {
     "id": "010",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "INTERNET",
     "promessa": 15,
     "legenda": "Comandos do CMD pra consertar a internet: 15 comandos que resolvem sem chamar técnico 👇\n\nComenta \"INTERNET\" que eu te mando o PDF com os 15 no direct.\n\n• ipconfig /flushdns pra site que não abre\n• netsh winsock reset\n• ping e tracert pra achar o problema\n\nSalva pra não esquecer e compartilha com aquele amigo que vive sem internet.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#cmd #internetlenta #windows #dicasdewindows #redes",
@@ -1435,7 +1435,27 @@
         "texto": "**Configurações > Rede e Internet > Configurações de rede avançadas > Redefinição de rede**."
       }
     ],
-    "layout": "terminal-verde"
+    "layout": "terminal-verde",
+    "permalink": "https://www.instagram.com/p/Dgdy1yMmnB-/",
+    "media_id": "18112718480106203",
+    "postado_em": "2026-12-03T00:01:54+00:00",
+    "youtube": {
+      "texto": "Internet caiu ou site não abre?\n\nAntes de chamar técnico, abre o CMD como administrador.\n\nAqui estão 7 dos 15 comandos:\n\nQuer o PDF completo? Comenta \"INTERNET\" no post do Instagram:\n👉 https://www.instagram.com/p/Dgdy1yMmnB-/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/010.pdf"
   },
   {
     "id": "011",
