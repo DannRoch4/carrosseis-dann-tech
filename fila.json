@@ -1459,7 +1459,7 @@
   },
   {
     "id": "011",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "PROMPTS",
     "promessa": 10,
     "legenda": "Prompts de IA pra resolver problema no PC: 10 comandos pro ChatGPT ou Claude virar seu técnico 👇\n\nComenta \"PROMPTS\" que eu te mando o PDF com os 10 no direct.\n\n• Diagnóstico de PC lento\n• Explicar erro e tela azul\n• Escolher upgrade e montar PC\n\nSalva pra não esquecer e compartilha com aquele amigo que sempre te chama pra arrumar o PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#inteligenciaartificial #chatgpt #claude #dicasdepc #tecnologia",
@@ -1510,7 +1510,25 @@
         "titulo": "10/ Comparar",
         "texto": "\"Compare [produto A] e [produto B] pra [uso]. Responda em tabela e diga qual compraria.\""
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/Dge3eiXoG75/",
+    "media_id": "18098636762690362",
+    "postado_em": "2026-12-03T10:01:42+00:00",
+    "youtube": {
+      "texto": "Seu técnico de PC agora é a IA.\n\nO segredo é saber o que perguntar.\n\nAqui estão 5 dos 10 prompts que eu uso:\n\nQuer o PDF completo? Comenta \"PROMPTS\" no post do Instagram:\n👉 https://www.instagram.com/p/Dge3eiXoG75/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-yt-07.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/011.pdf"
   },
   {
     "id": "013",
