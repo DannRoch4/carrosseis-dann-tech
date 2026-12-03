@@ -643,7 +643,7 @@
   },
   {
     "id": "N006",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N006.mp4",
     "tema": "verde",
@@ -724,7 +724,9 @@
           "premio": "o link"
         }
       }
-    ]
+    ],
+    "media_id": "17902118784405194",
+    "postado_em": "2026-12-03T21:00:42+00:00"
   },
   {
     "id": "N007",
