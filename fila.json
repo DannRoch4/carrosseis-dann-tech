@@ -1757,7 +1757,7 @@
   },
   {
     "id": "016",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "CHATGPT",
     "promessa": 12,
     "legenda": "Truques do ChatGPT que quase ninguém usa: 12 jeitos de ter respostas muito melhores 👇\n\nComenta \"CHATGPT\" que eu te mando o PDF com os 12 no direct.\n\n• Prompt com papel e contexto\n• Pedir perguntas antes da resposta\n• Formato em tabela e passo a passo\n• Revisar e melhorar texto\n\nSalva pra não esquecer e compartilha com aquele amigo que acha que o ChatGPT só responde besteira.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#chatgpt #inteligenciaartificial #ia #produtividade",
@@ -1816,7 +1816,27 @@
         "titulo": "12/ Salve prompts bons",
         "texto": "Guarde os prompts que deram certo num bloco de notas e reutilize."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/Dgh-qM0CZWY/",
+    "media_id": "18182172058432106",
+    "postado_em": "2026-12-04T15:02:17+00:00",
+    "youtube": {
+      "texto": "Você usa o ChatGPT como se fosse o Google.\n\nPor isso a resposta vem genérica.\n\nAqui estão 7 dos 12 truques que mudam tudo:\n\nQuer o PDF completo? Comenta \"CHATGPT\" no post do Instagram:\n👉 https://www.instagram.com/p/Dgh-qM0CZWY/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/016.pdf"
   },
   {
     "id": "017",
