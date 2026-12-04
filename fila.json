@@ -1615,7 +1615,7 @@
   },
   {
     "id": "014",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "CONTADOR",
     "legenda": "Contador de FPS da NVIDIA: veja FPS, temperatura e uso da placa em qualquer jogo com 1 atalho 👇\n\nComenta \"CONTADOR\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Atalho Alt+R no app NVIDIA\n• FPS e uso da GPU em tempo real\n• Descobrir gargalo no PC gamer\n\nSalva pra não esquecer e compartilha com aquele amigo que diz que o PC dele roda tudo no ultra.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#nvidia #fps #pcgamer #geforce",
     "rodape": "Comenta ==\"CONTADOR\"== pra receber o vídeo no direct.",
@@ -1652,7 +1652,25 @@
           "botao": "Assistir vídeo"
         }
       ]
-    }
+    },
+    "permalink": "https://www.instagram.com/p/DggXlSHFNL_/",
+    "media_id": "17995544099860609",
+    "postado_em": "2026-12-04T00:01:30+00:00",
+    "youtube": {
+      "texto": "Você joga sem saber quantos FPS está rodando.\n\nA NVIDIA tem um contador escondido que abre com um atalho.\n\nOlha o que ele faz:\n\nQuer o link? Comenta \"CONTADOR\" no post do Instagram:\n👉 https://www.instagram.com/p/DggXlSHFNL_/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-yt-07.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/014.pdf"
   },
   {
     "id": "015",
