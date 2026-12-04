@@ -1674,7 +1674,7 @@
   },
   {
     "id": "015",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "LIMPEZA",
     "promessa": 12,
     "legenda": "Liberar espaço no Windows 11: 12 jeitos de recuperar gigas sem apagar nada importante 👇\n\nComenta \"LIMPEZA\" que eu te mando o PDF com os 12 no direct.\n\n• Sensor de Armazenamento\n• Limpeza de arquivos temporários\n• Pasta Downloads e Lixeira\n• Apps grandes esquecidos\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com o disco C: no vermelho.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #pclento #dicasdepc #windows",
@@ -1733,7 +1733,27 @@
         "titulo": "12/ Mova pra outro disco",
         "texto": "Em Armazenamento > Onde o novo conteúdo é salvo, escolha outro disco pra apps, músicas e vídeos."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DghcSYTkdNV/",
+    "media_id": "18139073332738988",
+    "postado_em": "2026-12-04T10:01:54+00:00",
+    "youtube": {
+      "texto": "Seu disco C: está cheio e você nem sabe do quê.\n\nO Windows guarda lixo que dá pra apagar com segurança.\n\nAqui estão 7 dos 12 jeitos:\n\nQuer o PDF completo? Comenta \"LIMPEZA\" no post do Instagram:\n👉 https://www.instagram.com/p/DghcSYTkdNV/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/015.pdf"
   },
   {
     "id": "016",
