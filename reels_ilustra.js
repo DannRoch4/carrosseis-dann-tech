@@ -87,5 +87,42 @@ function ilustra(v, t, p, c) {
     const col = (nome, val, alerta) => `<div class="col"><div class="tubo"><i style="height:${val}%;background:${alerta ? "#ef4444" : "var(--cor)"}"></i></div><b>${val}%</b><span>${nome}</span></div>`;
     return `<div class="garg" style="opacity:${k}">${col("Processador", cpu, v.cpu >= 95)}${col("Placa de vídeo", gpu, false)}</div>`;
   }
+  if (v.tipo === "whatsapp") {
+    // conversa animada: sua mensagem pula, a IA aparece "digitando…" e responde em balão
+    const ms = v.msgs || [], passo = (c.dur * 0.85) / Math.max(1, ms.length);
+    let html = "", dig = false;
+    ms.forEach(([quem, txt], i) => {
+      const t0 = i * passo + (quem === "ia" ? 0.6 : 0), kb = back((t - t0) / 0.35);
+      if (quem === "ia" && t >= i * passo && t < t0) dig = true;
+      if (t < t0) return;
+      const eu = quem !== "ia";
+      html += `<div style="align-self:${eu ? "flex-end" : "flex-start"};max-width:78%;background:${eu ? "#d9fdd3" : "#fff"};color:#111b21;
+        border-radius:${eu ? "26px 26px 6px 26px" : "26px 26px 26px 6px"};padding:18px 26px;font-size:38px;font-weight:600;line-height:1.25;
+        box-shadow:0 6px 16px #0002;transform:scale(${Math.min(1.05, kb)});transform-origin:${eu ? "100% 100%" : "0 100%"};opacity:${Math.min(1, kb * 2)}">${esc(txt)}
+        <span style="font-size:22px;color:#667781;margin-left:12px">${eu ? "✓✓" : ""}</span></div>`;
+    });
+    if (dig) html += `<div style="align-self:flex-start;background:#fff;border-radius:26px;padding:22px 30px;display:flex;gap:10px">${[0, 1, 2].map(n =>
+      `<i style="width:16px;height:16px;border-radius:50%;background:#8696a0;transform:translateY(${-8 * Math.max(0, Math.sin(G * 9 - n * 0.9))}px)"></i>`).join("")}</div>`;
+    return `<div class="card" style="padding:0;background:#efeae2;border-color:#25d366;transform:translateY(${(1 - back(t / 0.45)) * 200}px)">
+      <div style="background:#008069;color:#fff;display:flex;align-items:center;gap:20px;padding:20px 30px">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#0866ff,#a855f7)"></div>
+        <div><div style="font-size:38px;font-weight:800">${esc(v.nome || "Muse")}</div><div style="font-size:26px;opacity:.85">${dig ? "digitando…" : "online"}</div></div></div>
+      <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:24px;height:calc(100% - 104px)">${html}</div></div>`;
+  }
+  if (v.tipo === "precos") {
+    // comparador: lojas entram, preço sobe contando, o mais barato acende com selo
+    const ls = v.lojas || [], passo = (c.dur * 0.5) / Math.max(1, ls.length), min = Math.min(...ls.map(l => l[1]));
+    const fim = ls.length * passo + 0.4, kf = back((t - fim) / 0.4);
+    const brl = x => "R$ " + x.toFixed(2).replace(".", ",");
+    return `<div class="ilu" style="justify-content:flex-start;gap:20px">
+      <div style="font-size:40px;font-weight:800;opacity:.8">🔎 ${esc(v.produto || "")}</div>${ls.map(([nome, preco], i) => {
+        const k = back((t - i * passo) / 0.4), kc = ease((t - i * passo - 0.15) / 0.7), on = t >= fim && preco === min;
+        return `<div style="display:flex;align-items:center;justify-content:space-between;padding:26px 36px;border-radius:26px;background:var(--card);
+          border:4px solid ${on ? "var(--cor)" : "var(--borda)"};box-shadow:${on ? "0 0 40px var(--glow)" : "0 10px 30px #0003"};position:relative;
+          transform:translateX(${(1 - k) * 900}px) scale(${on ? 1 + 0.04 * kf : 1});opacity:${on || t < fim ? 1 : 0.55}">
+          <b style="font-size:46px">${esc(nome)}</b><b style="font-size:58px;font-family:'JetBrains Mono',monospace;color:${on ? "var(--cor)" : "inherit"}">${brl(preco * kc)}</b>
+          ${on ? `<span style="position:absolute;top:-26px;right:30px;background:var(--cor);color:var(--tx);font-size:28px;font-weight:900;padding:8px 20px;border-radius:20px;transform:scale(${Math.min(1.1, kf)})">MAIS BARATO</span>` : ""}</div>`;
+      }).join("")}${v.nota ? `<div style="font-size:26px;opacity:.6;text-align:right">${esc(v.nota)}</div>` : ""}</div>`;
+  }
   return null;
 }

@@ -2,6 +2,7 @@
 
 Uso: python reels_roteiro.py <id>        (item do reels.json com "fonte": "roteiro")
      python reels_roteiro.py <id> --quadros   (só tira 1 quadro por cena pra conferir o visual, sem voz)
+     python reels_roteiro.py <id> --previa    (vídeo mudo, 3,5 s por cena, pra conferir o movimento)
 
 Cada cena do item ("cenas"):
   {"titulo": "texto grande na tela, ==destaque==", "fala": "o que a voz fala", "visual": {...}}
@@ -17,6 +18,8 @@ Visuais ("visual.tipo"):
   Ilustrações (reels_ilustra.js): ram {pentes 0|1|2, rotulo, de, para} · bios {linhas [[rótulo, antes, depois]], destaque, aba}
   · gerenciador {aba, total, campos [[rótulo, valor]], destaque} · gpu {uso, temp} · fps {media, low, picos}
   · dispositivos {rotulos [a, b], sentido "pc>cel"|"cel>pc", espelho} · ssd {saude} · gargalo {cpu, gpu}
+  · whatsapp {nome, msgs [["eu"|"ia", texto]]} · precos {produto, lojas [[nome, preço]], nota}
+  foto aceita "foco": [x, y, largura, altura] (0-1) pra dar zoom e destacar um trecho do print.
 Tema (rodízio pelo id se faltar): neon, rosa, creme, verde.
 Vídeo: saida/<id>/reels.mp4. A voz e o render reaproveitam o reels_motion.py.
 """
@@ -122,16 +125,35 @@ body.creme #tit .hl{font-family:'Instrument Serif',serif;font-style:italic;font-
 .garg .col{display:flex;flex-direction:column;align-items:center;gap:14px}
 .garg .tubo{width:170px;height:400px;border-radius:24px;border:4px solid var(--borda);display:flex;align-items:flex-end;overflow:hidden;background:var(--card)}
 .garg .tubo i{display:block;width:100%}.garg b{font-size:70px;font-family:'JetBrains Mono',monospace}.garg span{font-size:36px;font-weight:800}
+#vivo{position:absolute;inset:0;overflow:hidden}
+#vivo .bl{position:absolute;width:900px;height:900px;border-radius:50%;filter:blur(150px);opacity:.5;background:var(--cor)}
+#vivo .bl.b2{background:#a855f7;opacity:.3}
+body.creme #vivo .bl{opacity:.16}
+#chao{position:absolute;left:-50%;right:-50%;bottom:-260px;height:1000px;transform:perspective(600px) rotateX(64deg);transform-origin:50% 100%;
+ background-image:linear-gradient(var(--cor) 2px,transparent 2px),linear-gradient(90deg,var(--cor) 2px,transparent 2px);background-size:120px 120px;opacity:.14;
+ -webkit-mask-image:linear-gradient(transparent,#000 75%)}
+#vivo .pt{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cor);box-shadow:0 0 20px var(--cor)}
+#cena{position:absolute;inset:0;transform-origin:50% 45%}
+#palco{perspective:1700px}
+#cam{position:absolute;inset:0;transform-style:preserve-3d}
+#anel{position:absolute;left:50%;top:1100px;border-radius:50%;border:8px solid var(--cor);transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+#wipe{position:absolute;top:-20%;bottom:-20%;left:0;width:140%;background:var(--cor);display:none;z-index:8}
+#flash{overflow:hidden}
+.card::after{content:"";position:absolute;inset:-50%;background:linear-gradient(105deg,transparent 44%,#ffffff26 50%,transparent 56%);transform:translateX(var(--sh,-100%));pointer-events:none}
+#tit .hl{position:relative}
+#tit .hl::after{content:"";position:absolute;left:-8px;bottom:.08em;height:.42em;width:var(--u,0%);background:var(--cor);opacity:.35;border-radius:8px;z-index:-1}
+#leg span{transition:none}#leg .on{transform:scale(1.14) rotate(-2deg);box-shadow:0 10px 30px var(--glow)}
+.cont svg{position:absolute}
 </style>
-<body><div id="fundo"></div><div id="barra"><i></i></div>
+<body><div id="fundo"></div><div id="vivo"></div><div id="barra"><i></i></div>
 <div id="marca"><img id="av"><span>@dann.tech</span></div><div id="kw"></div>
-<div id="tit"></div><div id="palco"></div><div id="leg"></div><div id="flash"></div>
+<div id="anel"></div><div id="cena"><div id="tit"></div><div id="palco"></div></div><div id="leg"></div><div id="flash"></div><div id="wipe"></div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
 const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 const back = x => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-let AV = "", KW = "";
+let AV = "", KW = "", G = 0;
 function preparar(d) { AV = d.avatar; KW = d.kw; document.body.className = d.tema; $("av").src = AV; }
 function milhar(n) { return Math.round(n).toLocaleString("pt-BR"); }
 function titulo(c, t) {
@@ -145,7 +167,8 @@ function titulo(c, t) {
   const n = partes.length, vel = Math.max(0.12, Math.min(0.28, (c.dur * 0.45) / n));
   return partes.map(([w, h], i) => {
     const k = ease((t - i * vel) / 0.18);
-    return `<span class="${h ? "hl" : ""}" style="opacity:${k};transform:translateY(${(1 - k) * 40}px) scale(${0.9 + 0.1 * k})">${esc(w)}</span>`;
+    const u = h ? `--u:${(ease((t - i * vel - 0.15) / 0.35) * 100 + 12) * (t - i * vel > 0.15 ? 1 : 0)}%;` : "";
+    return `<span class="${h ? "hl" : ""}" style="${u}opacity:${k};transform:translateY(${(1 - k) * 40}px) scale(${0.9 + 0.1 * k})">${esc(w)}</span>`;
   }).join("");
 }
 function legenda(c, t) {
@@ -169,15 +192,20 @@ function palco(c, t, p) {
     const n = v.itens.length, passo = (c.dur * 0.8) / n;
     return `<div class="chips">${v.itens.map((x, i) => { const k = back((t - i * passo) / 0.35);
       const on = t >= i * passo && t < (i + 1) * passo;
-      return `<span class="pill ${on ? "on" : ""}" style="opacity:${Math.min(1, k)};transform:scale(${0.6 + 0.4 * k})">${esc(x)}</span>`; }).join("")}</div>`;
+      return `<span class="pill ${on ? "on" : ""}" style="opacity:${Math.min(1, k)};transform:translateY(${14 * Math.sin(G * 2.2 + i * 1.7)}px) scale(${(0.6 + 0.4 * k) * (on ? 1.08 : 1)})">${esc(x)}</span>`; }).join("")}</div>`;
   }
   if (v.tipo === "contador") {
-    return `<div class="cont" ${tr}><div class="v">${milhar(v.valor * ease((t - 0.2) / (c.dur * 0.6)))}</div><div class="r">${esc(v.rotulo)}</div></div>`;
+    const kk = ease((t - 0.2) / (c.dur * 0.6));
+    return `<div class="cont" ${tr}><div style="position:relative;width:480px;height:480px;display:flex;align-items:center;justify-content:center">
+      <svg width="480" height="480" viewBox="0 0 480 480"><circle cx="240" cy="240" r="220" fill="none" stroke="var(--borda)" stroke-width="18"/>
+      <circle cx="240" cy="240" r="220" fill="none" stroke="var(--cor)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${1382 * kk} 1382" transform="rotate(-90 240 240)" style="filter:drop-shadow(0 0 18px var(--cor))"/></svg>
+      <div class="v" style="font-size:${String(milhar(v.valor)).length > 4 ? 150 : 230}px">${milhar(v.valor * kk)}</div></div><div class="r">${esc(v.rotulo)}</div></div>`;
   }
   if (v.tipo === "passos") {
     const n = v.itens.length, passo = (c.dur * 0.85) / n;
     return `<div class="card" ${tr}>${v.itens.map((x, i) => { const k = ease((t - i * passo) / 0.3);
-      return `<div class="passo ${t >= i * passo ? "on" : ""}" style="opacity:${0.25 + 0.75 * k}"><b>${i + 1}</b>${esc(x)}</div>`; }).join("")}</div>`;
+      const pu = 1 + 0.12 * Math.max(0, 1 - Math.abs(t - i * passo - 0.15) / 0.15);
+      return `<div class="passo ${t >= i * passo ? "on" : ""}" style="opacity:${0.25 + 0.75 * k};transform:translateX(${(1 - k) * 60}px)"><b style="transform:scale(${pu})">${t >= (i + 1) * passo ? "✓" : i + 1}</b>${esc(x)}</div>`; }).join("")}</div>`;
   }
   if (v.tipo === "terminal") {
     const tudo = v.linhas.join("\\n"), q = Math.round(ease((t - 0.3) / (c.dur * 0.6)) * tudo.length);
@@ -185,7 +213,13 @@ function palco(c, t, p) {
     return `<div class="card term" ${tr}><div class="bar"><i></i><i></i><i></i></div>${txt}<span class="car"></span></div>`;
   }
   if (v.tipo === "foto") {
-    return `<div class="card foto" ${tr}><img src="${v.src}" style="transform:scale(${1 + 0.08 * p})"></div>`;
+    // print real: zoom lento até o "foco" [x, y, largura, altura] (0-1) e caixa de destaque piscando nele
+    const f = v.foco, kz = ease((t - 0.4) / (c.dur * 0.5)), z = f ? 1 + (Math.min(1.7, 0.92 / Math.max(f[2], f[3])) - 1) * kz + 0.03 * p : 1 + 0.08 * p;
+    const org = f ? `${(f[0] + f[2] / 2) * 100}% ${(f[1] + f[3] / 2) * 100}%` : "50% 0";
+    const caixa = f && t > 0.4 + c.dur * 0.3 ? `<div style="position:absolute;left:${f[0] * 100}%;top:${f[1] * 100}%;width:${f[2] * 100}%;height:${f[3] * 100}%;
+      border:8px solid var(--cor);border-radius:18px;box-shadow:0 0 0 2000px #0007,0 0 40px var(--cor);opacity:${0.75 + 0.25 * Math.sin(G * 8)}"></div>` : "";
+    return `<div class="card foto" ${tr}><div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:24px">
+      <div style="position:absolute;inset:0;transform:scale(${z});transform-origin:${org}"><img src="${v.src}" style="object-position:top">${caixa}</div></div></div>`;
   }
   if (v.tipo === "cta") {
     const q = Math.round(ease((t - 0.3) / 0.8) * KW.length);
@@ -195,17 +229,47 @@ function palco(c, t, p) {
   }
   return "";
 }
-function quadro(c, i, t, tot) {
+function vivo(g) {
+  // fundo vivo: 2 luzes passeando, grade em perspectiva correndo e partículas subindo
+  const bl = [[0.11, 0.17, 0, ""], [0.08, 0.13, 2.1, "b2"]].map(([a, b, o, k]) =>
+    `<div class="bl ${k}" style="left:${90 + 380 * Math.sin(g * a * 6.28 + o) - 450 + 450}px;top:${250 + 520 * Math.cos(g * b * 6.28 + o)}px"></div>`).join("");
+  let pts = "";
+  for (let n = 0; n < 28; n++) {
+    const r = ((n * 9301 + 49297) % 233280) / 233280, r2 = ((n * 7919) % 1000) / 1000;
+    const y = 1960 - ((g * (50 + r * 110) + r2 * 2000) % 2040), x = 30 + r * 1020 + 30 * Math.sin(g * 0.9 + n);
+    pts += `<div class="pt" style="left:${x}px;top:${y}px;opacity:${0.15 + 0.55 * r2};transform:scale(${0.4 + r})"></div>`;
+  }
+  return bl + `<div id="chao" style="background-position:0 ${g * 110}px"></div>` + pts;
+}
+function camada(c, i, t, p, g) {
+  // transição de entrada (zoom, lateral ou de baixo, com desfoque) + empurrão lento da câmera
+  const TR = 0.42, k = ease(t / TR), tipo = i % 3, entra = i > 0 && t < TR;
+  const tf = !entra ? "" : tipo === 0 ? `scale(${1.3 - 0.3 * k})` : tipo === 1 ? `translateX(${(1 - k) * 420}px) rotate(${(1 - k) * 4}deg)` : `translateY(${(1 - k) * 320}px)`;
+  const sacode = t < 0.3 ? `translate(${8 * Math.sin(t * 90) * (1 - t / 0.3)}px, ${6 * Math.cos(t * 70) * (1 - t / 0.3)}px)` : "";
+  $("cena").style.transform = `${tf} ${sacode} scale(${1 + 0.05 * p})`;
+  $("cena").style.filter = entra ? `blur(${(1 - k) * 16}px)` : "none";
+  const w = $("wipe");
+  if (i > 0 && tipo === 1 && t < 0.3) { w.style.display = "block"; w.style.transform = `skewX(-14deg) translateX(${-150 + 260 * ease(t / 0.3)}%)`; }
+  else w.style.display = "none";
+  const a = $("anel"), ka = t / 0.7;
+  if (ka < 1) { const s = 40 + 1300 * ease(ka); Object.assign(a.style, {width: s + "px", height: s + "px", opacity: 0.55 * (1 - ka)}); }
+  else a.style.opacity = 0;
+}
+function quadro(c, i, t, tot, g) {
+  G = g ?? t; $("vivo").innerHTML = vivo(G);
+  camada(c, i, t, Math.min(1, t / c.dur), G);
   const p = Math.min(1, t / c.dur), v = c.visual || {};
   $("barra").firstChild.style.width = (100 * tot) + "%";
   const fl = v.tipo === "flash";
   $("flash").style.display = fl ? "flex" : "none";
-  if (fl) { const k = back(t / 0.35); $("flash").innerHTML = `<div style="transform:scale(${0.7 + 0.3 * k})">${esc(c.titulo.replace(/==/g, ""))}</div>`; return; }
+  if (fl) { const k = back(t / 0.35); $("flash").innerHTML = `<div style="position:absolute;inset:-60%;background:repeating-conic-gradient(#0000 0 7deg,#ffffff1f 7deg 14deg);transform:rotate(${G * 22}deg)"></div>
+    <div style="position:relative;transform:scale(${(0.7 + 0.3 * k) * (1 + 0.04 * Math.sin(G * 5))})">${esc(c.titulo.replace(/==/g, ""))}</div>`; return; }
   $("kw").style.display = i > 0 && v.tipo !== "cta" ? "block" : "none";
   $("kw").textContent = `Comenta "${KW}" 👇`;
   $("tit").className = i === 0 ? "g" : "";
   $("tit").innerHTML = titulo(c, t);
-  $("palco").innerHTML = palco(c, t, p);
+  const rx = 5 * Math.cos(G * 0.55), ry = 7 * Math.sin(G * 0.7), sh = -100 + 220 * ease((t - 0.45) / 0.9);
+  $("palco").innerHTML = `<div id="cam" style="--sh:${sh}%;transform:rotateX(${rx}deg) rotateY(${ry}deg) translateY(${12 * Math.sin(G * 1.3)}px)">${palco(c, t, p)}</div>`;
   $("leg").innerHTML = legenda(c, t);
 }
 </script>"""
@@ -229,7 +293,7 @@ def renderizar(trechos: list, pasta: str, dados: dict, duracao: float):
                  "-vf", "scale=out_range=tv,format=yuv420p", *rm.ENCODER,
                  "-r", str(rm.FPS), str(Path(pasta) / f"c{i}.mp4")], stdin=subprocess.PIPE)
             for n in range(q0, q1):
-                pagina.evaluate("([c, i, t, tot]) => quadro(c, i, t, tot)", [c, i, n / rm.FPS - inicio, n / rm.FPS / duracao])
+                pagina.evaluate("([c, i, t, tot, g]) => quadro(c, i, t, tot, g)", [c, i, n / rm.FPS - inicio, n / rm.FPS / duracao, n / rm.FPS])
                 img = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 88, "optimizeForSpeed": True})
                 enc.stdin.write(base64.b64decode(img["data"]))
             enc.stdin.close()
@@ -250,6 +314,16 @@ def capturar(url: str, destino: Path) -> Path:
                           has_touch=True, color_scheme="dark", locale="pt-BR")
         pg.goto(url, wait_until="networkidle", timeout=60000)
         pg.wait_for_timeout(1500)
+        # tira banner de cookies, barra fixa e pop-up; rola até a manchete (h1)
+        pg.evaluate("""() => {
+          for (const e of document.querySelectorAll('body *')) {
+            const s = getComputedStyle(e);
+            if (s.position === 'fixed' || s.position === 'sticky' || e.getAttribute('role') === 'dialog') e.remove();
+          }
+          document.documentElement.style.overflow = document.body.style.overflow = 'auto';
+          const h = document.querySelector('h1'); if (h) window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 40);
+        }""")
+        pg.wait_for_timeout(600)
         pg.screenshot(path=str(destino))
         nav.close()
     return destino
@@ -286,7 +360,7 @@ def quadros(item: dict):
         for i, c in enumerate(cenas):
             c["dur"] = 4.0
             c["palavras"] = [(k * 0.3, w) for k, w in enumerate(c["fala"].split())]
-            pg.evaluate("([c, i, t, tot]) => quadro(c, i, t, tot)", [c, i, 2.6, (i + 0.6) / len(cenas)])
+            pg.evaluate("([c, i, t, tot, g]) => quadro(c, i, t, tot, g)", [c, i, 2.6, (i + 0.6) / len(cenas), i * 4 + 2.6])
             pg.screenshot(path=str(pasta / f"{i}.png"))
         nav.close()
     print("Quadros em", pasta)
@@ -335,6 +409,27 @@ def gerar(item: dict) -> Path:
     return destino
 
 
+def previa(item: dict):
+    """Vídeo mudo com 3,5 s por cena, pra conferir o movimento sem voz: saida/<id>/previa.mp4."""
+    cenas = preparar_cenas(item)
+    pasta = ROOT / "saida" / item["id"] / "previa"
+    pasta.mkdir(parents=True, exist_ok=True)
+    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": item["palavra_chave"], "tema": tema(item)}
+    trechos, ini = [], 0.0
+    for i, c in enumerate(cenas):
+        c["dur"] = 3.5
+        c["palavras"] = [(k * 0.3, w) for k, w in enumerate(c["fala"].split())]
+        q0 = round(ini * rm.FPS)
+        trechos.append((i, c, q0, round((ini + c["dur"]) * rm.FPS), ini))
+        ini += c["dur"]
+    renderizar(trechos, str(pasta), dados, ini)
+    lista = pasta / "lista.txt"
+    lista.write_text("".join(f"file 'c{i}.mp4'\n" for i in range(len(cenas))), encoding="utf-8")
+    saida = ROOT / "saida" / item["id"] / "previa.mp4"
+    subprocess.run([rm.FFMPEG, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(saida)], check=True)
+    print("Prévia em", saida)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -342,7 +437,12 @@ def main():
     item = next((r for r in reels if r["id"] == sys.argv[1]), None)
     if not item or item.get("fonte") != "roteiro":
         sys.exit(f"{sys.argv[1]} não é um Reels com roteiro próprio no reels.json")
-    quadros(item) if "--quadros" in sys.argv else gerar(item)
+    if "--quadros" in sys.argv:
+        quadros(item)
+    elif "--previa" in sys.argv:
+        previa(item)
+    else:
+        gerar(item)
 
 
 if __name__ == "__main__":

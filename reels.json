@@ -84,7 +84,7 @@
   },
   {
     "id": "R04",
-    "status": "rascunho",
+    "status": "pendente",
     "youtube_id": "e_PFZYc8qSY",
     "titulo": "Android Lento? Faça Isso e o Celular Fica Mais Rápido Sem Formatar",
     "palavra_chave": "CELULAR",
@@ -113,7 +113,7 @@
   },
   {
     "id": "R05",
-    "status": "rascunho",
+    "status": "pendente",
     "youtube_id": "d41wbHHFBz4",
     "titulo": "Atalho ~ no Windows 11: abra o AppData em 1 segundo pelo Executar",
     "palavra_chave": "EXECUTAR",
@@ -928,10 +928,17 @@
         "titulo": "A IA ==Muse== da Meta chegou",
         "fala": "A IA Muse, da Meta, chegou ao Brasil. E ela não só responde, ela faz a tarefa por você.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Chegou dia 3/12",
-            "Em português"
+          "tipo": "whatsapp",
+          "nome": "Muse",
+          "msgs": [
+            [
+              "eu",
+              "Oi, Muse! Você fala português?"
+            ],
+            [
+              "ia",
+              "Falo sim! Me passa uma tarefa que eu resolvo pra você."
+            ]
           ]
         }
       },
@@ -939,35 +946,46 @@
         "titulo": "Onde ==usar==",
         "fala": "Tem app pra Android e iPhone, tem o site, e dá pra conversar com ela pelo WhatsApp.",
         "visual": {
-          "tipo": "dispositivos",
-          "rotulos": [
-            "Muse",
-            "WhatsApp"
-          ],
-          "sentido": "pc>cel"
+          "tipo": "foto",
+          "url": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+          "foco": [
+            0.03,
+            0.17,
+            0.94,
+            0.48
+          ]
         }
       },
       {
         "titulo": "O que ela ==faz==",
         "fala": "Ela compara preço entre lojas, acompanha um pedido e até compra ingresso de cinema.",
         "visual": {
-          "tipo": "passos",
-          "itens": [
-            "Compara preços",
-            "Acompanha pedido",
-            "Compra ingresso"
-          ]
+          "tipo": "precos",
+          "produto": "Fone Bluetooth",
+          "lojas": [
+            [
+              "Loja A",
+              189.9
+            ],
+            [
+              "Loja B",
+              164.9
+            ],
+            [
+              "Loja C",
+              172.5
+            ]
+          ],
+          "nota": "preços ilustrativos"
         }
       },
       {
         "titulo": "==Grátis==? Quase tudo",
         "fala": "É grátis pra maioria das tarefas do dia a dia, e precisa ter dezoito anos ou mais.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Grátis no dia a dia",
-            "18+"
-          ]
+          "tipo": "contador",
+          "valor": 18,
+          "rotulo": "anos ou mais"
         }
       },
       {
