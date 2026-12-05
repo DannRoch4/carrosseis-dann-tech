@@ -1840,7 +1840,7 @@
   },
   {
     "id": "017",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "CELULAR",
     "legenda": "Android lento? 2 ajustes escondidos que deixam o celular mais rápido sem formatar 👇\n\nComenta \"CELULAR\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Modo desenvolvedor no Android\n• Escalas de animação em 0,5x\n• Celular travando sem app milagroso\n\nSalva pra não esquecer e compartilha com aquele amigo que reclama que o celular está travando.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#android #celularlento #dicasandroid #celular",
     "rodape": "Comenta ==\"CELULAR\"== pra receber o vídeo no direct.",
@@ -1881,7 +1881,25 @@
           "botao": "Versão curta"
         }
       ]
-    }
+    },
+    "permalink": "https://www.instagram.com/p/Dgi8YCjjRAP/",
+    "media_id": "18031409918699484",
+    "postado_em": "2026-12-05T00:01:31+00:00",
+    "youtube": {
+      "texto": "Seu Android está lento e você pensa em formatar.\n\nAntes disso, tem ajuste escondido que muda a sensação na hora.\n\nOlha o que ele faz:\n\nQuer o link? Comenta \"CELULAR\" no post do Instagram:\n👉 https://www.instagram.com/p/Dgi8YCjjRAP/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-yt-07.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/017.pdf"
   },
   {
     "id": "018",
