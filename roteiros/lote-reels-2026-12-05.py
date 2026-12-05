@@ -1,4 +1,5 @@
-"""Lote de Reels com roteiro próprio, 15 dias a partir da aprovação (N022 a N051, 2/dia). Grava no reels.json como rascunho.
+"""(Lote antigo: aqui o DT Boost ainda é cena falada. Do N052 em diante, DT Boost só na legenda ou card rápido sem fala; ver CLAUDE.md.)
+Lote de Reels com roteiro próprio, 15 dias a partir da aprovação (N022 a N051, 2/dia). Grava no reels.json como rascunho.
 Estratégia de 05/12/2026: assunto do momento misturado com desempenho de PC, em séries (Parte 1/2/3), voz clonada.
 Fatos conferidos em 05/12/2026:
 - Muse no Brasil: about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil (03/12) + Exame/Forbes.

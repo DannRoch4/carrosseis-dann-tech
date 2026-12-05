@@ -16,6 +16,7 @@ Voz: skill `dna-dann-tech`. Duração padrão 30s (máx. 60s). Formato que já p
 | tempo | fala | cena (gravação de tela / rosto / B-roll) | texto na tela |
 
 Depois da tabela:
+- **DT Boost** (05/12/2026): nunca na fala do vídeo. Tema de PC/Windows/gamer: no máximo 1 card rápido sem narração; a venda vai na legenda (1 linha + https://dtboost.pages.dev/, antes das hashtags) e no 2º botão do `link_dm`.
 - **Legenda** no padrão SEO do CLAUDE.md seção 4 (1ª linha com termo de busca, CTA, resumo, salvar+compartilhar, canal, 3–5 hashtags).
 - **Capa**: frase de até 5 palavras.
 - **Áudio**: sugerir "áudio original + música baixa"; não inventar nome de áudio em alta.
