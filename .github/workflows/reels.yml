@@ -2,7 +2,7 @@ name: Postar Reels
 
 on:
   schedule:
-    # 3 por dia, 09h, 15h e 18h de Brasília (1 Reels por carrossel). O cron do GitHub atrasa e pula disparos: tenta a cada
+    # 2 por dia, 18h e 21h de Brasília (Reels de roteiro com a voz clonada, motor do crescimento desde 05/12/2026). O cron do GitHub atrasa e pula disparos: tenta a cada
     # 15 min das 08h às 22h; horario.py decide e ignora o resto.
     - cron: "7,22,37,52 11-23,0-1 * * *"
   workflow_dispatch:
@@ -56,7 +56,7 @@ jobs:
         if: inputs.modo != 'testar'
         env:
           EVENTO: ${{ github.event_name == 'schedule' && 'schedule' || (inputs.modo == 'agendado' && 'schedule' || github.event_name) }}
-        run: python horario.py reels.json 9 15 18
+        run: python horario.py reels.json 18 21
 
       - name: Preparar vídeo animado (ffmpeg, voz e Chromium)
         if: steps.hora.outputs.go == 'true' && inputs.modo != 'agora'

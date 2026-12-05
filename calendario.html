@@ -39,8 +39,8 @@ a{color:var(--ag)}.cp{font:inherit;font-size:12px;padding:3px 8px;border:1px sol
 <main class="wrap" id="lista"><p>Carregando…</p></main>
 <script>
 const RAW = "https://raw.githubusercontent.com/DannRoch4/carrosseis-dann-tech/main/";
-const SLOTS = [10, 15, 24]; // UTC: 07h, 12h, 21h (Brasília, UTC-3)
-const SLOTS_R = [12, 18, 21]; // UTC: Reels 09h, 15h e 18h (Brasília)
+const SLOTS = [15]; // UTC: 12h (Brasília, UTC-3), 1 carrossel por dia
+const SLOTS_R = [21, 24]; // UTC: Reels 18h e 21h (Brasília)
 const fmtD = new Intl.DateTimeFormat("pt-BR", {timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "2-digit"});
 const fmtH = new Intl.DateTimeFormat("pt-BR", {timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit"});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));

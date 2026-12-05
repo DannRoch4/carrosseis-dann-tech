@@ -17,7 +17,7 @@ As datas são **metas de trabalho, não previsão**. A cada marco, o relatório 
 | **100k** | 30/04/2029 | ~210/dia | Referência | Perfil de referência em Windows/PC no Brasil |
 
 ## 0 → 5k (dez/2026 a abr/2027)
-- **Dez (122 → 700)**: 3 carrosséis/dia (fila de dezembro pronta, 103 pendentes), **1 Reels/dia** com o Short do canal, responder comentários na 1ª hora.
+- **Dez (122 → 700)**: ~~3 carrosséis/dia~~ → desde 05/12/2026 (127 seguidores, +5 em 7 dias, carrossel com 0 seguidor): **2 Reels de roteiro/dia (18h e 21h) com a voz clonada**, temas de desempenho de PC/Windows/NVIDIA em série; **1 carrossel/dia (12h)**; responder comentários na 1ª hora; medir seguidores por dia no relatório.
 - **Jan–fev (700 → 2.000)**: dobrar os 5 formatos que mais trouxeram seguidor; 1–2 Reels/dia; 2 collabs/mês com perfis do mesmo tamanho.
 - **Mar–abr (2.000 → 5.000)**: séries fixas ("Windows escondido", "FPS grátis", "Android que ninguém usa"), Reels em alta no nicho, sorteio com parceiro (vigiatech).
 - Formatos que já provaram audiência no canal: ZIP/RAR no Android (44 mil views), FPS NVIDIA Alt+R (31 mil), voz do Waze (16 mil), 100% da internet (7,5 mil). Padrão: **truque rápido + resultado imediato**.

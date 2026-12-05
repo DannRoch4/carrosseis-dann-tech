@@ -911,6 +911,155 @@
     "postado_em": "2026-12-04T21:00:32+00:00"
   },
   {
+    "id": "N020",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N020.mp4",
+    "tema": "neon",
+    "palavra_chave": "GARGALO",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO teste de gargalo é grátis no DT Boost."
+    },
+    "legenda": "Gargalo no PC gamer: como saber se o processador segura a placa de vídeo 👇\n\nComenta \"GARGALO\" que eu te mando o link no direct.\n\n1. Placa bem abaixo de 100% de uso no jogo: o processador pode estar segurando\n2. Processador no limite e placa folgada = gargalo de CPU\n3. O DT Boost testa o gargalo de graça\n\nSalva pra não esquecer e compartilha com aquele amigo que vai trocar a placa de vídeo.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#gargalo #pcgamer #placadevideo #fps #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Placa nova e ==FPS igual==?",
+        "fala": "Trocou a placa de vídeo e o FPS quase não mudou? Pode ser gargalo.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Placa nova",
+            "FPS igual"
+          ]
+        }
+      },
+      {
+        "titulo": "O que é ==gargalo==",
+        "fala": "Gargalo é quando uma peça segura a outra. A placa fica esperando o processador.",
+        "visual": {
+          "tipo": "gargalo",
+          "cpu": 100,
+          "gpu": 61
+        }
+      },
+      {
+        "titulo": "Como ==ver==",
+        "fala": "No jogo, se a placa fica bem abaixo de 100% de uso, o processador pode estar segurando.",
+        "visual": {
+          "tipo": "gpu",
+          "uso": 61
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== testa",
+        "fala": "O DT Boost, programa aqui do canal, testa o gargalo de graça e mede o desempenho antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Teste de gargalo",
+            "Benchmark",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta gargalo que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N014",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N014.mp4",
+    "tema": "verde",
+    "palavra_chave": "LAUDO",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nA saúde do PC é grátis; o laudo em PDF é do Pro."
+    },
+    "legenda": "Comprar PC usado sem cair em cilada: o que conferir antes de pagar 👇\n\nComenta \"LAUDO\" que eu te mando o link no direct.\n\n1. Saúde e vida útil do SSD\n2. Peças iguais às do anúncio\n3. Temperatura em uso\n4. O DT Boost gera laudo de PC usado em PDF\n\nSalva pra não esquecer e compartilha com aquele amigo que vai comprar PC usado no Marketplace.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#pcusado #pcgamer #dicasdepc #ssd #windows11",
+    "cenas": [
+      {
+        "titulo": "Vai comprar ==PC usado==?",
+        "fala": "Vai comprar PC usado? Confere isso antes de pagar.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "SSD",
+            "Peças",
+            "Temperatura"
+          ]
+        }
+      },
+      {
+        "titulo": "Confere o ==SSD==",
+        "fala": "Olha a saúde e quanto o SSD já foi usado. SSD gasto é dor de cabeça.",
+        "visual": {
+          "tipo": "ssd",
+          "saude": 92
+        }
+      },
+      {
+        "titulo": "As peças ==batem==?",
+        "fala": "Confere se processador, placa de vídeo e memória batem com o anúncio.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Processador",
+            "Placa de vídeo",
+            "Memória",
+            "Armazenamento"
+          ]
+        }
+      },
+      {
+        "titulo": "Testa ==esquentando==",
+        "fala": "Roda um jogo pesado por uns minutos e vê se a temperatura fica sob controle.",
+        "visual": {
+          "tipo": "gpu",
+          "temp": 72
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== faz o laudo",
+        "fala": "O DT Boost, programa aqui do canal, mostra a saúde do PC de graça e gera um laudo de PC usado em PDF.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Saúde do PC",
+            "Vida do SSD",
+            "Laudo em PDF"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta laudo que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
     "id": "N009",
     "status": "pendente",
     "fonte": "roteiro",
@@ -1292,87 +1441,6 @@
     ]
   },
   {
-    "id": "N014",
-    "status": "pendente",
-    "fonte": "roteiro",
-    "video": "roteiro-N014.mp4",
-    "tema": "verde",
-    "palavra_chave": "LAUDO",
-    "link_dm": {
-      "botoes": [
-        {
-          "url": "https://dtboost.pages.dev/",
-          "botao": "Baixar DT Boost"
-        }
-      ],
-      "texto": "Pronto, aqui está 👇\n\nA saúde do PC é grátis; o laudo em PDF é do Pro."
-    },
-    "legenda": "Comprar PC usado sem cair em cilada: o que conferir antes de pagar 👇\n\nComenta \"LAUDO\" que eu te mando o link no direct.\n\n1. Saúde e vida útil do SSD\n2. Peças iguais às do anúncio\n3. Temperatura em uso\n4. O DT Boost gera laudo de PC usado em PDF\n\nSalva pra não esquecer e compartilha com aquele amigo que vai comprar PC usado no Marketplace.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#pcusado #pcgamer #dicasdepc #ssd #windows11",
-    "cenas": [
-      {
-        "titulo": "Vai comprar ==PC usado==?",
-        "fala": "Vai comprar PC usado? Confere isso antes de pagar.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "SSD",
-            "Peças",
-            "Temperatura"
-          ]
-        }
-      },
-      {
-        "titulo": "Confere o ==SSD==",
-        "fala": "Olha a saúde e quanto o SSD já foi usado. SSD gasto é dor de cabeça.",
-        "visual": {
-          "tipo": "ssd",
-          "saude": 92
-        }
-      },
-      {
-        "titulo": "As peças ==batem==?",
-        "fala": "Confere se processador, placa de vídeo e memória batem com o anúncio.",
-        "visual": {
-          "tipo": "passos",
-          "itens": [
-            "Processador",
-            "Placa de vídeo",
-            "Memória",
-            "Armazenamento"
-          ]
-        }
-      },
-      {
-        "titulo": "Testa ==esquentando==",
-        "fala": "Roda um jogo pesado por uns minutos e vê se a temperatura fica sob controle.",
-        "visual": {
-          "tipo": "gpu",
-          "temp": 72
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== faz o laudo",
-        "fala": "O DT Boost, programa aqui do canal, mostra a saúde do PC de graça e gera um laudo de PC usado em PDF.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Saúde do PC",
-            "Vida do SSD",
-            "Laudo em PDF"
-          ]
-        }
-      },
-      {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta laudo que eu te mando o link no direct.",
-        "visual": {
-          "tipo": "cta",
-          "premio": "o link"
-        }
-      }
-    ]
-  },
-  {
     "id": "N015",
     "status": "pendente",
     "fonte": "roteiro",
@@ -1725,74 +1793,6 @@
       {
         "titulo": "Quer o ==link==?",
         "fala": "Comenta n8n que eu te mando o link no direct.",
-        "visual": {
-          "tipo": "cta",
-          "premio": "o link"
-        }
-      }
-    ]
-  },
-  {
-    "id": "N020",
-    "status": "pendente",
-    "fonte": "roteiro",
-    "video": "roteiro-N020.mp4",
-    "tema": "neon",
-    "palavra_chave": "GARGALO",
-    "link_dm": {
-      "botoes": [
-        {
-          "url": "https://dtboost.pages.dev/",
-          "botao": "Baixar DT Boost"
-        }
-      ],
-      "texto": "Pronto, aqui está 👇\n\nO teste de gargalo é grátis no DT Boost."
-    },
-    "legenda": "Gargalo no PC gamer: como saber se o processador segura a placa de vídeo 👇\n\nComenta \"GARGALO\" que eu te mando o link no direct.\n\n1. Placa bem abaixo de 100% de uso no jogo: o processador pode estar segurando\n2. Processador no limite e placa folgada = gargalo de CPU\n3. O DT Boost testa o gargalo de graça\n\nSalva pra não esquecer e compartilha com aquele amigo que vai trocar a placa de vídeo.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#gargalo #pcgamer #placadevideo #fps #dicasdepc",
-    "cenas": [
-      {
-        "titulo": "Placa nova e ==FPS igual==?",
-        "fala": "Trocou a placa de vídeo e o FPS quase não mudou? Pode ser gargalo.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Placa nova",
-            "FPS igual"
-          ]
-        }
-      },
-      {
-        "titulo": "O que é ==gargalo==",
-        "fala": "Gargalo é quando uma peça segura a outra. A placa fica esperando o processador.",
-        "visual": {
-          "tipo": "gargalo",
-          "cpu": 100,
-          "gpu": 61
-        }
-      },
-      {
-        "titulo": "Como ==ver==",
-        "fala": "No jogo, se a placa fica bem abaixo de 100% de uso, o processador pode estar segurando.",
-        "visual": {
-          "tipo": "gpu",
-          "uso": 61
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== testa",
-        "fala": "O DT Boost, programa aqui do canal, testa o gargalo de graça e mede o desempenho antes e depois.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Teste de gargalo",
-            "Benchmark",
-            "Grátis"
-          ]
-        }
-      },
-      {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta gargalo que eu te mando o link no direct.",
         "visual": {
           "tipo": "cta",
           "premio": "o link"

@@ -28,13 +28,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Agendado: posta o horário (07h/12h/21h de Brasília) que ainda não foi postado,
+      # Agendado: posta o horário (12h de Brasília, 1 carrossel/dia desde 05/12/2026) que ainda não foi postado,
       # mesmo atrasado. Manual (workflow_dispatch modo=agora): posta na hora.
       - name: Decidir o horário
         id: hora
         env:
           EVENTO: ${{ github.event_name == 'schedule' && 'schedule' || (inputs.modo == 'agendado' && 'schedule' || github.event_name) }}
-        run: python horario.py fila.json 7 12 21
+        run: python horario.py fila.json 12
 
       - name: Instalar dependências
         if: steps.hora.outputs.go == 'true'

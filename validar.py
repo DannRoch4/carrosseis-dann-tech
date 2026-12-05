@@ -50,11 +50,11 @@ inicio = postados[0].replace(minute=7, second=0, microsecond=0)
 for i in range(14 * 96):
     agora = inicio + timedelta(minutes=15 * i)
     if random.random() < 0.8 or agora <= postados[-1]: continue
-    alvo = decidir(agora, postados, (7, 12, 21))
+    alvo = decidir(agora, postados, (12,))  # carrossel: 1/dia às 12h (desde 05/12/2026)
     if alvo: postados.append(max(alvo, agora) + timedelta(minutes=3))
 dia = inicio.replace(hour=0, minute=0)
 for d in range(1, 13):
-    for h, ate in ((7, 4), (12, 8), (21, 9)):
+    for h, ate in ((12, 23),):
         alvo = dia.replace(hour=h) + timedelta(days=d)
         n = sum(1 for t in postados if alvo - timedelta(minutes=30) <= t < alvo + timedelta(hours=ate))
         if n != 1: falhas.append(f"{alvo:%d/%m %Hh}: {n} posts")
