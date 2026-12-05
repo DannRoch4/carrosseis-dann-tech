@@ -192,8 +192,8 @@ def narrar_clone(cenas: list, pasta: Path):
                        env={**os.environ, "PYTHONUTF8": "1"})
     saida = pasta / "clone.json"
     if r.returncode or not saida.is_file():
-        print("Voz clonada falhou; usando edge-tts.")
-        return None
+        # Reels publicado só com a voz clonada (decisão de 05/12/2026): no PC, falha do clone para o render
+        sys.exit("Voz clonada falhou (VoiceStudio). Render cancelado; edge-tts só com --edge.")
     tempos = json.loads(saida.read_text(encoding="utf-8"))
     for c, t in zip(cenas, tempos):
         c["dur"], c["palavras"] = t["dur"], [tuple(p) for p in t["palavras"]]
