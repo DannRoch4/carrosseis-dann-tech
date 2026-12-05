@@ -911,6 +911,2507 @@
     "postado_em": "2026-12-04T21:00:32+00:00"
   },
   {
+    "id": "N022",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N022.mp4",
+    "tema": "creme",
+    "palavra_chave": "MUSE",
+    "link_dm": {
+      "url": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+      "botao": "Ver o anúncio",
+      "texto": "Pronto, aqui está 👇\n\nTem app pra Android e iPhone, site e dá pra conversar pelo WhatsApp. Precisa ter 18 anos ou mais."
+    },
+    "legenda": "Muse da Meta chegou ao Brasil: a IA que faz tarefas por você, até pelo WhatsApp 👇\n\nComenta \"MUSE\" que eu te mando o link no direct.\n\n1. Muse, agente de IA da Meta, chegou ao Brasil em 3 de dezembro\n2. Usa no app (Android e iPhone), no site ou pelo WhatsApp\n3. Compara preço, acompanha pedido e compra ingresso de cinema\n4. Grátis pra maioria das tarefas, 18 anos ou mais\n\nSalva pra não esquecer e compartilha com aquele amigo que vive comparando preço antes de comprar.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#muse #meta #inteligenciaartificial #whatsapp #iagratis",
+    "cenas": [
+      {
+        "titulo": "A IA ==Muse== da Meta chegou",
+        "fala": "A IA Muse, da Meta, chegou ao Brasil. E ela não só responde, ela faz a tarefa por você.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Chegou dia 3/12",
+            "Em português"
+          ]
+        }
+      },
+      {
+        "titulo": "Onde ==usar==",
+        "fala": "Tem app pra Android e iPhone, tem o site, e dá pra conversar com ela pelo WhatsApp.",
+        "visual": {
+          "tipo": "dispositivos",
+          "rotulos": [
+            "Muse",
+            "WhatsApp"
+          ],
+          "sentido": "pc>cel"
+        }
+      },
+      {
+        "titulo": "O que ela ==faz==",
+        "fala": "Ela compara preço entre lojas, acompanha um pedido e até compra ingresso de cinema.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Compara preços",
+            "Acompanha pedido",
+            "Compra ingresso"
+          ]
+        }
+      },
+      {
+        "titulo": "==Grátis==? Quase tudo",
+        "fala": "É grátis pra maioria das tarefas do dia a dia, e precisa ter dezoito anos ou mais.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Grátis no dia a dia",
+            "18+"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==1 de 4==",
+        "fala": "Na parte dois, eu mostro o que ela pode fazer sozinha e onde ela pede a sua aprovação.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta muse que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N023",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N023.mp4",
+    "tema": "verde",
+    "palavra_chave": "PCIE",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o PC está perdendo e mede antes e depois. Na parte 2 eu mostro como conferir o slot."
+    },
+    "legenda": "Placa de vídeo rodando pela metade: o slot errado na placa-mãe pode tirar desempenho 👇\n\nComenta \"PCIE\" que eu te mando o link no direct.\n\n1. Muita placa-mãe tem o 2º slot com só 4 linhas, não 16\n2. A placa de vídeo vai no slot mais perto do processador\n3. O DT Boost acha o desempenho que o PC está perdendo\n\nSalva pra não esquecer e compartilha com aquele amigo que montou o PC sozinho.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#placadevideo #pcgamer #fps #montarpc #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Sua ==placa de vídeo== pode estar pela metade",
+        "fala": "Sua placa de vídeo pode estar rodando pela metade, só por causa do slot.",
+        "visual": {
+          "tipo": "gpu",
+          "uso": 50
+        }
+      },
+      {
+        "titulo": "Slot ==igual==, velocidade não",
+        "fala": "Em muita placa-mãe, o segundo slot grande parece igual, mas só tem quatro linhas em vez de dezesseis.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Slot 1: x16",
+            "Slot 2: x4"
+          ]
+        }
+      },
+      {
+        "titulo": "O slot ==certo==",
+        "fala": "A placa de vídeo vai no slot de cima, o mais perto do processador. Confere no manual da placa-mãe.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Abre o manual",
+            "Acha o slot x16",
+            "Coloca a placa nele"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==1 de 3==",
+        "fala": "Na parte dois, eu mostro como conferir isso em dez segundos, sem abrir o PC.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "O DT Boost, programa aqui do canal, acha o desempenho que o PC está perdendo e mede o antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta pcie que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N024",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N024.mp4",
+    "tema": "neon",
+    "palavra_chave": "TAREFAS",
+    "link_dm": {
+      "url": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+      "botao": "Ver o anúncio",
+      "texto": "Pronto, aqui está 👇\n\nA lista de parceiros fica nas configurações do app Muse."
+    },
+    "legenda": "Muse da Meta: o que a IA faz sozinha e quando ela pede a sua aprovação antes de comprar 👇\n\nComenta \"TAREFAS\" que eu te mando o link no direct.\n\n1. Continua trabalhando com o app fechado\n2. Pede aprovação antes de comprar ou mandar e-mail\n3. Mais de 20 parceiros no Brasil, lista no app\n\nSalva pra não esquecer e compartilha com aquele amigo que tem medo de IA mexendo no cartão.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#muse #meta #inteligenciaartificial #agentedeia #tecnologia",
+    "cenas": [
+      {
+        "titulo": "A ==Muse== compra por você?",
+        "fala": "A Muse, da Meta, pode fazer compra por você? Pode, mas com uma trava.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Compra",
+            "Com trava"
+          ]
+        }
+      },
+      {
+        "titulo": "Ela pede ==aprovação==",
+        "fala": "Antes de qualquer ação sensível, tipo comprar ou mandar e-mail, ela pede a sua aprovação.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Você pede",
+            "Ela prepara",
+            "Você aprova",
+            "Ela faz"
+          ]
+        }
+      },
+      {
+        "titulo": "Trabalha com o ==app fechado==",
+        "fala": "Ela continua trabalhando com o app fechado e te chama quando precisa de você.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "App fechado",
+            "Ela te avisa"
+          ]
+        }
+      },
+      {
+        "titulo": "==20 parceiros== no Brasil",
+        "fala": "Ela chegou com mais de vinte parceiros, de compras, viagens e entretenimento. A lista fica no app.",
+        "visual": {
+          "tipo": "contador",
+          "valor": 20,
+          "rotulo": "parceiros no Brasil"
+        }
+      },
+      {
+        "titulo": "Parte ==2 de 4==",
+        "fala": "Na parte três, a IA da Meta que roda de graça no seu PC.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta tarefas que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N025",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N025.mp4",
+    "tema": "rosa",
+    "palavra_chave": "GPUZ",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://www.techpowerup.com/gpuz/",
+          "botao": "Baixar GPU-Z"
+        },
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nNo GPU-Z, olha o campo Bus Interface com o jogo aberto."
+    },
+    "legenda": "Como saber se a placa de vídeo está no slot certo: o GPU-Z mostra em 10 segundos 👇\n\nComenta \"GPUZ\" que eu te mando o link no direct.\n\n1. GPU-Z é grátis e não precisa instalar\n2. Campo Bus Interface: o certo é x16 @ x16\n3. Parado ele mostra menos: confere com o jogo aberto\n\nSalva pra não esquecer e compartilha com aquele amigo que acha que a placa de vídeo tá rendendo pouco.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#gpuz #placadevideo #pcgamer #nvidia #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Sua placa tá em ==x16==?",
+        "fala": "Quer saber se a sua placa de vídeo tá no slot certo? Dá pra ver em dez segundos.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "x16",
+            "ou x4?"
+          ]
+        }
+      },
+      {
+        "titulo": "Se chama ==GPU-Z==",
+        "fala": "Se chama... GPU-Z. É grátis e nem precisa instalar.",
+        "visual": {
+          "tipo": "foto",
+          "url": "https://www.techpowerup.com/gpuz/"
+        }
+      },
+      {
+        "titulo": "Olha o ==Bus Interface==",
+        "fala": "Olha o campo Bus Interface. O certo é aparecer x16 nos dois lados.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "Bus Interface",
+            "PCIe x16 4.0 @ x16 4.0",
+            "OK: rodando em x16"
+          ]
+        }
+      },
+      {
+        "titulo": "Parado mostra ==menos==",
+        "fala": "Com o PC parado ele pode mostrar menos, pra economizar energia. Confere com um jogo aberto.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Parado: economia",
+            "No jogo: real"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==2 de 3==",
+        "fala": "Na parte três, o erro do cabo do monitor que deixa a placa de vídeo parada.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "Se o PC ainda tiver lento, o DT Boost, programa aqui do canal, acha o desempenho perdido e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta gpuz que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N026",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N026.mp4",
+    "tema": "creme",
+    "palavra_chave": "VAZAMENTO",
+    "link_dm": {
+      "url": "https://haveibeenpwned.com/",
+      "botao": "Conferir meu e-mail",
+      "texto": "Pronto, aqui está 👇\n\nColoca o seu e-mail e vê se ele apareceu em algum vazamento conhecido."
+    },
+    "legenda": "Mercado Livre vazou dados? A empresa nega o boato que viralizou no X: o que se sabe 👇\n\nComenta \"VAZAMENTO\" que eu te mando o link no direct.\n\n1. Boato de vazamento no Mercado Livre circulou no X\n2. A empresa negou e chamou de informação falsa\n3. Golpista aproveita boato: cuidado com SMS e e-mail\n\nSalva pra não esquecer e compartilha com aquele amigo que compra tudo no Mercado Livre.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#mercadolivre #vazamentodedados #golpe #seguranca #tecnologia",
+    "cenas": [
+      {
+        "titulo": "==Mercado Livre== vazou dados?",
+        "fala": "Mercado Livre vazou dados de cartão? Circulou esse boato no X essa semana.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Boato no X",
+            "Cartão?"
+          ]
+        }
+      },
+      {
+        "titulo": "A empresa ==nega==",
+        "fala": "O Mercado Livre negou e disse que a informação é falsa. Até agora ninguém mostrou prova.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Nota oficial",
+            "Sem prova"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==golpe== vem depois",
+        "fala": "O perigo é o golpista aproveitar o boato pra mandar SMS ou e-mail falso pedindo dados.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Boato viraliza",
+            "Chega SMS falso",
+            "Pede seus dados",
+            "Não clica"
+          ]
+        }
+      },
+      {
+        "titulo": "Não clica em ==link==",
+        "fala": "Não clica em link de mensagem. Entra direto no app oficial se quiser conferir.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "Parte ==1 de 2==",
+        "fala": "Na parte dois, eu mostro como ver se o seu e-mail já apareceu em algum vazamento.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Parte 2",
+            "Seu e-mail vazou?"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta vazamento que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N027",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N027.mp4",
+    "tema": "verde",
+    "palavra_chave": "SAIDA",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o PC está perdendo e mede antes e depois."
+    },
+    "legenda": "Cabo do monitor na placa-mãe: o erro que deixa a placa de vídeo parada no PC gamer 👇\n\nComenta \"SAIDA\" que eu te mando o link no direct.\n\n1. Cabo na saída da placa-mãe usa o vídeo integrado\n2. O cabo vai na saída da placa de vídeo, embaixo, na horizontal\n3. O DT Boost mede o desempenho antes e depois\n\nSalva pra não esquecer e compartilha com aquele amigo que acabou de montar o PC gamer.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#pcgamer #placadevideo #monitor #fps #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Seu cabo tá no ==lugar errado==?",
+        "fala": "Esse erro faz muita gente jogar sem usar a placa de vídeo.",
+        "visual": {
+          "tipo": "gpu",
+          "uso": 0
+        }
+      },
+      {
+        "titulo": "Duas ==saídas== de vídeo",
+        "fala": "Atrás do PC tem duas saídas: a da placa-mãe, em pé, e a da placa de vídeo, deitada, mais embaixo.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Placa-mãe: em pé",
+            "Placa de vídeo: deitada"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==certo==",
+        "fala": "O cabo do monitor vai na saída da placa de vídeo. Na da placa-mãe, a imagem sai pelo vídeo integrado.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Desliga o PC",
+            "Tira da placa-mãe",
+            "Liga na placa de vídeo"
+          ]
+        }
+      },
+      {
+        "titulo": "Série ==completa==",
+        "fala": "Essa foi a parte três da série da placa de vídeo pela metade.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "Depois disso, o DT Boost, programa aqui do canal, acha o desempenho que ainda falta e mede o antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta saida que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N028",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N028.mp4",
+    "tema": "neon",
+    "palavra_chave": "VAZOU",
+    "link_dm": {
+      "url": "https://haveibeenpwned.com/",
+      "botao": "Conferir meu e-mail",
+      "texto": "Pronto, aqui está 👇\n\nSe aparecer vazamento: troca a senha e liga a verificação em duas etapas."
+    },
+    "legenda": "Como saber se seus dados vazaram: confere o seu e-mail de graça em 1 minuto 👇\n\nComenta \"VAZOU\" que eu te mando o link no direct.\n\n1. Have I Been Pwned mostra se o seu e-mail apareceu em vazamento\n2. Apareceu? Troca a senha e não repete senha\n3. Liga a verificação em duas etapas\n\nSalva pra não esquecer e compartilha com aquele amigo que usa a mesma senha em tudo.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#vazamentodedados #seguranca #senha #golpe #dicas",
+    "cenas": [
+      {
+        "titulo": "Seus ==dados vazaram==?",
+        "fala": "Quer saber se os seus dados já vazaram? Dá pra conferir o seu e-mail de graça.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "E-mail",
+            "Vazou?"
+          ]
+        }
+      },
+      {
+        "titulo": "Se chama ==Have I Been Pwned==",
+        "fala": "Se chama... Have I Been Pwned. Você coloca o e-mail e ele mostra em quais vazamentos ele apareceu.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Abre o site",
+            "Coloca o e-mail",
+            "Vê os vazamentos"
+          ]
+        }
+      },
+      {
+        "titulo": "Apareceu? ==Troca a senha==",
+        "fala": "Apareceu? Troca a senha daquele site e de onde você repetiu a mesma senha.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Troca a senha",
+            "Não repete senha"
+          ]
+        }
+      },
+      {
+        "titulo": "Liga as ==duas etapas==",
+        "fala": "E liga a verificação em duas etapas. Aí só a senha não basta pra entrar.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Verificação em 2 etapas",
+            "Mais seguro"
+          ]
+        }
+      },
+      {
+        "titulo": "Série ==completa==",
+        "fala": "Essa foi a parte dois. Salva pra conferir o e-mail da família também.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta vazou que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N029",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N029.mp4",
+    "tema": "rosa",
+    "palavra_chave": "ENERGIA",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o PC está perdendo, corrige só o que você marcar e mede antes e depois."
+    },
+    "legenda": "PC lento no modo economia: o plano de energia do Windows pode estar segurando seu PC 👇\n\nComenta \"ENERGIA\" que eu te mando o link no direct.\n\n1. Configurações > Sistema > Energia > Modo de energia\n2. Escolhe Melhor desempenho\n3. O DT Boost mede o antes e depois\n\nSalva pra não esquecer e compartilha com aquele amigo que reclama que o PC tá lento.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#pclento #windows11 #desempenho #pcgamer #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "PC lento no ==modo economia==",
+        "fala": "Seu PC pode estar lento porque o Windows tá economizando energia.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Economia",
+            "PC lento"
+          ]
+        }
+      },
+      {
+        "titulo": "Onde ==ver==",
+        "fala": "Vai em Configurações, Sistema, Energia, e olha o Modo de energia.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Configurações",
+            "Sistema",
+            "Energia",
+            "Modo de energia"
+          ]
+        }
+      },
+      {
+        "titulo": "Escolhe ==Melhor desempenho==",
+        "fala": "Se tiver em economia ou equilibrado, escolhe Melhor desempenho.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Equilibrado",
+            "Melhor desempenho"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==1 de 3==",
+        "fala": "Na parte dois, o modo escondido do Windows que nem aparece no menu.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "O DT Boost, programa aqui do canal, acha esse tipo de ajuste, corrige só o que você marcar e mede o antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta energia que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N030",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N030.mp4",
+    "tema": "creme",
+    "palavra_chave": "GLIMMER",
+    "link_dm": {
+      "url": "https://www.marktechpost.com/2026/08/10/meta-ai-releases-muse-glimmer/",
+      "botao": "Ler sobre o Glimmer",
+      "texto": "Pronto, aqui está 👇\n\nOs arquivos ficam no Hugging Face. A versão reduzida pede placa de vídeo com uns 24 GB."
+    },
+    "legenda": "IA da Meta de graça no seu PC: o Muse Glimmer roda numa placa de vídeo, sem internet 👇\n\nComenta \"GLIMMER\" que eu te mando o link no direct.\n\n1. Modelo aberto da Meta, licença Apache 2.0\n2. Arquivos no Hugging Face, inclusive em GGUF\n3. Versão reduzida cabe em placa de vídeo de 24 GB\n\nSalva pra não esquecer e compartilha com aquele amigo que quer IA sem mandar nada pra nuvem.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#muse #meta #iagratis #inteligenciaartificial #placadevideo",
+    "cenas": [
+      {
+        "titulo": "A IA da ==Meta== no seu PC",
+        "fala": "A Meta liberou uma IA que roda no seu PC, de graça.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Grátis",
+            "No seu PC"
+          ]
+        }
+      },
+      {
+        "titulo": "Se chama ==Muse Glimmer==",
+        "fala": "Se chama... Muse Glimmer. É um modelo aberto, com licença Apache, que pode até usar no trabalho.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Modelo aberto",
+            "Apache 2.0",
+            "30 bilhões"
+          ]
+        }
+      },
+      {
+        "titulo": "Do que ==precisa==",
+        "fala": "A versão reduzida cabe numa placa de vídeo de vinte e quatro gigas. Não é pra qualquer PC.",
+        "visual": {
+          "tipo": "gpu",
+          "uso": 92
+        }
+      },
+      {
+        "titulo": "Como ==rodar==",
+        "fala": "Os arquivos estão no Hugging Face, inclusive em GGUF, o formato que programas como o LM Studio abrem.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Hugging Face",
+            "Baixa o GGUF",
+            "Abre no LM Studio"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==3 de 4==",
+        "fala": "Na parte quatro, o aparelhinho da Meta que é só pra essa IA.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta glimmer que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N031",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N031.mp4",
+    "tema": "verde",
+    "palavra_chave": "DESEMPENHO",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nComando (Terminal como administrador):\npowercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61\n\nDepois escolhe Desempenho Máximo em Opções de Energia."
+    },
+    "legenda": "Desempenho Máximo no Windows: o plano de energia escondido que libera tudo no PC 👇\n\nComenta \"DESEMPENHO\" que eu te mando o link no direct.\n\n1. Plano Desempenho Máximo vem escondido no Windows\n2. Um comando no Terminal como administrador mostra ele\n3. Gasta mais energia: melhor em PC de mesa\n\nSalva pra não esquecer e compartilha com aquele amigo que tem PC de mesa e quer tirar tudo dele.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #desempenho #pcgamer #pclento #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "O plano ==escondido== do Windows",
+        "fala": "O Windows tem um plano de energia escondido, que nem aparece no menu.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Escondido",
+            "Desempenho Máximo"
+          ]
+        }
+      },
+      {
+        "titulo": "Abre o ==Terminal==",
+        "fala": "Abre o Terminal como administrador e cola esse comando.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "> powercfg -duplicatescheme",
+            "  e9a42b02-d5df-448d-aa00-03f14749eb61",
+            "Desempenho Máximo criado"
+          ]
+        }
+      },
+      {
+        "titulo": "Escolhe ==ele==",
+        "fala": "Depois vai em Opções de Energia, no Painel de Controle, e escolhe Desempenho Máximo.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Painel de Controle",
+            "Opções de Energia",
+            "Desempenho Máximo"
+          ]
+        }
+      },
+      {
+        "titulo": "Gasta ==mais energia==",
+        "fala": "Ele gasta mais energia. Vale mais em PC de mesa do que em notebook.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "PC de mesa: sim",
+            "Notebook: cuidado"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==2 de 3==",
+        "fala": "Na parte três, o erro do notebook que tira desempenho no jogo.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, mede o antes e depois pra você ver se valeu e desfaz se não gostar.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta desempenho que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N032",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N032.mp4",
+    "tema": "neon",
+    "palavra_chave": "SHADER",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nPra usar: Windows 11 24H2 ou mais novo, placa RTX com driver 621.01 ou mais novo e o app Xbox. Só nos jogos que aderirem."
+    },
+    "legenda": "Jogo travando no começo? NVIDIA e Microsoft lançaram o Advanced Shader Delivery contra o stutter 👇\n\nComenta \"SHADER\" que eu te mando o link no direct.\n\n1. Shader já vem compilado junto com o download do jogo\n2. Precisa de Windows 11 24H2, RTX com driver 621.01 e app Xbox\n3. Por enquanto, só em alguns jogos\n\nSalva pra não esquecer e compartilha com aquele amigo que odeia jogo travando na primeira partida.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#stutter #nvidia #windows11 #pcgamer #fps",
+    "cenas": [
+      {
+        "titulo": "Jogo ==travando== no começo?",
+        "fala": "Sabe aquela travada no começo do jogo, compilando shader? A NVIDIA e a Microsoft querem acabar com isso.",
+        "visual": {
+          "tipo": "fps",
+          "media": 90,
+          "low": 20,
+          "picos": true
+        }
+      },
+      {
+        "titulo": "Shader já ==pronto==",
+        "fala": "Com o Advanced Shader Delivery, o shader já vem pronto junto com o download do jogo.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Baixa o jogo",
+            "Shader já vem pronto",
+            "Menos travada"
+          ]
+        }
+      },
+      {
+        "titulo": "O que ==precisa==",
+        "fala": "Precisa de Windows 11 24H2, placa RTX com driver novo e o app Xbox.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Windows 11 24H2",
+            "RTX + driver 621.01",
+            "App Xbox"
+          ]
+        }
+      },
+      {
+        "titulo": "Só em ==alguns jogos==",
+        "fala": "Por enquanto funciona só nos jogos que aderirem. Não resolve todo tipo de travada.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Alguns jogos",
+            "Não é mágica"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==1 de 2==",
+        "fala": "Na parte dois, a opção do app da NVIDIA que vale pra muito mais jogo.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "Pras outras travadas, o DT Boost, programa aqui do canal, acha o desempenho que o PC está perdendo e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta shader que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N033",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N033.mp4",
+    "tema": "rosa",
+    "palavra_chave": "TOMADA",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o notebook está perdendo e mede antes e depois. É leve até em PC de 4 GB."
+    },
+    "legenda": "Notebook gamer lento no jogo? Na bateria ele corta desempenho: jogue na tomada 👇\n\nComenta \"TOMADA\" que eu te mando o link no direct.\n\n1. Na bateria, o notebook reduz o desempenho pra durar mais\n2. Joga na tomada, com o carregador original\n3. Modo de energia em Melhor desempenho\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no notebook na cama.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#notebookgamer #fps #windows11 #pcgamer #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Notebook ==lento no jogo==?",
+        "fala": "Seu notebook roda mal no jogo? Olha onde ele tá ligado.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Na bateria?",
+            "Na tomada?"
+          ]
+        }
+      },
+      {
+        "titulo": "Bateria ==corta== desempenho",
+        "fala": "Na bateria, o notebook diminui o desempenho pra bateria durar mais.",
+        "visual": {
+          "tipo": "fps",
+          "media": 38,
+          "low": 22
+        }
+      },
+      {
+        "titulo": "Joga na ==tomada==",
+        "fala": "Pra jogar, liga na tomada, com o carregador original, e põe o modo de energia em Melhor desempenho.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Na tomada",
+            "Carregador original",
+            "Melhor desempenho"
+          ]
+        }
+      },
+      {
+        "titulo": "Série ==completa==",
+        "fala": "Essa foi a parte três da série de energia. Salva pra não esquecer.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "O DT Boost, programa aqui do canal, é leve até em PC de quatro gigas e mede o antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta tomada que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N034",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N034.mp4",
+    "tema": "creme",
+    "palavra_chave": "COMPILAR",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://www.nvidia.com/pt-br/software/nvidia-app/",
+          "botao": "Baixar NVIDIA App"
+        },
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nNo NVIDIA App: Configurações > Sobre > ativa os recursos beta. Depois Gráficos > Configurações globais > Cache de shader."
+    },
+    "legenda": "NVIDIA App: a opção beta que compila shader sozinha e diminui travada em jogo DX12 👇\n\nComenta \"COMPILAR\" que eu te mando o link no direct.\n\n1. Auto Shader Compilation, recurso beta do NVIDIA App\n2. Recompila shader sozinho depois de atualizar o driver\n3. Só jogos DirectX 12 e vem desligado\n\nSalva pra não esquecer e compartilha com aquele amigo que tem placa NVIDIA e joga no PC.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#nvidia #nvidiaapp #stutter #pcgamer #fps",
+    "cenas": [
+      {
+        "titulo": "Uma opção ==escondida== da NVIDIA",
+        "fala": "O app da NVIDIA tem uma opção nova que diminui travada em jogo. E ela vem desligada.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "NVIDIA App",
+            "Vem desligada"
+          ]
+        }
+      },
+      {
+        "titulo": "Se chama ==Auto Shader Compilation==",
+        "fala": "Se chama... Auto Shader Compilation. Depois de atualizar o driver, ele recompila os shaders sozinho.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Atualiza o driver",
+            "Ele recompila sozinho",
+            "Jogo abre sem travar"
+          ]
+        }
+      },
+      {
+        "titulo": "Liga o ==beta==",
+        "fala": "No NVIDIA App, vai em Configurações, Sobre, e liga os recursos beta.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Configurações",
+            "Sobre",
+            "Recursos beta"
+          ]
+        }
+      },
+      {
+        "titulo": "Liga o ==cache==",
+        "fala": "Depois, em Gráficos, Configurações globais, Cache de shader. Vale pra jogo DirectX doze.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Gráficos",
+            "Cache de shader",
+            "Só DX12"
+          ]
+        }
+      },
+      {
+        "titulo": "Série ==completa==",
+        "fala": "Essa foi a parte dois da série de travada em jogo.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o resto do desempenho que o PC está perdendo.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta compilar que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N035",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N035.mp4",
+    "tema": "verde",
+    "palavra_chave": "SSDLENTO",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o PC está perdendo e mede antes e depois."
+    },
+    "legenda": "SSD lento? SSD quase cheio perde velocidade: deixe espaço livre no disco 👇\n\nComenta \"SSDLENTO\" que eu te mando o link no direct.\n\n1. SSD lotado fica mais lento pra gravar\n2. Deixa uma folga de espaço livre\n3. O DT Boost mede o antes e depois\n\nSalva pra não esquecer e compartilha com aquele amigo que tem o SSD sempre no vermelho.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#ssd #pclento #windows11 #armazenamento #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Seu ==SSD== tá lento?",
+        "fala": "Seu SSD ficou lento com o tempo? Olha quanto espaço sobrou.",
+        "visual": {
+          "tipo": "ssd",
+          "saude": 96
+        }
+      },
+      {
+        "titulo": "Cheio = ==mais lento==",
+        "fala": "SSD quase cheio fica mais lento pra gravar, porque sobra menos espaço pra ele trabalhar.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Barra vermelha",
+            "Mais lento"
+          ]
+        }
+      },
+      {
+        "titulo": "Deixa ==folga==",
+        "fala": "Deixa uma folga. Tira jogo que você não joga e arquivo grande que não usa.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Este Computador",
+            "Olha a barra",
+            "Libera espaço"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==1 de 3==",
+        "fala": "Na parte dois, um comando que mostra se o SSD tá se limpando sozinho.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "O DT Boost, programa aqui do canal, acha o desempenho perdido e mede o antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta ssdlento que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N036",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N036.mp4",
+    "tema": "neon",
+    "palavra_chave": "CHARM",
+    "link_dm": {
+      "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+      "botao": "Ver o Muse Charm",
+      "texto": "Pronto, aqui está 👇\n\nPor enquanto ele só é vendido nos Estados Unidos."
+    },
+    "legenda": "Muse Charm: o aparelho de US$ 299 da Meta que é só pra conversar com a IA 👇\n\nComenta \"CHARM\" que eu te mando o link no direct.\n\n1. Aparelho de chaveiro com tela pequena e duas câmeras\n2. Custa US$ 299 e só é vendido nos Estados Unidos\n3. Não faz ligação nem manda SMS\n\nSalva pra não esquecer e compartilha com aquele amigo que compra todo gadget novo.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#muse #meta #gadgets #inteligenciaartificial #tecnologia",
+    "cenas": [
+      {
+        "titulo": "O aparelho da ==Meta== pra IA",
+        "fala": "A Meta lançou um aparelho que é só pra conversar com a IA dela.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Muse Charm",
+            "Gadget"
+          ]
+        }
+      },
+      {
+        "titulo": "Cabe no ==chaveiro==",
+        "fala": "Ele cabe no chaveiro, tem uma telinha de duas polegadas e duas câmeras.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Tela de 2\"",
+            "2 câmeras",
+            "Chaveiro"
+          ]
+        }
+      },
+      {
+        "titulo": "Não é ==celular==",
+        "fala": "Não faz ligação nem manda SMS. É só pra falar com a Muse.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Sem ligação",
+            "Sem SMS"
+          ]
+        }
+      },
+      {
+        "titulo": "==US$ 299==, só nos EUA",
+        "fala": "Custa duzentos e noventa e nove dólares e, por enquanto, só é vendido nos Estados Unidos.",
+        "visual": {
+          "tipo": "contador",
+          "valor": 299,
+          "rotulo": "dólares, só nos EUA"
+        }
+      },
+      {
+        "titulo": "Série ==completa==",
+        "fala": "Essa foi a parte quatro da série da Muse. Você usaria?",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta charm que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N037",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N037.mp4",
+    "tema": "rosa",
+    "palavra_chave": "TRIM",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nComando (Terminal):\nfsutil behavior query DisableDeleteNotify\n\nNTFS DisableDeleteNotify = 0 quer dizer TRIM ligado."
+    },
+    "legenda": "SSD lento: confere se o TRIM está ligado no Windows com um comando 👇\n\nComenta \"TRIM\" que eu te mando o link no direct.\n\n1. TRIM avisa o SSD o que pode limpar\n2. fsutil behavior query DisableDeleteNotify\n3. Resultado 0 = TRIM ligado\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca mexeu no SSD.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#ssd #trim #windows11 #pclento #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Seu SSD se ==limpa sozinho==?",
+        "fala": "Seu SSD tá se limpando sozinho? Um comando mostra.",
+        "visual": {
+          "tipo": "ssd",
+          "saude": 98
+        }
+      },
+      {
+        "titulo": "Se chama ==TRIM==",
+        "fala": "Se chama... TRIM. Ele avisa o SSD o que pode ser apagado, e isso ajuda a manter a velocidade.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "TRIM",
+            "Mantém a velocidade"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==comando==",
+        "fala": "Abre o Terminal e digita esse comando.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "> fsutil behavior query DisableDeleteNotify",
+            "NTFS DisableDeleteNotify = 0",
+            "0 = TRIM ligado"
+          ]
+        }
+      },
+      {
+        "titulo": "Deu ==1==?",
+        "fala": "Se der um, o TRIM tá desligado. No Otimizar Unidades, o Windows também otimiza o SSD.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Deu 0: tudo certo",
+            "Deu 1: desligado",
+            "Otimizar Unidades"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==2 de 3==",
+        "fala": "Na parte três, como ver a saúde do seu SSD.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que ainda falta e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta trim que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N038",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N038.mp4",
+    "tema": "creme",
+    "palavra_chave": "DLSS",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o PC está perdendo e mede antes e depois."
+    },
+    "legenda": "O que é DLSS e como ganhar FPS na placa NVIDIA RTX sem trocar de placa 👇\n\nComenta \"DLSS\" que eu te mando o link no direct.\n\n1. DLSS renderiza em resolução menor e a IA aumenta\n2. Funciona em placa RTX, no jogo que tiver a opção\n3. Modo Qualidade é o melhor ponto de partida\n\nSalva pra não esquecer e compartilha com aquele amigo que joga com placa RTX e nunca ligou o DLSS.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#dlss #nvidia #fps #pcgamer #placadevideo",
+    "cenas": [
+      {
+        "titulo": "O que é ==DLSS==?",
+        "fala": "Você tem placa NVIDIA RTX e nunca ligou o DLSS? Tá deixando FPS na mesa.",
+        "visual": {
+          "tipo": "fps",
+          "media": 62,
+          "low": 48
+        }
+      },
+      {
+        "titulo": "A IA ==aumenta== a imagem",
+        "fala": "O jogo roda numa resolução menor e a IA aumenta a imagem. Aí sobra FPS.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Roda em menos pixels",
+            "A IA aumenta",
+            "Mais FPS"
+          ]
+        }
+      },
+      {
+        "titulo": "Onde ==liga==",
+        "fala": "Fica nas opções gráficas do jogo. Começa pelo modo Qualidade.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Qualidade",
+            "Balanceado",
+            "Desempenho"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==1 de 3==",
+        "fala": "Na parte dois, o Frame Generation, e por que ele não é FPS de verdade.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que o Windows está perdendo e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta dlss que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N039",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N039.mp4",
+    "tema": "verde",
+    "palavra_chave": "SAUDESSD",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://crystalmark.info/en/software/crystaldiskinfo/",
+          "botao": "Baixar CrystalDisk"
+        },
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nNo CrystalDiskInfo, olha a Saúde e a Temperatura do SSD."
+    },
+    "legenda": "Saúde do SSD: como ver se o seu SSD está bom ou perto de dar problema, de graça 👇\n\nComenta \"SAUDESSD\" que eu te mando o link no direct.\n\n1. CrystalDiskInfo é grátis\n2. Mostra a saúde em porcentagem e a temperatura\n3. Alerta amarelo: faz backup já\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca fez backup.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#ssd #crystaldiskinfo #backup #pc #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Seu SSD tá com ==saúde==?",
+        "fala": "Seu SSD tá bom ou perto de dar problema? Dá pra ver de graça.",
+        "visual": {
+          "tipo": "ssd",
+          "saude": 87
+        }
+      },
+      {
+        "titulo": "Se chama ==CrystalDiskInfo==",
+        "fala": "Se chama... CrystalDiskInfo. Ele mostra a saúde em porcentagem e a temperatura.",
+        "visual": {
+          "tipo": "foto",
+          "url": "https://crystalmark.info/en/software/crystaldiskinfo/"
+        }
+      },
+      {
+        "titulo": "==Amarelo==? Backup",
+        "fala": "Se aparecer alerta em amarelo, faz backup dos seus arquivos já.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Azul: bom",
+            "Amarelo: backup já"
+          ]
+        }
+      },
+      {
+        "titulo": "Série ==completa==",
+        "fala": "Essa foi a parte três da série do SSD lento.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que o PC está perdendo e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta saudessd que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N040",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N040.mp4",
+    "tema": "neon",
+    "palavra_chave": "FRAMEGEN",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o PC está perdendo e mede antes e depois."
+    },
+    "legenda": "Frame Generation da NVIDIA: mais FPS na tela, mas não é FPS de verdade, entenda 👇\n\nComenta \"FRAMEGEN\" que eu te mando o link no direct.\n\n1. Frame Generation cria quadros entre os quadros reais\n2. Funciona nas RTX 40 e 50\n3. Não diminui o atraso: melhor com FPS já bom\n\nSalva pra não esquecer e compartilha com aquele amigo que acha que FPS alto é tudo.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#framegeneration #dlss #nvidia #fps #pcgamer",
+    "cenas": [
+      {
+        "titulo": "FPS ==dobrou==? Calma",
+        "fala": "Ligou o Frame Generation e o FPS dobrou? Calma, não é bem assim.",
+        "visual": {
+          "tipo": "fps",
+          "media": 120,
+          "low": 60
+        }
+      },
+      {
+        "titulo": "Quadro ==inventado==",
+        "fala": "Ele cria quadros novos entre os quadros reais. A tela fica mais lisa.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Quadro real",
+            "Quadro da IA",
+            "Quadro real"
+          ]
+        }
+      },
+      {
+        "titulo": "O atraso ==fica==",
+        "fala": "Mas o atraso do comando não diminui. Funciona melhor quando o jogo já roda bem.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Mais liso",
+            "Mesmo atraso"
+          ]
+        }
+      },
+      {
+        "titulo": "Quem ==tem==",
+        "fala": "Funciona nas placas RTX quarenta e cinquenta, no jogo que tiver a opção.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "RTX 40",
+            "RTX 50"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==2 de 3==",
+        "fala": "Na parte três, a chave do Windows que o Frame Generation precisa ligada.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho real que o PC está perdendo.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta framegen que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N041",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N041.mp4",
+    "tema": "rosa",
+    "palavra_chave": "LENTIDAO",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo se você quiser."
+    },
+    "legenda": "Windows 11 lento depois de atualizar? Por que acontece e o que fazer primeiro 👇\n\nComenta \"LENTIDAO\" que eu te mando o link no direct.\n\n1. Depois de atualização grande, o Windows faz tarefas em segundo plano\n2. Deixa o PC ligado um tempo e reinicia\n3. Confere o driver da placa de vídeo\n\nSalva pra não esquecer e compartilha com aquele amigo que atualizou o Windows e se arrependeu.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #pclento #windowsupdate #atualizacao #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Atualizou e ficou ==lento==?",
+        "fala": "O Windows atualizou e o PC ficou lento? Isso tem explicação.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Atualizou",
+            "Ficou lento"
+          ]
+        }
+      },
+      {
+        "titulo": "Trabalho em ==segundo plano==",
+        "fala": "Depois de uma atualização grande, o Windows faz tarefas em segundo plano por um tempo.",
+        "visual": {
+          "tipo": "gerenciador",
+          "aba": "Disco",
+          "total": "100%",
+          "campos": [
+            [
+              "Windows Update",
+              "ativo"
+            ],
+            [
+              "Indexação",
+              "ativo"
+            ],
+            [
+              "Antivírus",
+              "verificando"
+            ]
+          ],
+          "destaque": 0
+        }
+      },
+      {
+        "titulo": "O que ==fazer==",
+        "fala": "Deixa o PC ligado um tempo, reinicia, e confere se o driver da placa de vídeo continua o certo.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Deixa ligado",
+            "Reinicia",
+            "Confere o driver"
+          ]
+        }
+      },
+      {
+        "titulo": "Parte ==1 de 2==",
+        "fala": "Na parte dois, como desfazer a atualização se nada resolver.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "O DT Boost, programa aqui do canal, acha o desempenho que o PC perdeu, mede antes e depois e desfaz tudo se você quiser.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta lentidao que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N042",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N042.mp4",
+    "tema": "creme",
+    "palavra_chave": "HAGS",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nCaminho: Configurações > Sistema > Tela > Gráficos > Alterar configurações padrão de gráficos > Agendamento de GPU acelerado por hardware. Reinicia depois."
+    },
+    "legenda": "Agendamento de GPU acelerado por hardware: a chave do Windows 11 que o Frame Generation precisa 👇\n\nComenta \"HAGS\" que eu te mando o link no direct.\n\n1. Configurações > Sistema > Tela > Gráficos\n2. Liga o Agendamento de GPU acelerado por hardware\n3. Reinicia o PC depois\n\nSalva pra não esquecer e compartilha com aquele amigo que tem placa RTX e quer usar o Frame Generation.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #nvidia #framegeneration #fps #pcgamer",
+    "cenas": [
+      {
+        "titulo": "Uma ==chave== do Windows",
+        "fala": "Tem uma chave no Windows que o Frame Generation da NVIDIA precisa ligada.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Windows 11",
+            "Frame Generation"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==nome== é grande",
+        "fala": "O nome é Agendamento de GPU acelerado por hardware.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "Onde ==fica==",
+        "fala": "Vai em Configurações, Sistema, Tela, Gráficos, e abre as configurações padrão de gráficos.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Sistema",
+            "Tela",
+            "Gráficos",
+            "Configurações padrão"
+          ]
+        }
+      },
+      {
+        "titulo": "Liga e ==reinicia==",
+        "fala": "Liga a chave e reinicia o PC.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Ligado",
+            "Reinicia"
+          ]
+        }
+      },
+      {
+        "titulo": "Série ==completa==",
+        "fala": "Essa foi a parte três da série do DLSS.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o resto do desempenho perdido e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta hags que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N043",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N043.mp4",
+    "tema": "verde",
+    "palavra_chave": "DESFAZER",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nAtualização pequena: Windows Update > Histórico de atualizações > Desinstalar atualizações.\nAtualização grande: Sistema > Recuperação > Voltar (só nos primeiros 10 dias)."
+    },
+    "legenda": "Como desinstalar atualização do Windows 11 que deixou o PC lento, passo a passo 👇\n\nComenta \"DESFAZER\" que eu te mando o link no direct.\n\n1. Windows Update > Histórico > Desinstalar atualizações\n2. Atualização grande: Sistema > Recuperação > Voltar\n3. Voltar só aparece nos primeiros 10 dias\n\nSalva pra não esquecer e compartilha com aquele amigo que vive tendo problema depois do Windows Update.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #windowsupdate #pclento #atualizacao #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Dá pra ==desfazer== a atualização",
+        "fala": "A atualização deixou o PC ruim? Dá pra desfazer.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Atualização ruim",
+            "Desfaz"
+          ]
+        }
+      },
+      {
+        "titulo": "Atualização ==pequena==",
+        "fala": "Vai em Windows Update, Histórico de atualizações, Desinstalar atualizações.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Windows Update",
+            "Histórico",
+            "Desinstalar atualizações"
+          ]
+        }
+      },
+      {
+        "titulo": "Atualização ==grande==",
+        "fala": "Se foi atualização grande, vai em Sistema, Recuperação, Voltar.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Sistema",
+            "Recuperação",
+            "Voltar"
+          ]
+        }
+      },
+      {
+        "titulo": "Só ==10 dias==",
+        "fala": "Esse Voltar só aparece nos primeiros dez dias. Depois some.",
+        "visual": {
+          "tipo": "contador",
+          "valor": 10,
+          "rotulo": "dias pra voltar"
+        }
+      },
+      {
+        "titulo": "Série ==completa==",
+        "fala": "Essa foi a parte dois. Salva pra próxima atualização.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "O DT Boost, programa aqui do canal, também desfaz tudo o que ele mexer, se você quiser.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta desfazer que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N044",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N044.mp4",
+    "tema": "neon",
+    "palavra_chave": "VRAM",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nNo Gerenciador de Tarefas > Desempenho > GPU, olha a Memória dedicada da GPU com o jogo aberto."
+    },
+    "legenda": "Jogo travando com placa boa? Pode ser falta de VRAM: veja no Gerenciador de Tarefas 👇\n\nComenta \"VRAM\" que eu te mando o link no direct.\n\n1. Textura no máximo enche a memória da placa de vídeo\n2. Gerenciador de Tarefas > Desempenho > GPU > Memória dedicada\n3. Lotou? Baixa a textura um nível\n\nSalva pra não esquecer e compartilha com aquele amigo que coloca tudo no ultra.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#vram #placadevideo #fps #pcgamer #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Travando com ==placa boa==?",
+        "fala": "O jogo trava mesmo com placa boa? Pode ser a memória da placa de vídeo.",
+        "visual": {
+          "tipo": "fps",
+          "media": 70,
+          "low": 15,
+          "picos": true
+        }
+      },
+      {
+        "titulo": "Se chama ==VRAM==",
+        "fala": "Essa memória se chama VRAM. Textura no máximo enche ela rapidinho.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Textura ultra",
+            "VRAM cheia"
+          ]
+        }
+      },
+      {
+        "titulo": "Onde ==ver==",
+        "fala": "No Gerenciador de Tarefas, em Desempenho, GPU, olha a memória dedicada com o jogo aberto.",
+        "visual": {
+          "tipo": "gerenciador",
+          "aba": "GPU",
+          "total": "8,0 GB",
+          "campos": [
+            [
+              "Memória dedicada",
+              "7,8 / 8,0 GB"
+            ],
+            [
+              "Uso",
+              "97%"
+            ]
+          ],
+          "destaque": 0
+        }
+      },
+      {
+        "titulo": "Lotou? ==Baixa a textura==",
+        "fala": "Se tá no limite, baixa a textura um nível. Quase não muda a imagem e para a travada.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Ultra",
+            "Alto"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que o Windows está perdendo e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta vram que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N045",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N045.mp4",
+    "tema": "rosa",
+    "palavra_chave": "MODOJOGO",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nCaminho: Configurações > Jogos > Modo de Jogo."
+    },
+    "legenda": "Modo de Jogo do Windows 11: onde fica e por que deixar ligado no PC gamer 👇\n\nComenta \"MODOJOGO\" que eu te mando o link no direct.\n\n1. Configurações > Jogos > Modo de Jogo\n2. Prioriza o jogo e segura o Windows Update durante a partida\n3. Vem ligado: confere se ninguém desligou\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no PC e nunca abriu as configurações.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #pcgamer #fps #modojogo #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "O ==Modo de Jogo== tá ligado?",
+        "fala": "O Modo de Jogo do Windows tá ligado no seu PC?",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Ligado?",
+            "Desligado?"
+          ]
+        }
+      },
+      {
+        "titulo": "O que ele ==faz==",
+        "fala": "Ele dá prioridade pro jogo e segura o Windows Update de instalar coisa no meio da partida.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Prioriza o jogo",
+            "Segura atualização"
+          ]
+        }
+      },
+      {
+        "titulo": "Onde ==fica==",
+        "fala": "Vai em Configurações, Jogos, Modo de Jogo. Ele vem ligado, mas confere.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Configurações",
+            "Jogos",
+            "Modo de Jogo"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o resto do desempenho perdido e mede o antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta modojogo que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N046",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N046.mp4",
+    "tema": "creme",
+    "palavra_chave": "LIMITAR",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nNo Painel de Controle da NVIDIA: Gerenciar configurações 3D > Taxa máxima de quadros."
+    },
+    "legenda": "Limitar o FPS deixa o jogo mais liso e a placa mais fria: como fazer na NVIDIA 👇\n\nComenta \"LIMITAR\" que eu te mando o link no direct.\n\n1. FPS pulando muito dá sensação de travada\n2. Painel de Controle da NVIDIA > Taxa máxima de quadros\n3. Limita perto da taxa do seu monitor\n\nSalva pra não esquecer e compartilha com aquele amigo que joga com FPS pulando.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#fps #nvidia #pcgamer #placadevideo #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "==Menos FPS==, jogo melhor?",
+        "fala": "Limitar o FPS pode deixar o jogo mais liso. Parece estranho, mas faz sentido.",
+        "visual": {
+          "tipo": "fps",
+          "media": 140,
+          "low": 60,
+          "picos": true
+        }
+      },
+      {
+        "titulo": "FPS ==pulando==",
+        "fala": "FPS pulando de cento e quarenta pra sessenta dá sensação de travada. Estável é melhor.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Pulando: travado",
+            "Estável: liso"
+          ]
+        }
+      },
+      {
+        "titulo": "Onde ==limita==",
+        "fala": "No Painel de Controle da NVIDIA, em Gerenciar configurações 3D, Taxa máxima de quadros.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Painel NVIDIA",
+            "Configurações 3D",
+            "Taxa máxima de quadros"
+          ]
+        }
+      },
+      {
+        "titulo": "E fica mais ==fria==",
+        "fala": "Limita perto da taxa do seu monitor. A placa trabalha menos e esquenta menos.",
+        "visual": {
+          "tipo": "gpu",
+          "uso": 70,
+          "temp": 62
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que o PC está perdendo e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta limitar que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N047",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N047.mp4",
+    "tema": "verde",
+    "palavra_chave": "REBAR",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nNa BIOS: Above 4G Decoding e Re-Size BAR Support ativados. Confere no Painel de Controle da NVIDIA > Informações do sistema."
+    },
+    "legenda": "Resizable BAR: a opção da BIOS que deixa a placa de vídeo acessar toda a memória 👇\n\nComenta \"REBAR\" que eu te mando o link no direct.\n\n1. Na BIOS: Above 4G Decoding e Re-Size BAR\n2. Precisa de placa-mãe e placa de vídeo compatíveis\n3. Confere no Painel de Controle da NVIDIA\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca entrou na BIOS.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#resizablebar #bios #placadevideo #pcgamer #fps",
+    "cenas": [
+      {
+        "titulo": "A opção da ==BIOS== que pouca gente liga",
+        "fala": "Tem uma opção na BIOS que muita gente nunca ligou.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "BIOS",
+            "Desligada?"
+          ]
+        }
+      },
+      {
+        "titulo": "Se chama ==Resizable BAR==",
+        "fala": "Se chama... Resizable BAR. Ela deixa o processador acessar a memória da placa de vídeo de uma vez.",
+        "visual": {
+          "tipo": "bios",
+          "linhas": [
+            [
+              "Above 4G Decoding",
+              "Desativado",
+              "Ativado"
+            ],
+            [
+              "Re-Size BAR Support",
+              "Desativado",
+              "Ativado"
+            ]
+          ],
+          "aba": "Avançado"
+        }
+      },
+      {
+        "titulo": "Onde ==confere==",
+        "fala": "Depois, no Painel de Controle da NVIDIA, em Informações do sistema, confere se ficou ligado.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Painel NVIDIA",
+            "Informações do sistema",
+            "Resizable BAR: Sim"
+          ]
+        }
+      },
+      {
+        "titulo": "O ganho ==varia==",
+        "fala": "O ganho muda de jogo pra jogo, e precisa de peças compatíveis.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Depende do jogo",
+            "Peças compatíveis"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, mede o antes e depois pra você ver o que mudou no seu PC.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta rebar que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N048",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N048.mp4",
+    "tema": "neon",
+    "palavra_chave": "CAPTURA",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nCaminho: Configurações > Jogos > Capturas > Gravar o que aconteceu."
+    },
+    "legenda": "Seu Windows grava o jogo sem você saber: desligue Gravar o que aconteceu e ganhe desempenho 👇\n\nComenta \"CAPTURA\" que eu te mando o link no direct.\n\n1. Configurações > Jogos > Capturas\n2. Gravar o que aconteceu fica gravando em segundo plano\n3. Não usa? Desliga\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no PC fraco.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #pcgamer #fps #pclento #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Seu Windows ==grava== o jogo?",
+        "fala": "Seu Windows pode estar gravando o jogo o tempo todo, sem você saber.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Gravando",
+            "Sem você saber"
+          ]
+        }
+      },
+      {
+        "titulo": "==Gravar o que aconteceu==",
+        "fala": "A opção se chama Gravar o que aconteceu. Ela fica gravando em segundo plano.",
+        "visual": {
+          "tipo": "gpu",
+          "uso": 85
+        }
+      },
+      {
+        "titulo": "Onde ==desliga==",
+        "fala": "Vai em Configurações, Jogos, Capturas, e desliga se você não usa.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Configurações",
+            "Jogos",
+            "Capturas",
+            "Desliga"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha outros ajustes assim e corrige só o que você marcar.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta captura que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N049",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N049.mp4",
+    "tema": "rosa",
+    "palavra_chave": "EFEITOS",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nWin + R > sysdm.cpl > Avançado > Desempenho > Configurações > Ajustar para obter um melhor desempenho."
+    },
+    "legenda": "PC fraco mais rápido: desligue os efeitos visuais do Windows em 3 cliques 👇\n\nComenta \"EFEITOS\" que eu te mando o link no direct.\n\n1. Win + R, digita sysdm.cpl\n2. Avançado > Desempenho > Configurações\n3. Ajustar para obter um melhor desempenho\n\nSalva pra não esquecer e compartilha com aquele amigo que tem PC ou notebook fraco.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#pcfraco #pclento #windows11 #windows10 #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "PC fraco ==mais rápido==",
+        "fala": "Tem PC fraco? Desliga a animação do Windows e ele responde mais rápido.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "PC fraco",
+            "Mais rápido"
+          ]
+        }
+      },
+      {
+        "titulo": "Abre o ==sysdm.cpl==",
+        "fala": "Aperta Windows mais R e digita sysdm, ponto, cpl.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "Win + R",
+            "> sysdm.cpl",
+            "Propriedades do Sistema"
+          ]
+        }
+      },
+      {
+        "titulo": "Melhor ==desempenho==",
+        "fala": "Vai em Avançado, Desempenho, Configurações, e marca Ajustar para obter um melhor desempenho.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Avançado",
+            "Desempenho",
+            "Melhor desempenho"
+          ]
+        }
+      },
+      {
+        "titulo": "A fonte ==bonita==",
+        "fala": "Se a letra ficar feia, marca de volta só Suavizar bordas das fontes de tela.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Suavizar fontes",
+            "Marca de volta"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "O DT Boost, programa aqui do canal, é leve até em PC de quatro gigas e acha mais ajustes assim.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta efeitos que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N050",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N050.mp4",
+    "tema": "creme",
+    "palavra_chave": "REINICIAR",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nPra ver há quanto tempo o PC não reinicia: Gerenciador de Tarefas > Desempenho > CPU > Tempo de atividade."
+    },
+    "legenda": "Desligar não é reiniciar: por que o PC fica lento mesmo desligando todo dia 👇\n\nComenta \"REINICIAR\" que eu te mando o link no direct.\n\n1. A Inicialização rápida faz o Desligar não zerar o sistema\n2. Gerenciador de Tarefas > Desempenho > CPU > Tempo de atividade\n3. Reiniciar zera de verdade\n\nSalva pra não esquecer e compartilha com aquele amigo que desliga o PC todo dia e acha que basta.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #pclento #dicasdepc #windows10 #pc",
+    "cenas": [
+      {
+        "titulo": "Desligar ==não é== reiniciar",
+        "fala": "Você desliga o PC todo dia e ele continua lento? Desligar não é reiniciar.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Desligar",
+            "Reiniciar"
+          ]
+        }
+      },
+      {
+        "titulo": "A ==Inicialização rápida==",
+        "fala": "Com a Inicialização rápida, o Windows guarda parte do sistema ao desligar. Não zera tudo.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Desliga",
+            "Guarda o sistema",
+            "Volta igual"
+          ]
+        }
+      },
+      {
+        "titulo": "Olha o ==tempo de atividade==",
+        "fala": "No Gerenciador de Tarefas, em Desempenho, CPU, olha o tempo de atividade.",
+        "visual": {
+          "tipo": "gerenciador",
+          "aba": "CPU",
+          "total": "Uso 34%",
+          "campos": [
+            [
+              "Tempo de atividade",
+              "12:07:31:15"
+            ],
+            [
+              "Processos",
+              "286"
+            ]
+          ],
+          "destaque": 0
+        }
+      },
+      {
+        "titulo": "==Reinicia==",
+        "fala": "Se tá em dias, reinicia. O reiniciar zera de verdade.",
+        "visual": {
+          "tipo": "flash"
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o que mais está deixando o PC lento e mede antes e depois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta reiniciar que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
+    "id": "N051",
+    "status": "rascunho",
+    "fonte": "roteiro",
+    "video": "roteiro-N051.mp4",
+    "tema": "verde",
+    "palavra_chave": "CHIPSET",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nO driver do chipset fica no site da AMD, da Intel ou do fabricante da sua placa-mãe."
+    },
+    "legenda": "Driver do chipset: o driver que todo mundo esquece depois de formatar o PC 👇\n\nComenta \"CHIPSET\" que eu te mando o link no direct.\n\n1. O chipset controla USB, SSD e a comunicação das peças\n2. O Windows Update nem sempre instala o mais novo\n3. Baixa no site da AMD, Intel ou da placa-mãe\n\nSalva pra não esquecer e compartilha com aquele amigo que acabou de formatar o PC.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#driver #formatarpc #pcgamer #windows11 #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "O driver que ==todo mundo esquece==",
+        "fala": "Formatou o PC e instalou só o driver da placa de vídeo? Faltou um.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Placa de vídeo: ok",
+            "Chipset: ?"
+          ]
+        }
+      },
+      {
+        "titulo": "Se chama ==chipset==",
+        "fala": "É o driver do chipset. Ele cuida da comunicação das peças, do USB e do SSD.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "USB",
+            "SSD",
+            "Comunicação"
+          ]
+        }
+      },
+      {
+        "titulo": "Onde ==baixa==",
+        "fala": "O Windows Update nem sempre põe o mais novo. Baixa no site da AMD, da Intel ou da sua placa-mãe.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Vê o modelo da placa-mãe",
+            "Site do fabricante",
+            "Instala o chipset"
+          ]
+        }
+      },
+      {
+        "titulo": "O ==DT Boost== ajuda",
+        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que o PC está perdendo depois de formatar.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Acha o desempenho perdido",
+            "Mede antes e depois",
+            "Grátis"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta chipset que eu te mando o link no direct.",
+        "visual": {
+          "tipo": "cta",
+          "premio": "o link"
+        }
+      }
+    ]
+  },
+  {
     "id": "N020",
     "status": "pendente",
     "fonte": "roteiro",
