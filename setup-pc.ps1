@@ -1,9 +1,9 @@
-# Instala tudo que o projeto usa num PC Windows novo, sem admin (versões portáteis em %LOCALAPPDATA%).
+# Instala tudo que o projeto usa num PC Windows novo, sem admin (versões portáteis em E:\Ferramentas; sem disco E, em %LOCALAPPDATA%).
 # Uso (PowerShell, na pasta do repo):  powershell -ExecutionPolicy Bypass -File .\setup-pc.ps1
 # Depois: fechar e abrir o terminal, rodar `gh auth login --web`, `vercel login` e abrir o Claude Code aqui.
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$L = $env:LOCALAPPDATA
+$L = if (Test-Path 'E:') { 'E:\Ferramentas' } else { $env:LOCALAPPDATA }
 $bin = "$L\tools-portable\bin"
 $nodeDir = "$L\node-portable\node-v22.11.0-win-x64"
 $ghDir = "$L\gh-portable"

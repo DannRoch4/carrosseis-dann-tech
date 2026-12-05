@@ -39,7 +39,8 @@ a{color:var(--ag)}.cp{font:inherit;font-size:12px;padding:3px 8px;border:1px sol
 <main class="wrap" id="lista"><p>Carregando…</p></main>
 <script>
 const RAW = "https://raw.githubusercontent.com/DannRoch4/carrosseis-dann-tech/main/";
-const SLOTS = [15]; // UTC: 12h (Brasília, UTC-3), 1 carrossel por dia
+const SLOTS = [15]; // UTC: 12h (Brasília, UTC-3)
+const DIAS = [1, 3, 5]; // carrossel só seg, qua e sex (getUTCDay; mesmo --dias 0,2,4 do postar.yml)
 const SLOTS_R = [21, 24]; // UTC: Reels 18h e 21h (Brasília)
 const fmtD = new Intl.DateTimeFormat("pt-BR", {timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "2-digit"});
 const fmtH = new Intl.DateTimeFormat("pt-BR", {timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit"});
@@ -47,11 +48,12 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/==(.+?)==/g, "<b>$1</b>").replace(/\n/g, "<br>");
 let fila = [], reels = [], todos = [], cfg = {};
 
-function proxSlot(t, slots = SLOTS) { // primeiro horário fixo depois de t
+function proxSlot(t, slots = SLOTS, dias = slots === SLOTS ? DIAS : null) { // primeiro horário fixo depois de t
   const d = new Date(t); d.setUTCMinutes(0, 0, 0);
   for (let i = 0; i < 4 * 24; i++) {
     const base = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-    for (const h of slots) { const s = base + h * 3600e3; if (s > t) return s; }
+    if (!dias || dias.includes(new Date(base).getUTCDay()))
+      for (const h of slots) { const s = base + h * 3600e3; if (s > t) return s; }
     d.setUTCDate(d.getUTCDate() + 1);
   }
 }
@@ -77,7 +79,7 @@ function agendaReels() {
   // e publica o 1º pendente pronto (entrega já postada) na ordem do reels.json.
   const porId = Object.fromEntries(fila.map(p => [p.id, p]));
   const pronta = (id, t) => { const e = porId[id]; return e && (e.link_dm || e._t <= t); };
-  const out = reels.map(r => ({...r, _reel: true, _v: r.fonte === "motion" ? "Animado do #" + r.post : r.fonte === "roteiro" ? "Reels novo (motion)" : "Short do canal"}));
+  const out = reels.map(r => ({...r, _reel: true, _v: r.fonte === "motion" ? "Animado do #" + r.post : r.fonte === "roteiro" ? "Reels animado (21h)" : "Gravado com rosto (18h)"}));
   const pend = out.filter(r => r.status === "pendente"), feitos = new Set(out.filter(r => r.fonte === "motion").map(r => r.post));
   for (const r of out) if (r.status === "postado") { r._t = r.postado_em ? Date.parse(r.postado_em) : 0; r._s = "ok"; }
   const post = out.filter(r => r._s === "ok" && r._t);
@@ -91,7 +93,11 @@ function agendaReels() {
       palavra_chave: nova.palavra_chave, legenda: nova.legenda, _reel: true, _auto: true, _v: "Animado do #" + nova.id + " (gerado sozinho)"};
       pend.push(r); out.push(r); }
     // Reels com roteiro próprio entrega o próprio link_dm/pdf_url (não depende de carrossel)
-    const k = pend.findIndex(r => r.fonte === "roteiro" ? !!(r.link_dm || r.pdf_url) : pronta(r.entrega, t));
+    // reels.py: 18h prefere o gravado (Short com rosto), 21h o animado; sem o preferido, vai o outro
+    const ok = r => r.fonte === "roteiro" ? !!(r.link_dm || r.pdf_url) : pronta(r.entrega, t);
+    const grav = new Date(t).getUTCHours() === 21, anim = r => r.fonte === "roteiro" || r.fonte === "motion";
+    let k = pend.findIndex(r => ok(r) && anim(r) !== grav);
+    if (k < 0) k = pend.findIndex(ok);
     if (k < 0) continue;
     const r = pend.splice(k, 1)[0]; r._t = t; r._s = t < agora - 3600e3 ? "at" : "ag";
   }

@@ -34,7 +34,7 @@ jobs:
         id: hora
         env:
           EVENTO: ${{ github.event_name == 'schedule' && 'schedule' || (inputs.modo == 'agendado' && 'schedule' || github.event_name) }}
-        run: python horario.py fila.json 12
+        run: python horario.py fila.json 12 --dias 0,2,4  # seg, qua e sex (desde 05/12/2026)
 
       - name: Instalar dependências
         if: steps.hora.outputs.go == 'true'

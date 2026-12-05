@@ -44,18 +44,20 @@ for p in pend:
 import random
 from horario import BRT, decidir
 random.seed(1)
+DIAS = {0, 2, 4}  # mesmo --dias do postar.yml
 ult = max((datetime.fromisoformat(p["postado_em"]) for p in f if p.get("postado_em")), default=datetime.now(BRT))
 postados, falhas = [ult.astimezone(BRT)], []
 inicio = postados[0].replace(minute=7, second=0, microsecond=0)
 for i in range(14 * 96):
     agora = inicio + timedelta(minutes=15 * i)
     if random.random() < 0.8 or agora <= postados[-1]: continue
-    alvo = decidir(agora, postados, (12,))  # carrossel: 1/dia às 12h (desde 05/12/2026)
+    alvo = decidir(agora, postados, (12,), DIAS)  # carrossel: seg/qua/sex às 12h (desde 05/12/2026)
     if alvo: postados.append(max(alvo, agora) + timedelta(minutes=3))
 dia = inicio.replace(hour=0, minute=0)
 for d in range(1, 13):
     for h, ate in ((12, 23),):
         alvo = dia.replace(hour=h) + timedelta(days=d)
+        if alvo.weekday() not in DIAS: continue
         n = sum(1 for t in postados if alvo - timedelta(minutes=30) <= t < alvo + timedelta(hours=ate))
         if n != 1: falhas.append(f"{alvo:%d/%m %Hh}: {n} posts")
 # Reels (reels.json): entrega aponta pra post do fila.json com a mesma palavra-chave

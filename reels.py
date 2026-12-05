@@ -29,7 +29,7 @@ import sys
 import tempfile
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -221,6 +221,12 @@ def postar(testar: bool = False):
 
     reels, posts, tem = ler(), fila(), assets()
     prontos = [x for x in reels if pronto(x, posts, tem)]
+    # 18h = Reels gravado (Short do canal, com rosto); 21h = Reels de roteiro animado.
+    # Sem o tipo preferido pronto, posta o outro pra não deixar o horário vazio.
+    alvo = os.environ.get("ALVO")
+    hora = datetime.fromtimestamp(int(alvo), timezone(timedelta(hours=-3))).hour if alvo else datetime.now(timezone(timedelta(hours=-3))).hour
+    gravado = hora < 20
+    prontos.sort(key=lambda x: (x.get("fonte") in ("roteiro", "motion")) == gravado)
     if not prontos:
         print("Nenhum Reels pronto (pendente + vídeo na release + entrega disponível).")
         return
