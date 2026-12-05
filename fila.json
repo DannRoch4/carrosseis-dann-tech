@@ -1903,7 +1903,7 @@
   },
   {
     "id": "018",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "PRINT",
     "promessa": 12,
     "legenda": "Como tirar print no Windows 11: 12 atalhos de captura de tela que poucos conhecem 👇\n\nComenta \"PRINT\" que eu te mando o PDF com os 12 no direct.\n\n• Win+Shift+S recorte de tela\n• Print da janela ativa\n• Gravar a tela no Windows 11\n• Ferramenta de Captura\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda tira foto da tela com o celular.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #print #atalhos #dicasdepc",
@@ -1962,7 +1962,27 @@
         "titulo": "12/ Onde fica",
         "texto": "Prints salvos ficam em Imagens > Capturas de Tela. Gravações da Game Bar ficam em Vídeos > Capturas."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DgkA_uFDr-w/",
+    "media_id": "18102514604557165",
+    "postado_em": "2026-12-05T10:00:59+00:00",
+    "youtube": {
+      "texto": "Ainda tira foto da tela do PC com o celular?\n\nO Windows tem um atalho pra cada tipo de print.\n\nAqui estão 7 dos 12:\n\nQuer o PDF completo? Comenta \"PRINT\" no post do Instagram:\n👉 https://www.instagram.com/p/DgkA_uFDr-w/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/018.pdf"
   },
   {
     "id": "019",
