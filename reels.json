@@ -1089,7 +1089,7 @@
   },
   {
     "id": "N024",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N024.mp4",
     "tema": "neon",
@@ -1160,7 +1160,9 @@
           "premio": "o link"
         }
       }
-    ]
+    ],
+    "media_id": "17872910214659214",
+    "postado_em": "2026-12-06T01:03:32+00:00"
   },
   {
     "id": "N025",
@@ -4398,6 +4400,13 @@
     "status": "rascunho",
     "youtube_id": "UsHYPFG38E0",
     "titulo": "Como ganhar FPS ativando o XMP na BIOS #fps #pcgaming #shorts",
+    "publicado": "2026-12-05"
+  },
+  {
+    "id": "R68",
+    "status": "rascunho",
+    "youtube_id": "nAgaXWcaOvI",
+    "titulo": "Muse da Meta chegou ao Brasil: a IA que faz tarefas por você, até pelo WhatsApp 👇#muse #iamuse",
     "publicado": "2026-12-05"
   }
 ]
