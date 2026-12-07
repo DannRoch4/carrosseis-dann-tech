@@ -2069,7 +2069,7 @@
   },
   {
     "id": "022",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "DRIVER",
     "promessa": 12,
     "legenda": "Driver da placa de vídeo NVIDIA: como atualizar do jeito certo e ganhar FPS sem erro 👇\n\nComenta \"DRIVER\" que eu te mando o PDF com os 12 no direct.\n\n• App NVIDIA e driver Game Ready\n• Instalação limpa\n• DDU pra driver com problema\n• Voltar driver antigo\n\nSalva pra não esquecer e compartilha com aquele amigo que joga com driver de 2 anos atrás.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#nvidia #driver #pcgamer #fps #geforce",
@@ -2128,7 +2128,27 @@
         "titulo": "12/ Versão instalada",
         "texto": "No Painel de Controle NVIDIA > Informações do sistema você vê a versão do driver atual."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/Dgps_cSEYNh/",
+    "media_id": "17971272222214389",
+    "postado_em": "2026-12-07T15:01:39+00:00",
+    "youtube": {
+      "texto": "Driver velho é FPS perdido e jogo travando.\n\nMas atualizar errado também dá problema.\n\nAqui estão 7 dos 12 passos do jeito certo:\n\nQuer o PDF completo? Comenta \"DRIVER\" no post do Instagram:\n👉 https://www.instagram.com/p/Dgps_cSEYNh/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/022.pdf"
   },
   {
     "id": "024",
