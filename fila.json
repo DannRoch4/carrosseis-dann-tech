@@ -2152,7 +2152,7 @@
   },
   {
     "id": "024",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "INICIAR",
     "promessa": 12,
     "legenda": "PC demorando pra ligar? 12 ajustes que deixam o Windows 11 iniciando muito mais rápido 👇\n\nComenta \"INICIAR\" que eu te mando o PDF com os 12 no direct.\n\n• Apps na inicialização do Windows\n• SSD vs HD\n• Inicialização rápida\n• Atualizações pendentes\n\nSalva pra não esquecer e compartilha com aquele amigo que liga o PC e vai fazer café esperando.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#windows11 #pclento #dicasdepc #windows",
@@ -2211,7 +2211,27 @@
         "titulo": "12/ BIOS",
         "texto": "Na BIOS, coloque o disco do Windows como primeiro na ordem de boot."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DgtOfDiDN40/",
+    "media_id": "18185425045428959",
+    "postado_em": "2026-12-08T23:52:00+00:00",
+    "youtube": {
+      "texto": "Seu PC demora uma eternidade pra ligar?\n\nO culpado quase sempre é o que abre junto com o Windows.\n\nAqui estão 7 dos 12 ajustes:\n\nQuer o PDF completo? Comenta \"INICIAR\" no post do Instagram:\n👉 https://www.instagram.com/p/DgtOfDiDN40/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/024.pdf"
   },
   {
     "id": "028",
