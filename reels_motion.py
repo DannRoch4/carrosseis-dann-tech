@@ -189,7 +189,9 @@ def narrar_clone(cenas: list, pasta: Path):
     falas = pasta / "falas.json"
     falas.write_text(json.dumps([c["fala"] for c in cenas], ensure_ascii=False), encoding="utf-8")
     r = subprocess.run([str(py), "-I", str(script), str(falas), str(pasta / "clone.wav"), "--cenas", str(pasta)],
-                       env={**os.environ, "PYTHONUTF8": "1"})
+                       # NUMBA_CACHE_DIR: sem ele o numba (librosa) tenta gravar cache na pasta do pacote, que
+                       # não é gravável, e o tempfile do Windows fica em loop infinito (travou o render em 08/12/2026)
+                       env={**os.environ, "PYTHONUTF8": "1", "NUMBA_CACHE_DIR": os.environ.get("NUMBA_CACHE_DIR", str(base / "numba-cache"))})
     saida = pasta / "clone.json"
     if r.returncode or not saida.is_file():
         # Reels publicado só com a voz clonada (decisão de 05/12/2026): no PC, falha do clone para o render
