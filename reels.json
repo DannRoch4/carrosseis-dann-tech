@@ -1343,6 +1343,150 @@
     "postado_em": "2026-12-08T00:28:57+00:00"
   },
   {
+    "id": "N052",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N052.mp4",
+    "tema": "neon",
+    "palavra_chave": "SLOTS",
+    "cta": "pergunta",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://www.cpuid.com/softwares/cpu-z.html",
+          "botao": "Baixar CPU-Z"
+        },
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nCPU-Z, aba Memory, campo Channel #: Dual (ou 2 x 64-bit) na DDR4 e 4 x 32-bit na DDR5 é o certo. Com 2 pentes, usa os slots que o manual da placa indica (na maioria, A2 e B2)."
+    },
+    "legenda": "Dual channel: 2 pentes no lugar errado deixam o PC mais lento, e o CPU-Z mostra isso em 10 segundos 👇\n\nAbre o CPU-Z, vai em Memory e olha o Channel #:\n• Single com 2 pentes = memória num canal só\n• Dual ou 2 x 64-bit (DDR4) = certo\n• 4 x 32-bit (DDR5) = certo\n• Slots vizinhos são do mesmo canal: na maioria das placas o certo é A2 e B2 (confere no manual)\n\nSeu PC tem 2 pentes? Confere aí e me diz nos comentários: tá Dual ou Single?\n\nSalva pra testar depois e manda pra aquele amigo que montou o PC sozinho.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\nQuer ver o que mais o PC está perdendo? O DT Boost, otimizador grátis do canal pra Windows 10 e 11, mede antes e depois e desfaz tudo: https://dtboost.pages.dev/\n\n#dualchannel #memoriaram #pcgamer #montarpc #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "2 pentes ≠ ==dual channel==",
+        "fala": "Seu PC tem dois pentes de memória e continua lento? Pode não estar em dual channel.",
+        "visual": {
+          "tipo": "ram",
+          "pentes": 2,
+          "rotulo": "DDR4 8GB"
+        }
+      },
+      {
+        "titulo": "Abre o ==CPU-Z==",
+        "fala": "Abre o CPU-Z, que é grátis, e vai na aba Memory.",
+        "visual": {
+          "tipo": "cpuz",
+          "campos": [
+            [
+              "Type",
+              "DDR4"
+            ],
+            [
+              "Size",
+              "16 GBytes"
+            ],
+            [
+              "Channel #",
+              "Single"
+            ]
+          ],
+          "destaque": 2
+        }
+      },
+      {
+        "titulo": "==Single== é o problema",
+        "fala": "Olha o campo Channel. Single com dois pentes quer dizer que a memória tá num canal só.",
+        "visual": {
+          "tipo": "cpuz",
+          "campos": [
+            [
+              "Type",
+              "DDR4"
+            ],
+            [
+              "Size",
+              "16 GBytes"
+            ],
+            [
+              "Channel #",
+              "Single"
+            ]
+          ],
+          "destaque": 2
+        }
+      },
+      {
+        "titulo": "O que é ==certo==",
+        "fala": "Dual, ou dois por sessenta e quatro, tá certo. Na DDR5, o certo é quatro por trinta e dois.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Dual = ok",
+            "2 x 64-bit = ok",
+            "DDR5: 4 x 32-bit = ok"
+          ]
+        }
+      },
+      {
+        "titulo": "O erro: ==slots vizinhos==",
+        "fala": "O erro clássico é colocar os pentes um do lado do outro. Esses dois slots são do mesmo canal.",
+        "visual": {
+          "tipo": "slots",
+          "usados": [
+            0,
+            1
+          ],
+          "certo": false
+        }
+      },
+      {
+        "titulo": "O certo: ==A2 e B2==",
+        "fala": "Na maioria das placas, o certo é o segundo e o quarto slot. Confere no manual da sua placa.",
+        "visual": {
+          "tipo": "slots",
+          "usados": [
+            1,
+            3
+          ],
+          "certo": true
+        }
+      },
+      {
+        "titulo": "Mesma memória, ==sem gastar==",
+        "fala": "Troca, abre o CPU-Z de novo e confere: Dual. Mesma memória, sem gastar nada.",
+        "visual": {
+          "tipo": "cpuz",
+          "campos": [
+            [
+              "Type",
+              "DDR4"
+            ],
+            [
+              "Size",
+              "16 GBytes"
+            ],
+            [
+              "Channel #",
+              "Single"
+            ]
+          ],
+          "destaque": 2,
+          "para": "Dual"
+        }
+      },
+      {
+        "titulo": "Tá ==Dual ou Single==?",
+        "fala": "Confere aí e me fala nos comentários: tá dual ou single? Salva pra testar depois.",
+        "visual": {
+          "tipo": "flash"
+        }
+      }
+    ]
+  },
+  {
     "id": "N027",
     "status": "pendente",
     "fonte": "roteiro",

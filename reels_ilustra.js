@@ -30,6 +30,30 @@ function ilustra(v, t, p, c) {
         return `<div class="br${on ? " sel" : ""}${fl}">${esc(l)}<span>[${esc(val)}]</span></div>`; }).join("")}
       <div class="bf">F10: Salvar e sair · Esc: Voltar</div></div>`;
   }
+  if (v.tipo === "cpuz") {
+    // Janela do CPU-Z na aba Memory; "para" troca o valor do campo em destaque no meio da cena.
+    const vira = v.para && p > 0.55, tabs = ["CPU", "Caches", "Mainboard", "Memory", "SPD", "Graphics"];
+    return `<div class="cpuz" style="opacity:${k};transform:scale(${0.9 + 0.1 * k})"><div class="zh">CPU-Z</div>
+      <div class="zt">${tabs.map(x => `<span class="${x === "Memory" ? "on" : ""}">${x}</span>`).join("")}</div>
+      <div class="zg">General</div>
+      ${v.campos.map(([l, x], i) => { const on = i === v.destaque && p > 0.25, val = on && vira ? v.para : x;
+        return `<div class="zr${on ? " sel" : ""}${on && vira && p < 0.68 ? " fl" : ""}"><small>${esc(l)}</small><span>${esc(val)}</span></div>`; }).join("")}</div>`;
+  }
+  if (v.tipo === "slots") {
+    // Placa-mãe com 4 slots (A1 A2 B1 B2); "usados" = índices com pente; "certo" marca ✓ ou ✗.
+    const nomes = ["A1", "A2", "B1", "B2"], kk = ease((t - 0.3) / 0.6);
+    const slot = (n, i) => { const x = 330 + i * 130, tem = (v.usados || []).includes(i);
+      return `<rect x="${x}" y="60" width="70" height="560" rx="10" fill="#0b0f14" stroke="${tem ? "var(--cor)" : "#8886"}" stroke-width="5"/>
+        ${tem ? `<rect x="${x + 8}" y="${70 - (1 - kk) * 700}" width="54" height="540" rx="6" fill="var(--cor)" opacity=".85"/>` : ""}
+        <text x="${x + 35}" y="680" text-anchor="middle" font-size="44" font-weight="900" fill="${tem ? "var(--cor)" : "#888b"}">${n}</text>`; };
+    const marca = v.certo === undefined || p < 0.45 ? "" : v.certo
+      ? `<text x="450" y="820" text-anchor="middle" font-size="90" font-weight="900" fill="#22c55e">✓ DUAL</text>`
+      : `<text x="450" y="820" text-anchor="middle" font-size="90" font-weight="900" fill="#ef4444">✗ SINGLE</text>`;
+    return `<div class="ilu" style="opacity:${k}"><svg viewBox="0 0 900 860" width="100%">
+      <rect x="20" y="20" width="860" height="700" rx="24" fill="#16301f" stroke="#2f5d3d" stroke-width="4"/>
+      <rect x="60" y="220" width="210" height="210" rx="14" fill="#9ca3af"/><text x="165" y="340" text-anchor="middle" font-size="46" font-weight="900" fill="#1f2937">CPU</text>
+      ${nomes.map(slot).join("")}${marca}</svg></div>`;
+  }
   if (v.tipo === "gerenciador") {
     const pts = Array.from({length: 30}, (_, i) => `${i * 22},${120 - 50 * Math.abs(Math.sin(i * 0.7 + t))}`).join(" ");
     return `<div class="card ger" style="opacity:${k}"><div class="gt">Gerenciador de Tarefas</div><div class="gc">

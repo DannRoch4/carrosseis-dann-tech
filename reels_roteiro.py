@@ -19,6 +19,8 @@ Visuais ("visual.tipo"):
   · gerenciador {aba, total, campos [[rótulo, valor]], destaque} · gpu {uso, temp} · fps {media, low, picos}
   · dispositivos {rotulos [a, b], sentido "pc>cel"|"cel>pc", espelho} · ssd {saude} · gargalo {cpu, gpu}
   · whatsapp {nome, msgs [["eu"|"ia", texto]]} · precos {produto, lojas [[nome, preço]], nota}
+  · cpuz {campos [[rótulo, valor]], destaque, para} (aba Memory; "para" troca o valor em destaque)
+  · slots {usados [índices 0-3 de A1 A2 B1 B2], certo true|false}
   foto aceita "foco": [x, y, largura, altura] (0-1) pra dar zoom e destacar um trecho do print.
 Tema (rodízio pelo id se faltar): neon, rosa, creme, verde.
 Vídeo: saida/<id>/reels.mp4. A voz e o render reaproveitam o reels_motion.py.
@@ -109,6 +111,16 @@ body.creme #tit .hl{font-family:'Instrument Serif',serif;font-style:italic;font-
 .bios .br span{color:#fde047}
 .bios .sel{background:#1d4ed8}
 .bios .fl{background:#fde047;color:#0a1a33}.bios .fl span{color:#0a1a33}
+.cpuz{position:absolute;inset:0;background:#f0f0f0;border:4px solid #4a6fa5;border-radius:14px;font-family:Tahoma,'Segoe UI',sans-serif;color:#111;overflow:hidden}
+.cpuz .zh{background:#4a6fa5;color:#fff;padding:18px 28px;font-size:40px;font-weight:700}
+.cpuz .zt{display:flex;gap:6px;padding:14px 18px 0;font-size:28px;border-bottom:3px solid #9aa7b8}
+.cpuz .zt span{padding:10px 14px;border:2px solid #b9c2cf;border-bottom:none;border-radius:8px 8px 0 0;color:#444}
+.cpuz .zt .on{background:#fff;color:#000;font-weight:700}
+.cpuz .zg{margin:24px 28px 6px;font-size:30px;color:#4a6fa5;font-weight:700}
+.cpuz .zr{display:flex;justify-content:space-between;align-items:center;margin:14px 28px;padding:18px 22px;font-size:44px;background:#fff;border:2px solid #c9d1dc;border-radius:8px}
+.cpuz .zr small{font-size:36px;color:#555}.cpuz .zr span{font-weight:700}
+.cpuz .sel{border:5px solid var(--cor);box-shadow:0 0 0 6px #0002}
+.cpuz .fl{background:var(--cor)}
 .bios .bf{position:absolute;bottom:0;left:0;right:0;padding:16px 28px;font-size:26px;color:#93a4c3;border-top:2px solid #1e3a8a}
 .ger{padding:0}.ger .gt{padding:18px 30px;font-size:30px;opacity:.8;border-bottom:2px solid var(--borda)}
 .ger .gc{display:flex;height:calc(100% - 70px)}.ger .gl{width:230px;padding:20px;border-right:2px solid var(--borda)}
@@ -264,7 +276,7 @@ function quadro(c, i, t, tot, g) {
   $("flash").style.display = fl ? "flex" : "none";
   if (fl) { const k = back(t / 0.35); $("flash").innerHTML = `<div style="position:absolute;inset:-60%;background:repeating-conic-gradient(#0000 0 7deg,#ffffff1f 7deg 14deg);transform:rotate(${G * 22}deg)"></div>
     <div style="position:relative;transform:scale(${(0.7 + 0.3 * k) * (1 + 0.04 * Math.sin(G * 5))})">${esc(c.titulo.replace(/==/g, ""))}</div>`; return; }
-  $("kw").style.display = i > 0 && v.tipo !== "cta" ? "block" : "none";
+  $("kw").style.display = KW && i > 0 && v.tipo !== "cta" ? "block" : "none";
   $("kw").textContent = `Comenta "${KW}" 👇`;
   $("tit").className = i === 0 ? "g" : "";
   $("tit").innerHTML = titulo(c, t);
@@ -350,7 +362,7 @@ def quadros(item: dict):
     cenas = preparar_cenas(item)
     pasta = ROOT / "saida" / item["id"] / "quadros"
     pasta.mkdir(parents=True, exist_ok=True)
-    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": item["palavra_chave"], "tema": tema(item)}
+    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": "" if item.get("cta") else item["palavra_chave"], "tema": tema(item)}
     with sync_playwright() as p:
         nav = p.chromium.launch()
         pg = nav.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=0.5)
@@ -370,7 +382,7 @@ def gerar(item: dict) -> Path:
     cenas = preparar_cenas(item)
     destino = ROOT / "saida" / item["id"] / "reels.mp4"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": item["palavra_chave"], "tema": tema(item)}
+    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": "" if item.get("cta") else item["palavra_chave"], "tema": tema(item)}
     musica = ROOT / "assets" / "musica.mp3"
     with tempfile.TemporaryDirectory() as d:
         pasta = Path(d)
@@ -414,7 +426,7 @@ def previa(item: dict):
     cenas = preparar_cenas(item)
     pasta = ROOT / "saida" / item["id"] / "previa"
     pasta.mkdir(parents=True, exist_ok=True)
-    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": item["palavra_chave"], "tema": tema(item)}
+    dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": "" if item.get("cta") else item["palavra_chave"], "tema": tema(item)}
     trechos, ini = [], 0.0
     for i, c in enumerate(cenas):
         c["dur"] = 3.5

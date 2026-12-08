@@ -44,18 +44,18 @@ for p in pend:
 import random
 from horario import BRT, decidir
 random.seed(1)
-DIAS = {0, 2, 4}  # mesmo --dias do postar.yml
+DIAS = {1, 3}  # mesmo --dias do postar.yml
 ult = max((datetime.fromisoformat(p["postado_em"]) for p in f if p.get("postado_em")), default=datetime.now(BRT))
 postados, falhas = [ult.astimezone(BRT)], []
 inicio = postados[0].replace(minute=7, second=0, microsecond=0)
 for i in range(14 * 96):
     agora = inicio + timedelta(minutes=15 * i)
     if random.random() < 0.8 or agora <= postados[-1]: continue
-    alvo = decidir(agora, postados, (12,), DIAS)  # carrossel: seg/qua/sex às 12h (desde 05/12/2026)
+    alvo = decidir(agora, postados, (15,), DIAS)  # carrossel: ter/qui às 15h (desde 08/12/2026)
     if alvo: postados.append(max(alvo, agora) + timedelta(minutes=3))
 dia = inicio.replace(hour=0, minute=0)
 for d in range(1, 13):
-    for h, ate in ((12, 23),):
+    for h, ate in ((15, 23),):
         alvo = dia.replace(hour=h) + timedelta(days=d)
         if alvo.weekday() not in DIAS: continue
         n = sum(1 for t in postados if alvo - timedelta(minutes=30) <= t < alvo + timedelta(hours=ate))
@@ -83,7 +83,9 @@ for r in reels:
     if not alvo: erros.append(f"{r['id']}: entrega {r.get('entrega')!r} não existe no fila.json"); continue
     if r.get("palavra_chave") != alvo.get("palavra_chave"):
         erros.append(f"{r['id']}: palavra_chave {r.get('palavra_chave')} ≠ {alvo.get('palavra_chave')} do post {alvo['id']}")
-    if f'"{r.get("palavra_chave")}"' not in r.get("legenda", ""): erros.append(f"{r['id']}: legenda sem a palavra-chave")
+    # "cta": "pergunta" | "salvar" = teste de CTA sem "Comenta X" (decisão de 08/12/2026); o bot segue entregando a palavra-chave
+    if r.get("cta") not in (None, "pergunta", "salvar"): erros.append(f"{r['id']}: cta inválido {r.get('cta')!r}")
+    if not r.get("cta") and f'"{r.get("palavra_chave")}"' not in r.get("legenda", ""): erros.append(f"{r['id']}: legenda sem a palavra-chave")
     if len(r.get("legenda", "")) > 2200: erros.append(f"{r['id']}: legenda >2200")
     if len(r.get("legenda", "").split("\n")[0]) > 125: avisos.append(f"{r['id']}: 1ª linha da legenda >125")
 rasc = sum(1 for r in reels if r["status"] == "rascunho")

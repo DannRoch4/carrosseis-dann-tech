@@ -17,8 +17,8 @@ if ($Rodar) {
     exit $LASTEXITCODE
 }
 
-# Posts às 07h, 12h e 21h; o segundo horário de cada um cobre post atrasado.
-$gatilhos = @('07:20', '08:30', '12:20', '13:30', '21:20', '22:30' | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ })
+# Carrossel ter e qui às 15h; o segundo horário cobre post atrasado.
+$gatilhos = @('15:20', '16:30', '18:00' | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ })
 $gatilhos += New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
 $acao = New-ScheduledTaskAction -Execute 'conhost.exe' -WorkingDirectory $PSScriptRoot `
     -Argument "--headless powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Rodar"
