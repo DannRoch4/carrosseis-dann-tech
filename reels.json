@@ -1490,7 +1490,7 @@
   },
   {
     "id": "N027",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N027.mp4",
     "tema": "verde",
@@ -1564,7 +1564,9 @@
           "premio": "o link"
         }
       }
-    ]
+    ],
+    "media_id": "18347854357256770",
+    "postado_em": "2026-12-09T16:00:36+00:00"
   },
   {
     "id": "N028",
@@ -4562,5 +4564,12 @@
     "youtube_id": "nAgaXWcaOvI",
     "titulo": "Muse da Meta chegou ao Brasil: a IA que faz tarefas por você, até pelo WhatsApp 👇#muse #iamuse",
     "publicado": "2026-12-05"
+  },
+  {
+    "id": "R70",
+    "status": "rascunho",
+    "youtube_id": "gPdAqhOzoyU",
+    "titulo": "Espelhar celular Android no PC de graça: controla o celular pelo mouse e teclado com o scrcpy 👇",
+    "publicado": "2026-12-09"
   }
 ]
