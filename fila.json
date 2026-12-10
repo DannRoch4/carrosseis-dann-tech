@@ -2235,7 +2235,7 @@
   },
   {
     "id": "028",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "TEMPERATURA",
     "promessa": 12,
     "legenda": "PC esquentando muito? 12 jeitos de baixar a temperatura do PC e do notebook sem gastar 👇\n\nComenta \"TEMPERATURA\" que eu te mando o PDF com os 12 no direct.\n\n• Limpar poeira e trocar pasta térmica\n• Fluxo de ar no gabinete\n• Ver temperatura da CPU e GPU\n• Notebook gamer esquentando\n\nSalva pra não esquecer e compartilha com aquele amigo que joga com o notebook em cima da cama.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#pcgamer #temperatura #notebook #dicasdepc",
@@ -2294,7 +2294,27 @@
         "titulo": "12/ Sinais de alerta",
         "texto": "Desligamento sozinho durante jogo e ventoinha sempre no máximo pedem limpeza já."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/Dgx3pTRjw7f/",
+    "media_id": "18151253773576339",
+    "postado_em": "2026-12-10T19:08:44+00:00",
+    "youtube": {
+      "texto": "Calor deixa o PC lento, desliga do nada e encurta a vida das peças.\n\nQuase sempre dá pra resolver sem comprar nada.\n\nAqui estão 7 dos 12 jeitos:\n\nQuer o PDF completo? Comenta \"TEMPERATURA\" no post do Instagram:\n👉 https://www.instagram.com/p/Dgx3pTRjw7f/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/028.pdf"
   },
   {
     "id": "032",
