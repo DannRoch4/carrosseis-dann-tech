@@ -50,6 +50,8 @@ def legenda(p):  # Threads aceita até 500 caracteres
 fila = {p["id"]: p for p in json.loads((ROOT / "fila.json").read_text(encoding="utf-8"))}
 for pid in sys.argv[1:]:
     imgs = sorted((ROOT / "saida" / pid).glob("*.jpg"))[:20]
+    if not imgs:
+        sys.exit(f"Threads {pid}: sem imagens em saida/{pid} (o branch midia só guarda o último post)")
     filhos = []
     for img in imgs:
         c = post("me/threads", media_type="IMAGE", image_url=f"{BASE}/saida/{pid}/{img.name}", is_carousel_item="true")

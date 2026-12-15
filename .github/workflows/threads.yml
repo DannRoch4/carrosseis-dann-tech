@@ -16,7 +16,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      # saida/ não vai pro git: as imagens do último post ficam no branch "midia" (sobrescrito a cada post)
+      - id: midia
+        run: |
+          git fetch -q --depth 1 origin midia
+          git checkout FETCH_HEAD -- saida
+          echo "sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
       - env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.midia.outputs.sha }}
         run: python threads.py ${{ inputs.ids }}
