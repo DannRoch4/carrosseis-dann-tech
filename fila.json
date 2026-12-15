@@ -2318,7 +2318,7 @@
   },
   {
     "id": "032",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "MONITOR",
     "legenda": "Seu monitor de 144 Hz pode estar rodando em 60 Hz: como mudar a taxa de atualização no Windows 11 👇\n\nComenta \"MONITOR\" que eu te mando o vídeo com o passo a passo no direct.\n\n• Taxa de atualização do monitor\n• Monitor 144 Hz e 165 Hz\n• Configuração de tela no Windows 11\n\nSalva pra não esquecer e compartilha com aquele amigo que comprou monitor gamer e nunca mexeu nisso.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#monitor #windows11 #pcgamer #fps",
     "rodape": "Comenta ==\"MONITOR\"== pra receber o vídeo no direct.",
@@ -2355,7 +2355,25 @@
           "botao": "Assistir vídeo"
         }
       ]
-    }
+    },
+    "permalink": "https://www.instagram.com/p/Dg_AySkDfv3/",
+    "media_id": "17901092682417665",
+    "postado_em": "2026-12-15T21:38:44+00:00",
+    "youtube": {
+      "texto": "Você comprou monitor de 144 Hz.\n\nMas o Windows pode estar usando 60 Hz desde o primeiro dia.\n\nOlha como conferir:\n\nQuer o link? Comenta \"MONITOR\" no post do Instagram:\n👉 https://www.instagram.com/p/Dg_AySkDfv3/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-yt-07.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/032.pdf"
   },
   {
     "id": "111",
