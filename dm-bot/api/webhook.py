@@ -47,13 +47,14 @@ YOUTUBE_URL = os.environ.get("YOUTUBE_URL") or \
     "https://www.youtube.com/channel/UCDdaJ7XIoqfCI-aYctIG4Qw/?sub_confirmation=1"
 
 
-def _req(metodo: str, caminho: str, corpo: dict | None = None, params: dict | None = None) -> dict:
+def _req(metodo: str, caminho: str, corpo: dict | None = None, params: dict | None = None,
+         token: str | None = None) -> dict:
     url = f"{API}/{caminho}"
     if params:
         url += "?" + urllib.parse.urlencode(params)
     dados = json.dumps(corpo).encode() if corpo is not None else None
     r = urllib.request.Request(url, data=dados, method=metodo, headers={
-        "Authorization": f"Bearer {os.environ['IG_ACCESS_TOKEN']}",
+        "Authorization": f"Bearer {token or os.environ['IG_ACCESS_TOKEN']}",
         "Content-Type": "application/json",
     })
     try:
@@ -72,6 +73,30 @@ def _meu_id() -> str:
     if not _MEU_ID:
         _MEU_ID = os.environ.get("IG_USER_ID") or str(_req("GET", "me", params={"fields": "user_id"}).get("user_id", ""))
     return _MEU_ID
+
+
+_TOKEN_PAGINA: str | None = None
+
+
+def _token_pagina() -> str:
+    """Token da Página ligada ao IG do bot (a API de perfil do usuário exige token de Página)."""
+    global _TOKEN_PAGINA
+    if _TOKEN_PAGINA is None:
+        _TOKEN_PAGINA = ""
+        contas = _req("GET", "me/accounts", params={"fields": "access_token,instagram_business_account"})
+        for p in contas.get("data", []):
+            if str((p.get("instagram_business_account") or {}).get("id", "")) == _meu_id():
+                _TOKEN_PAGINA = p.get("access_token", "")
+                break
+    return _TOKEN_PAGINA
+
+
+def _perfil(usuario: str) -> dict:
+    campos = {"fields": "username,is_user_follow_business"}
+    perfil = _req("GET", usuario, params=campos)
+    if not perfil and HOST == "graph.facebook.com" and _token_pagina():
+        perfil = _req("GET", usuario, params=campos, token=_token_pagina())
+    return perfil
 
 
 def _normalizar(s: str) -> str:
@@ -187,7 +212,7 @@ def tratar_postback(evento: dict):
         return
     post_id = payload[4:]
     usuario = evento["sender"]["id"]
-    perfil = _req("GET", usuario, params={"fields": "username,is_user_follow_business"})
+    perfil = _perfil(usuario)
     if perfil.get("is_user_follow_business"):
         post = _post_por_id(post_id) or {}
         link = post.get("link_dm")  # entrega um link (ex.: vídeo) no lugar do PDF
