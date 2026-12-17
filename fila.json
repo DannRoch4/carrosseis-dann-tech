@@ -2377,7 +2377,7 @@
   },
   {
     "id": "111",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "MEMREDUCT",
     "legenda": "PC com pouca RAM travando? Programa grátis que libera memória no Windows com 1 clique 👇\n\nComenta \"MEMREDUCT\" que eu te mando o link oficial no direct.\n\n• Mem Reduct: grátis, sem propaganda e de código aberto\n• Uso da RAM em % no relógio do Windows\n• Limpar memória com 1 clique ou Ctrl + F1\n• Limpeza automática quando a RAM enche\n• Ajuda PC e notebook com 4 a 8 GB de RAM\n\nSalva pra não esquecer e compartilha com aquele amigo que tem PC lento com pouca memória.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#pclento #memoriaram #windows11 #dicasdewindows",
     "rodape": "Comenta ==\"MEMREDUCT\"== pra receber o link oficial.",
@@ -2423,7 +2423,27 @@
           "botao": "Baixar Mem Reduct"
         }
       ]
-    }
+    },
+    "permalink": "https://www.instagram.com/p/DhEFIEEiXKC/",
+    "media_id": "17894770866687161",
+    "postado_em": "2026-12-17T20:52:55+00:00",
+    "youtube": {
+      "texto": "Seu PC com pouca RAM vive travando?\n\nTem um programa grátis que libera memória com 1 clique.\n\nOlha o que ele faz:\n\nQuer o link? Comenta \"MEMREDUCT\" no post do Instagram:\n👉 https://www.instagram.com/p/DhEFIEEiXKC/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/111.pdf"
   },
   {
     "id": "072",
