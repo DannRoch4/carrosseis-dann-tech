@@ -2078,7 +2078,7 @@
   },
   {
     "id": "N034",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N034.mp4",
     "tema": "creme",
@@ -2172,7 +2172,9 @@
           "premio": "o link"
         }
       }
-    ]
+    ],
+    "media_id": "18022233623777755",
+    "postado_em": "2026-12-17T17:12:48+00:00"
   },
   {
     "id": "N035",
