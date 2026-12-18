@@ -2334,7 +2334,7 @@
   },
   {
     "id": "N037",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N037.mp4",
     "tema": "rosa",
@@ -2420,7 +2420,9 @@
           "premio": "o link"
         }
       }
-    ]
+    ],
+    "media_id": "18133072637499280",
+    "postado_em": "2026-12-18T20:51:41+00:00"
   },
   {
     "id": "N038",
