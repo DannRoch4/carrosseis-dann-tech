@@ -2258,7 +2258,7 @@
   },
   {
     "id": "N036",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N036.mp4",
     "tema": "neon",
@@ -2328,7 +2328,9 @@
           "premio": "o link"
         }
       }
-    ]
+    ],
+    "media_id": "18115209137625335",
+    "postado_em": "2026-12-18T16:44:57+00:00"
   },
   {
     "id": "N037",
@@ -4594,5 +4596,12 @@
     "youtube_id": "DqoiUeHU4fU",
     "titulo": "Truque escondido na pesquisa do Windows 11 #windows11 #tech",
     "publicado": "2026-12-12"
+  },
+  {
+    "id": "R72",
+    "status": "rascunho",
+    "youtube_id": "K9bUY4KyXX4",
+    "titulo": "Jogo travando com FPS alto? Isso é stutter, e o FPS médio esconde 👇 #windows",
+    "publicado": "2026-12-18"
   }
 ]
