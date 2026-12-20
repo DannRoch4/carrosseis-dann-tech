@@ -6,7 +6,8 @@ POST /api/lead  {"email", "telefone", "palavra", "origem", "consentimento": true
   - Com BREVO_API_KEY (e opcional BREVO_LIST_ID), também cria/atualiza o contato no Brevo.
   - Resposta: {"ok": true, "entrega": {"texto", "botoes": [{"url", "botao"}], "pdf"}} lida do main no GitHub.
 
-Variáveis (Vercel): BLOB_READ_WRITE_TOKEN (criada ao ligar o Blob), BREVO_API_KEY, BREVO_LIST_ID, REPO_RAW_URL.
+Variáveis (Vercel): BLOB_READ_WRITE_TOKEN (criada ao ligar o Blob), BREVO_API_KEY, BREVO_REMETENTE (e-mail validado
+no Brevo; com ele, o material também vai por e-mail), BREVO_LIST_ID, REPO_RAW_URL.
 """
 import datetime as dt
 import hashlib
@@ -19,7 +20,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler
 
 RAW = os.environ.get("REPO_RAW_URL", "https://raw.githubusercontent.com/DannRoch4/carrosseis-dann-tech/main")
-CONSENTIMENTO = "Aceito receber conteúdos e novidades do Dann Tech por e-mail e WhatsApp. Posso sair quando quiser."
+CONSENTIMENTO = "Aceito receber conteúdos e novidades do Dann Tech por e-mail (e WhatsApp, se informei). Posso sair quando quiser."
 EMAIL = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[a-z]{2,}$", re.I)
 
 
@@ -83,6 +84,37 @@ def salvar_brevo(lead: dict):
         print("Brevo", e.code, e.read()[:300])
 
 
+IG, YT = "https://www.instagram.com/dann.tech/", "https://www.youtube.com/channel/UCDdaJ7XIoqfCI-aYctIG4Qw/?sub_confirmation=1"
+
+
+def enviar_email(email: str, titulo: str, ent: dict) -> bool:
+    """Manda o material por e-mail pelo Brevo (precisa de BREVO_API_KEY e BREVO_REMETENTE validado lá)."""
+    chave, de = os.environ.get("BREVO_API_KEY"), os.environ.get("BREVO_REMETENTE")
+    if not (chave and de):
+        return False
+    import html as h
+    bt = lambda url, txt, cor="#0ea5e9": (f'<p style="margin:14px 0"><a href="{h.escape(url)}" style="display:inline-block;background:{cor};'
+                                         f'color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:700">{h.escape(txt)}</a></p>')
+    corpo = f'<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#111"><h2>{h.escape(titulo)}</h2>'
+    if ent.get("texto"):
+        corpo += f'<div style="white-space:pre-line;background:#f3f5f8;border-radius:10px;padding:16px;line-height:1.5">{h.escape(ent["texto"])}</div>'
+    if ent.get("pdf"):
+        corpo += bt(ent["pdf"], "Baixar o PDF completo")
+    for b in ent.get("botoes") or []:
+        corpo += bt(b["url"], b.get("botao", "Abrir"), "#334155")
+    corpo += ('<p style="margin-top:26px"><b>Tem dica nova todo dia:</b></p>' + bt(YT, "Inscrever no YouTube", "#ff0033")
+              + bt(IG, "Seguir no Instagram", "#d62976") + '<p style="color:#888;font-size:12px">Você recebeu porque pediu este material no site do Dann Tech.</p></div>')
+    r = urllib.request.Request("https://api.brevo.com/v3/smtp/email", method="POST", headers={"api-key": chave, "content-type": "application/json", "accept": "application/json"},
+                               data=json.dumps({"sender": {"name": "Dann Tech", "email": de}, "to": [{"email": email}],
+                                                "subject": f"Seu guia: {titulo}", "htmlContent": corpo}).encode())
+    try:
+        urllib.request.urlopen(r, timeout=15).read()
+        return True
+    except urllib.error.HTTPError as e:
+        print("Brevo e-mail", e.code, e.read()[:300])
+        return False
+
+
 class handler(BaseHTTPRequestHandler):
     def _resp(self, cod: int, dados: dict):
         corpo = json.dumps(dados, ensure_ascii=False).encode()
@@ -105,8 +137,8 @@ class handler(BaseHTTPRequestHandler):
         email, tel = (d.get("email") or "").strip().lower(), telefone(d.get("telefone", ""))
         if not EMAIL.match(email):
             return self._resp(400, {"ok": False, "erro": "Confere o e-mail."})
-        if not tel:
-            return self._resp(400, {"ok": False, "erro": "Confere o WhatsApp com DDD."})
+        if (d.get("telefone") or "").strip() and not tel:
+            return self._resp(400, {"ok": False, "erro": "Confere o WhatsApp com DDD (ou deixa em branco)."})
         if d.get("consentimento") is not True:
             return self._resp(400, {"ok": False, "erro": "Marca a caixa de consentimento pra continuar."})
         lead = {"email": email, "telefone": tel, "palavra": _norm(d.get("palavra", "")),
@@ -118,8 +150,9 @@ class handler(BaseHTTPRequestHandler):
             print("Erro Blob", e)
             return self._resp(500, {"ok": False, "erro": "Falhou ao salvar. Tenta de novo em instantes."})
         salvar_brevo(lead)
-        print("Lead salvo", lead["palavra"], lead["origem"])
-        return self._resp(200, {"ok": True, "entrega": ent})
+        enviado = enviar_email(email, d.get("titulo") or lead["palavra"], ent)
+        print("Lead salvo", lead["palavra"], lead["origem"], "email" if enviado else "sem email")
+        return self._resp(200, {"ok": True, "entrega": ent, "email_enviado": enviado})
 
     def do_GET(self):
         self._resp(405, {"ok": False})

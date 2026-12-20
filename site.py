@@ -67,16 +67,16 @@ SEGUIR = f"""<div class="seg" style="margin-top:14px"><a class="bt yt" href="{YT
 
 FORM = """<div class="box" id="box"><h2>Recebe o guia completo</h2><p class="sub" style="margin:0">{oferta}</p>
 <form id="f"><label>E-mail</label><input type="email" name="email" required autocomplete="email" placeholder="voce@email.com">
-<label>WhatsApp (com DDD)</label><input type="tel" name="telefone" required autocomplete="tel" placeholder="(11) 91234-5678">
+<label>WhatsApp com DDD <span style="opacity:.6;font-weight:500">(opcional)</span></label><input type="tel" name="telefone" autocomplete="tel" placeholder="(11) 91234-5678">
 <input class="oculto" name="site" tabindex="-1" autocomplete="off">
-<label class="ck"><input type="checkbox" name="consentimento" required>Aceito receber conteúdos e novidades do Dann Tech por e-mail e WhatsApp. Posso sair quando quiser. <a href="/politica/">Privacidade</a></label>
+<label class="ck"><input type="checkbox" name="consentimento" required>Aceito receber conteúdos e novidades do Dann Tech por e-mail (e WhatsApp, se informei). Posso sair quando quiser. <a href="/politica/">Privacidade</a></label>
 <button>Quero o guia</button><p class="erro" id="erro"></p></form></div>
 <script>
-const f=document.getElementById("f"),o=new URLSearchParams(location.search).get("o")||document.referrer.replace(/^https?:\\/\\/(www\\.)?([^./]+).*/,"$2")||"site";
+const f=document.getElementById("f"),rf=document.referrer.includes(location.host)?"":document.referrer.replace(/^https?:\\/\\/(www\\.)?([^./]+).*/,"$2"),o=new URLSearchParams(location.search).get("o")||rf||"site";
 f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector("button");b.disabled=true;b.textContent="Enviando...";
-const d=Object.fromEntries(new FormData(f));d.consentimento=f.consentimento.checked;d.palavra="{kw}";d.origem=o;
+const d=Object.fromEntries(new FormData(f));d.consentimento=f.consentimento.checked;d.palavra="{kw}";d.origem=o;d.titulo=document.title.split(" | ")[0];
 try{const r=await fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});const j=await r.json();
-if(!j.ok)throw new Error(j.erro||"Erro");const en=j.entrega;let h="<h2>Pronto! Aqui está 👇</h2>";
+if(!j.ok)throw new Error(j.erro||"Erro");const en=j.entrega;let h="<h2>Pronto! Aqui está 👇</h2>"+(j.email_enviado?"<p class='sub' style='margin:6px 0 0'>Também mandei pro seu e-mail (olha o spam se não achar).</p>":"");
 if(en.texto)h+=`<div class="ent">${en.texto.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</div>`;
 if(en.pdf)h+=`<a class="bt" href="${en.pdf}">Baixar o PDF completo</a>`;
 for(const x of en.botoes||[])h+=`<a class="bt sec" href="${x.url}">${x.botao}</a>`;
@@ -123,7 +123,7 @@ def gerar():
     (OUT / "index.html").write_text(pagina("Dann Tech", corpo, "Dicas de Windows, PC e IA do Dann Tech."), encoding="utf-8")
     (OUT / "politica").mkdir(exist_ok=True)
     priv = """<h1>Privacidade</h1><p class='sub'>Como o Dann Tech usa os seus dados (LGPD).</p>
-<div class='passo'><h3>O que guardamos</h3><p>E-mail, WhatsApp, o assunto da página e a data em que você pediu o material.</p></div>
+<div class='passo'><h3>O que guardamos</h3><p>E-mail, WhatsApp (se você informar), o assunto da página e a data em que você pediu o material.</p></div>
 <div class='passo'><h3>Pra quê</h3><p>Entregar o material pedido e mandar conteúdos e novidades do Dann Tech, como dicas, vídeos, programas e ofertas. Nunca vendemos nem passamos seus dados pra terceiros.</p></div>
 <div class='passo'><h3>Onde fica</h3><p>Em armazenamento privado da Vercel e na ferramenta de e-mail Brevo, só com acesso do Dann Tech.</p></div>
 <div class='passo'><h3>Sair ou apagar</h3><p>Todo e-mail tem link pra sair. Pra apagar seus dados, manda mensagem no direct do <a href='""" + IG + """'>@dann.tech</a> com o e-mail usado.</p></div>"""
