@@ -3326,6 +3326,550 @@
     ]
   },
   {
+    "id": "N057",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N057.mp4",
+    "palavra_chave": "ERRO99",
+    "tema": "neon",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\n1. Windows + I > Windows Update > Verificar atualizações (a Microsoft está mandando um reparo automático)\n2. Continuou o erro 0x800f081f? Windows + I > Sistema > Recuperação > Corrigir problemas usando o Windows Update > Reinstalar agora\n3. Mantém arquivos e programas, mas faz backup do que é importante antes\n4. Deixa na tomada e não desliga no meio"
+    },
+    "legenda": "Atualização do Windows 11 travando em 99% com erro 0x800f081f? A Microsoft confirmou e já tem correção 👇\n\nComenta \"ERRO99\" que eu te mando o passo a passo no direct.\n\n1. A atualização de dezembro (KB5135566) falha com erro 0x800f081f\n2. Windows Update > Verificar atualizações: chega um reparo automático\n3. Não resolveu? Sistema > Recuperação > Corrigir problemas usando o Windows Update > Reinstalar agora\n4. Mantém arquivos e programas, mas faz backup antes\n\nSalva pra não esquecer e compartilha com aquele amigo que tá com o Windows travado na atualização.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#windows11 #windowsupdate #pclento #dicasdepc #windows",
+    "cenas": [
+      {
+        "titulo": "Atualização do Windows ==travou em 99%==?",
+        "fala": "A atualização de dezembro do Windows onze tá travando em noventa e nove por cento? Não é só no seu PC.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Windows Update",
+          "itens": [
+            {
+              "k": "texto",
+              "t": "Atualização cumulativa 2026-12 (KB5135566)"
+            },
+            {
+              "k": "campo",
+              "t": "Status",
+              "v": "Falha 0x800f081f"
+            }
+          ],
+          "foco": 1,
+          "selo": [
+            "ERRO 0x800f081f",
+            "x"
+          ]
+        }
+      },
+      {
+        "rotulo": "O que é",
+        "titulo": "A Microsoft ==confirmou==",
+        "fala": "A própria Microsoft confirmou o erro. Acontece mais em PC que instalou a atualização opcional de outubro.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Erro 0x800f081f",
+            "Trava em 99%",
+            "Microsoft confirmou"
+          ]
+        }
+      },
+      {
+        "rotulo": "Passo 1",
+        "titulo": "Primeiro: ==verificar atualizações==",
+        "fala": "Confere aí. Windows mais I, Windows Update, e clica em Verificar atualizações. A Microsoft já tá mandando um reparo automático.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Windows Update",
+          "itens": [
+            {
+              "k": "texto",
+              "t": "Há atualizações disponíveis"
+            },
+            {
+              "k": "botao",
+              "t": "Verificar atualizações"
+            }
+          ],
+          "foco": 1
+        }
+      },
+      {
+        "rotulo": "Passo 2",
+        "titulo": "Não resolveu? ==Recuperação==",
+        "fala": "Continuou dando erro? Vai em Sistema, e depois em Recuperação.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Windows + I",
+            "Sistema",
+            "Recuperação"
+          ]
+        }
+      },
+      {
+        "rotulo": "Passo 3",
+        "titulo": "==Reinstalar agora==",
+        "fala": "Em Corrigir problemas usando o Windows Update, clica em Reinstalar agora. Ele reinstala o Windows e mantém seus arquivos e programas.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Recuperação",
+          "itens": [
+            {
+              "k": "grupo",
+              "t": "Corrigir problemas usando o Windows Update"
+            },
+            {
+              "k": "texto",
+              "t": "Reinstala a versão atual do Windows. Aplicativos, arquivos e configurações são mantidos."
+            },
+            {
+              "k": "botao",
+              "t": "Reinstalar agora"
+            }
+          ],
+          "foco": 2,
+          "selo": [
+            "MANTÉM SEUS ARQUIVOS",
+            "ok"
+          ]
+        }
+      },
+      {
+        "rotulo": "Atenção",
+        "titulo": "Deixa ==na tomada==",
+        "fala": "Demora um pouco. Deixa o PC na tomada e não desliga no meio.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Demora um pouco",
+            "Na tomada",
+            "Não desliga no meio"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Faz ==backup antes==",
+        "fala": "Detalhe: mesmo mantendo os arquivos, copia o que é importante antes. Por garantia.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Fotos",
+            "Documentos",
+            "Aí reinstala"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta erro noventa e nove que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "N058",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N058.mp4",
+    "palavra_chave": "WIN10",
+    "tema": "verde",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://support.microsoft.com/pt-br/windows/como-usar-o-aplicativo-verifica%C3%A7%C3%A3o-de-integridade-do-pc-9c8abd9b-03ba-4e67-81ef-36f37caa7844",
+          "botao": "Ver se aceita Win 11"
+        },
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\n1. Windows + R > winver: mostra se é Windows 10 ou 11\n2. Verificação de Integridade do PC (Microsoft) > Verificar agora: diz se o PC aceita o Windows 11\n3. Aceita? A atualização é gratuita pelo Windows Update\n4. Não aceita? Guarda num pendrive o instalador do último driver da NVIDIA pro Windows 10 (outubro de 2026)"
+    },
+    "legenda": "Windows 10 com placa NVIDIA: o driver de jogo parou de sair. Veja o que fazer 👇\n\nComenta \"WIN10\" que eu te mando o passo a passo no direct.\n\n1. Desde novembro de 2026, driver Game Ready novo só sai pro Windows 11\n2. No Windows 10: só correção de segurança, a cada 3 meses\n3. Win + R > winver mostra a sua versão\n4. Verificação de Integridade do PC diz se o seu PC aceita o Windows 11\n5. Não aceita? Guarda o último driver\n\nSalva pra não esquecer e compartilha com aquele amigo que ainda joga no Windows 10.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#nvidia #windows10 #windows11 #pcgamer #driver",
+    "cenas": [
+      {
+        "titulo": "Windows 10? A NVIDIA ==parou de te atualizar==",
+        "fala": "Usa Windows dez com placa NVIDIA? Desde novembro, driver novo de jogo só sai pro Windows onze.",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "WINDOWS 10",
+            "SEM DRIVER NOVO"
+          ],
+          "dir": [
+            "WINDOWS 11",
+            "DRIVER NOVO"
+          ]
+        }
+      },
+      {
+        "rotulo": "O que muda",
+        "titulo": "A placa ==continua funcionando==",
+        "fala": "Calma: a placa continua funcionando. Mas no Windows dez só vem correção de segurança, a cada três meses. Jogo novo fica sem driver otimizado.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Placa funciona",
+            "Só segurança",
+            "Jogo novo sem otimização"
+          ]
+        }
+      },
+      {
+        "rotulo": "Abrir",
+        "titulo": "Aperta ==Windows + R==",
+        "fala": "Confere aí qual Windows você usa. Aperta Windows mais R.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "⊞",
+            "R"
+          ]
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Digita ==winver==",
+        "fala": "Digita winver e dá Enter. Aparece se é Windows dez ou onze.",
+        "visual": {
+          "tipo": "executar",
+          "texto": "winver"
+        }
+      },
+      {
+        "rotulo": "Testar",
+        "titulo": "Seu PC ==aceita o 11==?",
+        "fala": "Pra saber se o seu PC aceita o Windows onze, baixa o Verificação de Integridade do PC, da Microsoft, e clica em Verificar agora.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Baixa o app da Microsoft",
+            "Verificar agora",
+            "Diz se aceita o Windows 11"
+          ]
+        }
+      },
+      {
+        "rotulo": "Aceitou",
+        "titulo": "Aceitou? ==É grátis==",
+        "fala": "Se aceitar, a atualização é gratuita, pelo próprio Windows Update.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Atualização gratuita",
+            "Pelo Windows Update"
+          ]
+        }
+      },
+      {
+        "rotulo": "Não aceita",
+        "titulo": "Não aceita? ==Guarda o driver==",
+        "fala": "Não aceita? Guarda num pendrive o instalador do último driver da NVIDIA pro Windows dez. Se precisar reinstalar, tá na mão.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Último driver: outubro",
+            "Guarda no pendrive"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta win dez que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "N059",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N059.mp4",
+    "palavra_chave": "TRADUZIR",
+    "tema": "rosa",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://support.claude.com/en/articles/19080023",
+          "botao": "Como usar"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nA tradução ao vivo do Claude está em beta pra quem assina Pro, Max ou Ultra, no app do iPhone e do Android. 50 idiomas. O passo a passo oficial está no botão abaixo.\n\nA Anthropic avisa: pode errar, não use pra situação médica, jurídica ou de emergência."
+    },
+    "legenda": "IA que traduz conversa ao vivo no celular: o Claude ganhou tradução em tempo real 👇\n\nComenta \"TRADUZIR\" que eu te mando o link no direct.\n\n1. Duas pessoas dividem o celular, cada uma fala no seu idioma\n2. O Claude mostra e fala a tradução\n3. 50 idiomas\n4. Beta pra Pro, Max e Ultra, no iPhone e no Android\n\nSalva pra próxima viagem e compartilha com aquele amigo que vai viajar pra fora.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#inteligenciaartificial #claude #ia #tradutor #viagem",
+    "cenas": [
+      {
+        "titulo": "O Claude agora ==traduz conversa ao vivo==",
+        "fala": "O Claude agora traduz uma conversa ao vivo, no celular. Você fala português, a outra pessoa fala inglês, e ele traduz em voz alta.",
+        "visual": {
+          "tipo": "whatsapp",
+          "nome": "Tradução ao vivo",
+          "msgs": [
+            [
+              "eu",
+              "Onde fica a estação de trem?"
+            ],
+            [
+              "ia",
+              "Where is the train station?"
+            ],
+            [
+              "ia",
+              "Fica a duas quadras daqui."
+            ]
+          ]
+        }
+      },
+      {
+        "rotulo": "Como funciona",
+        "titulo": "Os dois ==dividem o celular==",
+        "fala": "Os dois dividem o mesmo celular. Cada um fala no seu idioma, e o Claude mostra a tradução na tela e fala em voz alta.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Dividem o celular",
+            "Cada um no seu idioma",
+            "Ele mostra e fala"
+          ]
+        }
+      },
+      {
+        "rotulo": "Idiomas",
+        "titulo": "==50== idiomas",
+        "fala": "São cinquenta idiomas, os mesmos do modo de voz.",
+        "visual": {
+          "tipo": "contador",
+          "valor": 50,
+          "rotulo": "idiomas"
+        }
+      },
+      {
+        "rotulo": "Quem tem",
+        "titulo": "Quem ==já tem==",
+        "fala": "Por enquanto é beta, pra quem assina Pro, Max ou Ultra, no app do iPhone e do Android.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Pro, Max ou Ultra",
+            "iPhone e Android",
+            "Ainda em beta"
+          ]
+        }
+      },
+      {
+        "rotulo": "Começar",
+        "titulo": "Atualiza o ==app==",
+        "fala": "Atualiza o app do Claude na loja. O passo a passo oficial tá na central de ajuda deles, e eu te mando no direct.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Atualiza o app",
+            "Entra na conta paga",
+            "Segue o guia oficial"
+          ]
+        }
+      },
+      {
+        "rotulo": "Uso",
+        "titulo": "Serve pra ==quê==",
+        "fala": "Serve pra viagem, pra atender turista no trabalho, ou pra pedir ajuda lá fora.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Viagem",
+            "Atender turista",
+            "Pedir ajuda lá fora"
+          ]
+        }
+      },
+      {
+        "rotulo": "Cuidado",
+        "titulo": "Ele ==pode errar==",
+        "fala": "Detalhe: a própria Anthropic avisa que ele pode errar. Não usa pra situação médica, jurídica ou de emergência.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Pode errar",
+            "Nada médico ou jurídico"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta traduzir que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "N060",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N060.mp4",
+    "palavra_chave": "DRIVERFALSO",
+    "tema": "creme",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://www.nvidia.com/pt-br/drivers/",
+          "botao": "Driver da NVIDIA"
+        },
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nDriver de placa de vídeo, só do site da NVIDIA (botão abaixo) ou do app da NVIDIA.\n\nJá baixou algo estranho? Desinstala em Configurações > Aplicativos, roda a Verificação completa no Segurança do Windows e reinstala o driver oficial."
+    },
+    "legenda": "Driver da NVIDIA open-source pro Windows que libera tudo? Ainda não existe pra baixar. Cuidado 👇\n\nComenta \"DRIVERFALSO\" que eu te mando o link do driver oficial no direct.\n\n1. O projeto existe, mas ainda não funciona no Windows\n2. Site oferecendo download = risco de vírus\n3. Driver só do site ou do app da NVIDIA\n4. Baixou algo? Desinstala e roda a verificação do Windows\n\nCompartilha com aquele amigo que baixa tudo que vê no TikTok.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#nvidia #golpe #pcgamer #driver #segurança",
+    "cenas": [
+      {
+        "titulo": "Driver da NVIDIA que ==libera tudo==? Cuidado",
+        "fala": "Tá circulando que saiu um driver da NVIDIA de código aberto pro Windows, que libera recurso escondido. Calma.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Driver aberto",
+            "Libera tudo?"
+          ],
+          "selo": [
+            "NÃO BAIXA",
+            "x"
+          ]
+        }
+      },
+      {
+        "rotulo": "A verdade",
+        "titulo": "O que é ==de verdade==",
+        "fala": "Existe um projeto em desenvolvimento, feito a partir do driver aberto do Linux. Mas ele ainda não funciona no Windows.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Projeto em desenvolvimento",
+            "Base: driver do Linux",
+            "Não funciona no Windows"
+          ]
+        }
+      },
+      {
+        "rotulo": "O risco",
+        "titulo": "Vem ==arquivo falso==",
+        "fala": "Quando um assunto desses viraliza, aparece site e vídeo oferecendo download. Driver falso pode instalar vírus com acesso total ao PC.",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "SITE ALEATÓRIO",
+            "VÍRUS"
+          ],
+          "dir": [
+            "SITE DA NVIDIA",
+            "SEGURO"
+          ]
+        }
+      },
+      {
+        "rotulo": "Regra",
+        "titulo": "Driver ==só do oficial==",
+        "fala": "Driver de placa de vídeo, só do site da NVIDIA ou do app da NVIDIA. Mais nada.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "nvidia.com",
+            "App da NVIDIA"
+          ]
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Confere o ==seu driver==",
+        "fala": "Confere aí: abre o app da NVIDIA, aba Drivers. Mostra a versão instalada e se tem atualização.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "NVIDIA App",
+          "itens": [
+            {
+              "k": "grupo",
+              "t": "Drivers"
+            },
+            {
+              "k": "campo",
+              "t": "Instalado",
+              "v": "Game Ready"
+            },
+            {
+              "k": "botao",
+              "t": "Verificar atualizações"
+            }
+          ],
+          "foco": 2
+        }
+      },
+      {
+        "rotulo": "Limpar",
+        "titulo": "Baixou algo? ==Limpa==",
+        "fala": "Já baixou algo assim? Desinstala, roda a verificação completa no Segurança do Windows e reinstala o driver oficial.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Desinstala",
+            "Verificação completa",
+            "Driver oficial"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Quando ==sair de verdade==",
+        "fala": "Se um dia o projeto funcionar de verdade no Windows, eu aviso aqui.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Funcionou?",
+            "Eu aviso aqui"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link oficial==?",
+        "fala": "Comenta driver falso que eu te mando o link do driver oficial no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
     "id": "N049",
     "status": "pendente",
     "fonte": "roteiro",
