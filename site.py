@@ -177,7 +177,6 @@ def gerar():
     priv = """<h1>Privacidade</h1><p class='sub'>Como o Dann Tech usa os seus dados (LGPD).</p>
 <div class='passo'><h3>O que guardamos</h3><p>E-mail, nome e WhatsApp (se você informar), o assunto da página e a data em que você pediu o material.</p></div>
 <div class='passo'><h3>Pra quê</h3><p>Entregar o material pedido e mandar conteúdos e novidades do Dann Tech, como dicas, vídeos, programas e ofertas. Nunca vendemos nem passamos seus dados pra terceiros.</p></div>
-<div class='passo'><h3>Onde fica</h3><p>Em armazenamento privado da Vercel e na ferramenta de e-mail Brevo, só com acesso do Dann Tech.</p></div>
 <div class='passo'><h3>Sair ou apagar</h3><p>Todo e-mail tem link pra sair. Pra apagar seus dados, manda mensagem no direct do <a href='""" + IG + """'>@dann.tech</a> com o e-mail usado.</p></div>"""
     (OUT / "politica" / "index.html").write_text(pagina("Privacidade", priv, "Política de privacidade do Dann Tech."), encoding="utf-8")
     print(f"{len(lista)} páginas em {OUT}")
