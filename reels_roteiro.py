@@ -26,7 +26,7 @@ Visuais ("visual.tipo"):
   · "selo" em qualquer visual: ["TEXTO", "ok"|"x"] ou [[antes, "x"], [depois, "ok"]]. Cena aceita "rotulo" (contador 03/07 no topo).
   foto aceita "foco": [x, y, largura, altura] (0-1) pra dar zoom e destacar um trecho do print.
 Tema (rodízio pelo id se faltar): neon, rosa, creme, verde.
-Vídeo: saida/<id>/reels.mp4. A voz e o render reaproveitam o reels_motion.py.
+Vídeo: saida/<id>/reels.mp4. --site = versão TikTok/Shorts (fim manda pro site, sem "Comenta"): saida/<id>/reels-site.mp4. A voz e o render reaproveitam o reels_motion.py.
 """
 import concurrent.futures as cf
 import base64
@@ -356,14 +356,14 @@ def capturar(url: str, destino: Path) -> Path:
 
 def preparar_cenas(item: dict) -> list:
     cenas = []
-    total = sum(1 for x in item["cenas"][1:] if (x.get("visual") or {}).get("tipo") not in ("cta", "perfil", "flash"))
+    total = sum(1 for x in item["cenas"][1:] if (x.get("visual") or {}).get("tipo") not in ("cta", "perfil", "flash", "site"))
     for k, c in enumerate(item["cenas"]):
         v = dict(c.get("visual") or {})
         if v.get("tipo") == "foto":
             arq = capturar(v["url"], ROOT / "saida" / item["id"] / f"print{k}.png") if v.get("url") else ROOT / v["src"]
             v["src"] = rm.imagem_data(arq)
-        conta = k > 0 and v.get("tipo") not in ("cta", "perfil", "flash")
-        num = sum(1 for x in item["cenas"][1:k + 1] if (x.get("visual") or {}).get("tipo") not in ("cta", "perfil", "flash")) if conta else 0
+        conta = k > 0 and v.get("tipo") not in ("cta", "perfil", "flash", "site")
+        num = sum(1 for x in item["cenas"][1:k + 1] if (x.get("visual") or {}).get("tipo") not in ("cta", "perfil", "flash", "site")) if conta else 0
         cenas.append({"tipo": "gancho" if k == 0 else "item", "titulo": c["titulo"], "fala": c["fala"],
                       "rotulo": c.get("rotulo", ""), "num": num, "total": total,
                       "visual": v, "print": {"tipo": SOM.get(v.get("tipo"), "nada")}})
@@ -397,7 +397,7 @@ def quadros(item: dict):
 
 def gerar(item: dict) -> Path:
     cenas = preparar_cenas(item)
-    destino = ROOT / "saida" / item["id"] / "reels.mp4"
+    destino = ROOT / "saida" / item["id"] / f"reels{item.get('_sufixo', '')}.mp4"
     destino.parent.mkdir(parents=True, exist_ok=True)
     dados = {"avatar": rm.imagem_data(ROOT / "assets/avatar.jpg"), "kw": "" if item.get("cta") else item["palavra_chave"], "tema": tema(item)}
     musica = ROOT / "assets" / "musica.mp3"
@@ -431,7 +431,7 @@ def gerar(item: dict) -> Path:
     # cópia durável fora do repo pra subir também como Short no YouTube (vídeo + texto da legenda)
     pasta_pc = Path.home() / "Videos" / "Reels Dann Tech"
     pasta_pc.mkdir(parents=True, exist_ok=True)
-    nome = f"{item['id']} - {item['palavra_chave']}"
+    nome = f"{item['id']} - {item['palavra_chave']}{item.get('_nome', '')}"
     (pasta_pc / f"{nome}.mp4").write_bytes(destino.read_bytes())
     (pasta_pc / f"{nome}.txt").write_text(item.get("legenda", ""), encoding="utf-8")
     print(f"Reels pronto: {destino} ({duracao:.0f}s, tema {dados['tema']}) | cópia: {pasta_pc / (nome + '.mp4')}")
@@ -459,6 +459,25 @@ def previa(item: dict):
     print("Prévia em", saida)
 
 
+SITE = "danntechbr.vercel.app"
+
+
+def variante_site(item: dict) -> dict:
+    """Versão TikTok/Shorts: sem "Comenta X" (lá não tem bot); o fim manda pro site com o guia e a captura de contato."""
+    import re
+    kw = item["palavra_chave"].lower()
+    x = json.loads(json.dumps(item))
+    x["cta"] = "site"
+    x["_sufixo"], x["_nome"] = "-site", " (TikTok e Shorts)"
+    x["cenas"] = [c for c in x["cenas"] if (c.get("visual") or {}).get("tipo") not in ("perfil", "cta")]
+    x["cenas"].append({"titulo": f"Guia completo: ==/{kw}==", "fala": f"O guia completo, com os links, tá no site: dann tech b r, ponto vercel, ponto app, barra {kw}. Link na bio. E segue o perfil pra mais.",
+                       "visual": {"tipo": "site", "url": f"{SITE}/{kw}", "titulo": re.sub(r"==", "", item["cenas"][0]["titulo"])}})
+    leg = item.get("legenda", "").split("\n\n")
+    corpo = [b for b in leg[1:] if not b.startswith("Comenta") and "dtboost" not in b]
+    x["legenda"] = "\n\n".join([leg[0], f"Guia completo grátis: {SITE}/{kw} (link na bio)", *corpo])
+    return x
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -466,6 +485,8 @@ def main():
     item = next((r for r in reels if r["id"] == sys.argv[1]), None)
     if not item or item.get("fonte") != "roteiro":
         sys.exit(f"{sys.argv[1]} não é um Reels com roteiro próprio no reels.json")
+    if "--site" in sys.argv:
+        item = variante_site(item)
     if "--quadros" in sys.argv:
         quadros(item)
     elif "--previa" in sys.argv:

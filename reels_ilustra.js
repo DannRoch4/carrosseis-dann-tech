@@ -176,6 +176,7 @@ function controle(it, on) {
   return "";
 }
 function ilustra2(v, t, p, c) {
+  if (v.tipo === "site") return ilustraSite(v, t, p);
   const k = back(t / 0.5), ent = `opacity:${Math.min(1, t / 0.25)};transform:translateY(${(1 - k) * 160}px) scale(${0.88 + 0.12 * k})`;
   if (v.tipo === "janela") {
     const clk = (p - CLIQUE) / 0.12, foco = v.foco ?? -1, km = ease((p - 0.25) / 0.28);
@@ -263,4 +264,14 @@ function selo(v, p) {
   return `<div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;z-index:6">
     <div style="padding:18px 40px;border-radius:16px;background:${cor};color:#fff;font-size:46px;font-weight:900;letter-spacing:1px;
       box-shadow:0 16px 40px ${cor}88;transform:rotate(-3deg) scale(${Math.max(0, 1.6 - 0.6 * k)});opacity:${Math.min(1, k)}">${esc(par[0])} ${ok ? "✓" : "✗"}</div></div>`;
+}
+// site {url, titulo}: navegador com o endereço sendo digitado e o botão do guia (versão TikTok/Shorts)
+function ilustraSite(v, t, p) {
+  const u = v.url || "", q = Math.round(ease((t - 0.2) / 1.4) * u.length), ok = p > 0.6, k = back(t / 0.5);
+  return `<div style="position:absolute;inset:0;margin:auto;width:900px;height:fit-content;border-radius:34px;background:#f4f6fa;color:#0b1220;overflow:hidden;
+    box-shadow:0 40px 90px #000a;font-family:Inter,sans-serif;opacity:${Math.min(1, t / 0.25)};transform:translateY(${(1 - k) * 160}px) scale(${0.88 + 0.12 * k})">
+    <div style="background:#dfe3ea;padding:22px"><div style="background:#fff;border-radius:40px;padding:22px 30px;font-size:46px;font-weight:800;font-family:'JetBrains Mono',monospace;border:4px solid var(--cor)">🔒 ${esc(u.slice(0, q))}<span class="car"></span></div></div>
+    <div style="padding:40px"><div style="font-size:52px;font-weight:900;line-height:1.1">${esc(v.titulo || "")}</div>
+    <div style="margin-top:20px;font-size:32px;opacity:.7">Passo a passo + links, grátis</div>
+    <div style="margin-top:34px;padding:30px;border-radius:22px;text-align:center;font-size:44px;font-weight:900;background:var(--cor);color:var(--tx);transform:scale(${ok ? 1.04 : 1});box-shadow:${ok ? "0 0 0 10px var(--glow)" : "none"}">Quero o guia completo</div></div></div>`;
 }
