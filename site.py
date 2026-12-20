@@ -44,7 +44,7 @@ h1{font-size:34px;line-height:1.15;margin:26px 0 10px;letter-spacing:-.5px}mark{
 .passo small{display:inline-block;background:#38bdf8;color:#04121c;font-weight:900;border-radius:8px;padding:2px 10px;margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;font-size:12px}
 .passo h3{font-size:19px;margin-bottom:4px}.box{background:linear-gradient(160deg,#0f2235,#0b1220);border:2px solid #38bdf8;border-radius:20px;padding:24px;margin:30px 0}
 .box h2{font-size:24px;margin-bottom:6px}label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
-input[type=email],input[type=tel]{width:100%;padding:14px;border-radius:12px;border:1px solid #2b3b52;background:#060a12;color:#fff;font-size:16px}
+input[type=email],input[type=tel],input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid #2b3b52;background:#060a12;color:#fff;font-size:16px}
 .ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13px;opacity:.9}.ck input{margin-top:3px;width:18px;height:18px}
 button,.bt{display:block;width:100%;text-align:center;margin-top:16px;padding:16px;border:0;border-radius:14px;background:#38bdf8;color:#04121c;font-weight:900;font-size:17px;cursor:pointer;text-decoration:none}
 .bt.sec{background:#1c2636;color:#fff}.erro{color:#f87171;margin-top:10px;font-weight:700}.oculto{position:absolute;left:-9999px}
@@ -66,7 +66,8 @@ def pagina(titulo: str, corpo: str, desc: str = "") -> str:
 SEGUIR = f"""<div class="seg" style="margin-top:14px"><a class="bt yt" href="{YT}">Inscrever no YouTube</a><a class="bt ig" href="{IG}">Seguir no Instagram</a></div>"""
 
 FORM = """<div class="box" id="box"><h2>Recebe o guia completo</h2><p class="sub" style="margin:0">{oferta}</p>
-<form id="f"><label>E-mail</label><input type="email" name="email" required autocomplete="email" placeholder="voce@email.com">
+<form id="f"><label>Nome <span style="opacity:.6;font-weight:500">(opcional)</span></label><input type="text" name="nome" autocomplete="given-name" maxlength="60" placeholder="Seu nome">
+<label>E-mail</label><input type="email" name="email" required autocomplete="email" placeholder="voce@email.com">
 <label>WhatsApp com DDD <span style="opacity:.6;font-weight:500">(opcional)</span></label><input type="tel" name="telefone" autocomplete="tel" placeholder="(11) 91234-5678">
 <input class="oculto" name="site" tabindex="-1" autocomplete="off">
 <label class="ck"><input type="checkbox" name="consentimento" required>Aceito receber conteúdos e novidades do Dann Tech por e-mail (e WhatsApp, se informei). Posso sair quando quiser. <a href="/politica/">Privacidade</a></label>
@@ -174,7 +175,7 @@ def gerar():
     (OUT / "index.html").write_text(pagina("Dann Tech", corpo, "Dicas de Windows, PC e IA do Dann Tech."), encoding="utf-8")
     (OUT / "politica").mkdir(exist_ok=True)
     priv = """<h1>Privacidade</h1><p class='sub'>Como o Dann Tech usa os seus dados (LGPD).</p>
-<div class='passo'><h3>O que guardamos</h3><p>E-mail, WhatsApp (se você informar), o assunto da página e a data em que você pediu o material.</p></div>
+<div class='passo'><h3>O que guardamos</h3><p>E-mail, nome e WhatsApp (se você informar), o assunto da página e a data em que você pediu o material.</p></div>
 <div class='passo'><h3>Pra quê</h3><p>Entregar o material pedido e mandar conteúdos e novidades do Dann Tech, como dicas, vídeos, programas e ofertas. Nunca vendemos nem passamos seus dados pra terceiros.</p></div>
 <div class='passo'><h3>Onde fica</h3><p>Em armazenamento privado da Vercel e na ferramenta de e-mail Brevo, só com acesso do Dann Tech.</p></div>
 <div class='passo'><h3>Sair ou apagar</h3><p>Todo e-mail tem link pra sair. Pra apagar seus dados, manda mensagem no direct do <a href='""" + IG + """'>@dann.tech</a> com o e-mail usado.</p></div>"""

@@ -32,7 +32,7 @@ while True:
         break
 DESTINO.parent.mkdir(parents=True, exist_ok=True)
 with DESTINO.open("w", newline="", encoding="utf-8-sig") as f:
-    w = csv.DictWriter(f, ["data", "email", "telefone", "palavra", "origem", "consentimento"], delimiter=";")
+    w = csv.DictWriter(f, extrasaction="ignore", restval="", fieldnames=["data", "nome", "email", "telefone", "palavra", "origem", "consentimento"], delimiter=";")
     w.writeheader()
     w.writerows(sorted(leads, key=lambda x: x["data"]))
 print(f"{len(leads)} contatos em {DESTINO}")

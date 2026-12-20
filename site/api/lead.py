@@ -76,6 +76,8 @@ def salvar_brevo(lead: dict):
     if not chave:
         return
     attrs = {"PALAVRA": lead["palavra"], "ORIGEM": lead["origem"]}
+    if lead.get("nome"):
+        attrs["FIRSTNAME"] = attrs["NOME"] = lead["nome"]
     if lead["telefone"]:
         attrs["SMS"] = lead["telefone"]
         attrs["WHATSAPP"] = lead["telefone"]
@@ -93,7 +95,7 @@ def salvar_brevo(lead: dict):
 IG, YT = "https://www.instagram.com/dann.tech/", "https://www.youtube.com/channel/UCDdaJ7XIoqfCI-aYctIG4Qw/?sub_confirmation=1"
 
 
-def enviar_email(email: str, titulo: str, ent: dict) -> bool:
+def enviar_email(email: str, titulo: str, ent: dict, nome: str = "") -> bool:
     """Manda o material por e-mail pelo Brevo (precisa de BREVO_API_KEY e BREVO_REMETENTE validado lá)."""
     chave, de = os.environ.get("BREVO_API_KEY"), os.environ.get("BREVO_REMETENTE")
     if not (chave and de):
@@ -101,7 +103,8 @@ def enviar_email(email: str, titulo: str, ent: dict) -> bool:
     import html as h
     bt = lambda url, txt, cor="#0ea5e9": (f'<p style="margin:14px 0"><a href="{h.escape(url)}" style="display:inline-block;background:{cor};'
                                          f'color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:700">{h.escape(txt)}</a></p>')
-    corpo = f'<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#111"><h2>{h.escape(titulo)}</h2>'
+    corpo = (f'<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#111">'
+             + (f'<p>Oi, {h.escape(nome.split()[0])}! Aqui está o que você pediu 👇</p>' if nome else "") + f'<h2>{h.escape(titulo)}</h2>')
     if ent.get("texto"):
         corpo += f'<div style="white-space:pre-line;background:#f3f5f8;border-radius:10px;padding:16px;line-height:1.5">{h.escape(ent["texto"])}</div>'
     if ent.get("pdf"):
@@ -157,7 +160,8 @@ class handler(BaseHTTPRequestHandler):
             return self._resp(400, {"ok": False, "erro": "Confere o WhatsApp com DDD (ou deixa em branco)."})
         if d.get("consentimento") is not True:
             return self._resp(400, {"ok": False, "erro": "Marca a caixa de consentimento pra continuar."})
-        lead = {"email": email, "telefone": tel, "palavra": _norm(d.get("palavra", "")),
+        nome = re.sub(r"[<>\"]", "", (d.get("nome") or "").strip())[:60]
+        lead = {"nome": nome, "email": email, "telefone": tel, "palavra": _norm(d.get("palavra", "")),
                 "origem": re.sub(r"[^a-z0-9_-]", "", (d.get("origem") or "site").lower())[:20] or "site",
                 "consentimento": CONSENTIMENTO, "data": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
         try:
@@ -166,7 +170,7 @@ class handler(BaseHTTPRequestHandler):
             print("Erro Blob", e)
             return self._resp(500, {"ok": False, "erro": "Falhou ao salvar. Tenta de novo em instantes."})
         salvar_brevo(lead)
-        enviado = enviar_email(email, d.get("titulo") or lead["palavra"], ent)
+        enviado = enviar_email(email, d.get("titulo") or lead["palavra"], ent, nome)
         print("Lead salvo", lead["palavra"], lead["origem"], "email" if enviado else "sem email")
         return self._resp(200, {"ok": True, "entrega": ent, "email_enviado": enviado})
 
