@@ -193,7 +193,20 @@ def assinatura() -> str:
     return h.hexdigest()
 
 
+def python_com_playwright():
+    """Os PDFs precisam do Playwright; o python do PATH às vezes é o venv da voz (sem ele): troca pro que tem."""
+    import importlib.util
+    import os
+    if importlib.util.find_spec("playwright"):
+        return
+    for py in (Path(os.environ.get("LOCALAPPDATA", "")) / "Programs/Python/Python312/python.exe", Path.home() / ".local/bin/python3.12.exe"):
+        if py.is_file():
+            sys.exit(subprocess.run([str(py), "-X", "utf8", __file__, *sys.argv[1:]]).returncode)
+    sys.exit("Playwright não encontrado: pip install playwright && playwright install chromium")
+
+
 if __name__ == "__main__":
+    python_com_playwright()
     gerar()
     marca_deploy = ROOT / "site" / ".vercel" / "ultimo-deploy.txt"
     if "--deploy" in sys.argv or ("--deploy-se-mudou" in sys.argv and (not marca_deploy.is_file() or marca_deploy.read_text() != assinatura())):
