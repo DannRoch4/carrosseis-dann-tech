@@ -260,7 +260,7 @@ function selo(v, p) {
   const ini = Array.isArray(s[0]) ? (p >= CLIQUE ? CLIQUE : 0.2) : 0.45, k = back((p - ini) / 0.08);
   if (p < ini) return "";
   const cor = ok ? "#16a34a" : "#dc2626";
-  return `<div style="position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:center;z-index:6">
+  return `<div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;z-index:6">
     <div style="padding:18px 40px;border-radius:16px;background:${cor};color:#fff;font-size:46px;font-weight:900;letter-spacing:1px;
       box-shadow:0 16px 40px ${cor}88;transform:rotate(-3deg) scale(${Math.max(0, 1.6 - 0.6 * k)});opacity:${Math.min(1, k)}">${esc(par[0])} ${ok ? "✓" : "✗"}</div></div>`;
 }

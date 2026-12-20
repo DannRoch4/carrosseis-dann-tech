@@ -3643,82 +3643,136 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nO DT Boost acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo se você quiser."
+      "texto": "Pronto, aqui está 👇\n\n1. Ctrl + Shift + Esc > Processos > clica em Disco\n2. Modules Installer, Antimalware ou busca do Windows no topo = normal depois de atualizar\n3. Deixa ligado e na tomada 30 a 60 min\n4. Disco baixou? Iniciar > Energia > Reiniciar\n5. Dias depois e disco em 100% direto? Confere a saúde do SSD (CrystalDiskInfo)"
     },
-    "legenda": "Windows 11 lento depois de atualizar? Por que acontece e o que fazer primeiro 👇\n\nComenta \"LENTIDAO\" que eu te mando o link no direct.\n\n1. Depois de atualização grande, o Windows faz tarefas em segundo plano\n2. Deixa o PC ligado um tempo e reinicia\n3. Confere o driver da placa de vídeo\n\nSalva pra não esquecer e compartilha com aquele amigo que atualizou o Windows e se arrependeu.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #pclento #windowsupdate #atualizacao #dicasdepc",
+    "legenda": "Windows 11 lento depois de atualizar? Por que acontece e o que fazer primeiro 👇\n\nComenta \"LENTIDAO\" que eu te mando o link no direct.\n\n1. Depois de atualização grande, o Windows faz tarefas em segundo plano\n2. Deixa o PC ligado um tempo e reinicia\n3. Confere o driver da placa de vídeo\n\nSalva pra não esquecer e compartilha com aquele amigo que atualizou o Windows e se arrependeu.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#windows11 #pclento #windowsupdate #atualizacao #dicasdepc",
     "cenas": [
       {
-        "titulo": "Atualizou e ficou ==lento==?",
-        "fala": "O Windows atualizou e o PC ficou lento? Isso tem explicação.",
+        "titulo": "Atualizou o Windows e ficou ==lento==?",
+        "fala": "Atualizou o Windows e o PC ficou lento? Calma, pode não ser defeito.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Atualizou",
-            "Ficou lento"
+          "tipo": "vs",
+          "esq": [
+            "LOGO DEPOIS",
+            "LENTO"
+          ],
+          "dir": [
+            "UMA HORA DEPOIS",
+            "NORMAL"
           ]
         }
       },
       {
-        "titulo": "Trabalho em ==segundo plano==",
-        "fala": "Depois de uma atualização grande, o Windows faz tarefas em segundo plano por um tempo.",
+        "rotulo": "O porquê",
+        "titulo": "Ele tá ==trabalhando escondido==",
+        "fala": "Depois de atualizar, o Windows refaz o índice de busca, otimiza programas e roda o antivírus. Isso puxa disco e processador.",
         "visual": {
-          "tipo": "gerenciador",
-          "aba": "Disco",
-          "total": "100%",
-          "campos": [
-            [
-              "Windows Update",
-              "ativo"
-            ],
-            [
-              "Indexação",
-              "ativo"
-            ],
-            [
-              "Antivírus",
-              "verificando"
-            ]
-          ],
-          "destaque": 0
+          "tipo": "chips",
+          "itens": [
+            "Índice de busca",
+            "Otimização de programas",
+            "Antivírus"
+          ]
         }
       },
       {
-        "titulo": "O que ==fazer==",
-        "fala": "Deixa o PC ligado um tempo, reinicia, e confere se o driver da placa de vídeo continua o certo.",
+        "rotulo": "Abrir",
+        "titulo": "Abre o ==Gerenciador==",
+        "fala": "Confere aí. Aperta Control, Shift, Esc.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "Ctrl",
+            "Shift",
+            "Esc"
+          ]
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Ordena por ==Disco==",
+        "fala": "Na aba Processos, clica em Disco pra ordenar. Windows Modules Installer, Antimalware ou a busca do Windows no topo? É isso.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Gerenciador de Tarefas",
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Modules Installer",
+              "v": "Disco 38%"
+            },
+            {
+              "k": "campo",
+              "t": "Antimalware",
+              "v": "CPU 21%"
+            },
+            {
+              "k": "campo",
+              "t": "Search Indexer",
+              "v": "Disco 12%"
+            }
+          ],
+          "foco": 0,
+          "abas": [
+            "Processos",
+            "Desempenho",
+            "Inicializar aplicativos"
+          ],
+          "aba": "Processos",
+          "selo": [
+            "É NORMAL",
+            "ok"
+          ]
+        }
+      },
+      {
+        "rotulo": "Esperar",
+        "titulo": "Deixa ligado ==na tomada==",
+        "fala": "Deixa o PC ligado e na tomada uns trinta a sessenta minutos, sem jogo pesado. Ele termina sozinho.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Ligado",
+            "Na tomada",
+            "30 a 60 min"
+          ]
+        }
+      },
+      {
+        "rotulo": "Reiniciar",
+        "titulo": "Depois, ==reinicia==",
+        "fala": "Quando o disco baixar, reinicia. Reiniciar, não desligar: no desligar, o Windows guarda parte do estado.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "Deixa ligado",
-            "Reinicia",
-            "Confere o driver"
+            "Disco baixou",
+            "Iniciar > Energia",
+            "Reiniciar"
           ]
         }
       },
       {
-        "titulo": "Parte ==1 de 2==",
-        "fala": "Na parte dois, como desfazer a atualização se nada resolver.",
-        "visual": {
-          "tipo": "flash"
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "O DT Boost, programa aqui do canal, acha o desempenho que o PC perdeu, mede antes e depois e desfaz tudo se você quiser.",
+        "rotulo": "Detalhe",
+        "titulo": "Continuou? ==Olha o disco==",
+        "fala": "Se dias depois continuar lento, com o disco em cem por cento direto, o problema é outro. Aí vale conferir a saúde do SSD.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+            "Dias depois?",
+            "Disco em 100%",
+            "Confere o SSD"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta lentidao que eu te mando o link no direct.",
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta lentidao que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -3737,77 +3791,153 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nCaminho: Configurações > Sistema > Tela > Gráficos > Alterar configurações padrão de gráficos > Agendamento de GPU acelerado por hardware. Reinicia depois."
+      "texto": "Pronto, aqui está 👇\n\n1. Windows + I > Sistema > Tela > Gráficos\n2. Alterar configurações padrão de gráficos\n3. Liga Agendamento de GPU acelerado por hardware\n4. Reinicia o PC\nNão aparece? Atualiza o driver da placa de vídeo."
     },
-    "legenda": "Agendamento de GPU acelerado por hardware: a chave do Windows 11 que o Frame Generation precisa 👇\n\nComenta \"HAGS\" que eu te mando o link no direct.\n\n1. Configurações > Sistema > Tela > Gráficos\n2. Liga o Agendamento de GPU acelerado por hardware\n3. Reinicia o PC depois\n\nSalva pra não esquecer e compartilha com aquele amigo que tem placa RTX e quer usar o Frame Generation.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #nvidia #framegeneration #fps #pcgamer",
+    "legenda": "Agendamento de GPU acelerado por hardware: a chave do Windows 11 que o Frame Generation precisa 👇\n\nComenta \"HAGS\" que eu te mando o link no direct.\n\n1. Configurações > Sistema > Tela > Gráficos\n2. Liga o Agendamento de GPU acelerado por hardware\n3. Reinicia o PC depois\n\nSalva pra não esquecer e compartilha com aquele amigo que tem placa RTX e quer usar o Frame Generation.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#windows11 #nvidia #framegeneration #fps #pcgamer",
     "cenas": [
       {
-        "titulo": "Uma ==chave== do Windows",
-        "fala": "Tem uma chave no Windows que o Frame Generation da NVIDIA precisa ligada.",
+        "titulo": "A chave do Windows que a ==NVIDIA pede==",
+        "fala": "Tem uma chave escondida no Windows que o Frame Generation da NVIDIA precisa ligada.",
         "visual": {
-          "tipo": "chips",
+          "tipo": "janela",
+          "titulo": "Gráficos",
           "itens": [
-            "Windows 11",
-            "Frame Generation"
+            {
+              "k": "check",
+              "t": "Agendamento de GPU acelerado por hardware"
+            }
+          ],
+          "foco": 0,
+          "selo": [
+            "DESLIGADO",
+            "x"
           ]
         }
       },
       {
-        "titulo": "O ==nome== é grande",
-        "fala": "O nome é Agendamento de GPU acelerado por hardware.",
+        "rotulo": "O porquê",
+        "titulo": "O nome é ==enorme==",
+        "fala": "Se chama Agendamento de GPU acelerado por hardware. A placa de vídeo passa a organizar a própria fila de trabalho, no lugar do processador.",
         "visual": {
-          "tipo": "flash"
+          "tipo": "chips",
+          "itens": [
+            "Agendamento de GPU",
+            "A placa organiza a fila",
+            "Menos trabalho pra CPU"
+          ]
         }
       },
       {
-        "titulo": "Onde ==fica==",
-        "fala": "Vai em Configurações, Sistema, Tela, Gráficos, e abre as configurações padrão de gráficos.",
+        "rotulo": "Abrir",
+        "titulo": "Aperta ==Windows + I==",
+        "fala": "Confere aí. Aperta Windows mais I pra abrir as Configurações.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "⊞",
+            "I"
+          ]
+        }
+      },
+      {
+        "rotulo": "Caminho",
+        "titulo": "Vai em ==Gráficos==",
+        "fala": "Vai em Sistema, Tela, e lá embaixo, Gráficos.",
         "visual": {
           "tipo": "passos",
           "itens": [
             "Sistema",
             "Tela",
-            "Gráficos",
-            "Configurações padrão"
+            "Gráficos"
           ]
         }
       },
       {
-        "titulo": "Liga e ==reinicia==",
-        "fala": "Liga a chave e reinicia o PC.",
+        "rotulo": "Abrir",
+        "titulo": "Configurações ==padrão==",
+        "fala": "Clica em Alterar configurações padrão de gráficos.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Gráficos",
+          "itens": [
+            {
+              "k": "grupo",
+              "t": "Configurações padrão"
+            },
+            {
+              "k": "texto",
+              "t": "Configurações para todos os aplicativos"
+            },
+            {
+              "k": "botao",
+              "t": "Alterar configurações padrão de gráficos"
+            }
+          ],
+          "foco": 2
+        }
+      },
+      {
+        "rotulo": "Ligar",
+        "titulo": "==Liga== a chave",
+        "fala": "Liga o Agendamento de GPU acelerado por hardware.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Gráficos",
+          "itens": [
+            {
+              "k": "check",
+              "t": "Agendamento de GPU acelerado por hardware",
+              "vira": true
+            }
+          ],
+          "foco": 0,
+          "selo": [
+            [
+              "DESLIGADO",
+              "x"
+            ],
+            [
+              "LIGADO",
+              "ok"
+            ]
+          ]
+        }
+      },
+      {
+        "rotulo": "Reiniciar",
+        "titulo": "Agora ==reinicia==",
+        "fala": "Só vale depois de reiniciar o PC. Não aparece a opção? Atualiza o driver da placa de vídeo.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Reinicia o PC",
+            "Sem a opção?",
+            "Atualiza o driver"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Sem Frame Gen, ==ganho varia==",
+        "fala": "Detalhe: sem Frame Generation, o ganho muda de jogo pra jogo. Algum jogo ficou estranho? Desliga e testa.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Ligado",
-            "Reinicia"
+            "Frame Gen: obrigatório",
+            "Fora isso: varia",
+            "Testa com e sem"
           ]
         }
       },
       {
-        "titulo": "Série ==completa==",
-        "fala": "Essa foi a parte três da série do DLSS.",
+        "titulo": "Quer o ==caminho==?",
+        "fala": "Comenta hags que eu te mando o caminho no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "flash"
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "E o DT Boost, programa aqui do canal, acha o resto do desempenho perdido e mede antes e depois.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
           ]
-        }
-      },
-      {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta hags que eu te mando o link no direct.",
-        "visual": {
-          "tipo": "cta",
-          "premio": "o link"
         }
       }
     ]
@@ -3826,36 +3956,90 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nAtualização pequena: Windows Update > Histórico de atualizações > Desinstalar atualizações.\nAtualização grande: Sistema > Recuperação > Voltar (só nos primeiros 10 dias)."
+      "texto": "Pronto, aqui está 👇\n\nAtualização pequena (KB): Windows + I > Windows Update > Histórico de atualizações > Desinstalar atualizações > a mais recente > Desinstalar.\n\nAtualização grande: Windows + I > Sistema > Recuperação > Voltar (só uns 10 dias depois da atualização).\n\nAntes, copia seus arquivos importantes."
     },
-    "legenda": "Como desinstalar atualização do Windows 11 que deixou o PC lento, passo a passo 👇\n\nComenta \"DESFAZER\" que eu te mando o link no direct.\n\n1. Windows Update > Histórico > Desinstalar atualizações\n2. Atualização grande: Sistema > Recuperação > Voltar\n3. Voltar só aparece nos primeiros 10 dias\n\nSalva pra não esquecer e compartilha com aquele amigo que vive tendo problema depois do Windows Update.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #windowsupdate #pclento #atualizacao #dicasdepc",
+    "legenda": "Como desinstalar atualização do Windows 11 que deixou o PC lento, passo a passo 👇\n\nComenta \"DESFAZER\" que eu te mando o link no direct.\n\n1. Windows Update > Histórico > Desinstalar atualizações\n2. Atualização grande: Sistema > Recuperação > Voltar\n3. Voltar só aparece nos primeiros 10 dias\n\nSalva pra não esquecer e compartilha com aquele amigo que vive tendo problema depois do Windows Update.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#windows11 #windowsupdate #pclento #atualizacao #dicasdepc",
     "cenas": [
       {
-        "titulo": "Dá pra ==desfazer== a atualização",
-        "fala": "A atualização deixou o PC ruim? Dá pra desfazer.",
+        "titulo": "Atualização ==bugou== seu PC?",
+        "fala": "Uma atualização do Windows deixou o PC com problema? Dá pra desfazer.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Atualização ruim",
-            "Desfaz"
+          "tipo": "vs",
+          "esq": [
+            "DEPOIS DA ATUALIZAÇÃO",
+            "BUGADO"
+          ],
+          "dir": [
+            "DESFEITA",
+            "NORMAL"
           ]
         }
       },
       {
-        "titulo": "Atualização ==pequena==",
-        "fala": "Vai em Windows Update, Histórico de atualizações, Desinstalar atualizações.",
+        "rotulo": "Antes",
+        "titulo": "São ==2 tipos==",
+        "fala": "Tem dois tipos. A pequena, com código KB no nome, e a grande, que troca a versão do Windows.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Pequena: código KB",
+            "Grande: versão nova"
+          ]
+        }
+      },
+      {
+        "rotulo": "Abrir",
+        "titulo": "Aperta ==Windows + I==",
+        "fala": "Pra pequena: aperta Windows mais I.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "⊞",
+            "I"
+          ]
+        }
+      },
+      {
+        "rotulo": "Caminho",
+        "titulo": "==Desinstalar== atualizações",
+        "fala": "Vai em Windows Update, Histórico de atualizações, e lá embaixo, Desinstalar atualizações.",
         "visual": {
           "tipo": "passos",
           "itens": [
             "Windows Update",
-            "Histórico",
+            "Histórico de atualizações",
             "Desinstalar atualizações"
           ]
         }
       },
       {
-        "titulo": "Atualização ==grande==",
-        "fala": "Se foi atualização grande, vai em Sistema, Recuperação, Voltar.",
+        "rotulo": "Desfazer",
+        "titulo": "A ==mais recente==",
+        "fala": "Escolhe a mais recente, a que chegou antes do problema, e clica em Desinstalar.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Desinstalar atualizações",
+          "itens": [
+            {
+              "k": "texto",
+              "t": "Atualização cumulativa para Windows 11 (KB...)"
+            },
+            {
+              "k": "texto",
+              "t": "Instalada ontem"
+            },
+            {
+              "k": "botao",
+              "t": "Desinstalar"
+            }
+          ],
+          "foco": 2
+        }
+      },
+      {
+        "rotulo": "Grande",
+        "titulo": "A grande: ==Voltar==",
+        "fala": "Pra atualização grande: Sistema, Recuperação, e o botão Voltar.",
         "visual": {
           "tipo": "passos",
           "itens": [
@@ -3866,8 +4050,9 @@
         }
       },
       {
+        "rotulo": "Prazo",
         "titulo": "Só ==10 dias==",
-        "fala": "Esse Voltar só aparece nos primeiros dez dias. Depois some.",
+        "fala": "Mas corre: o botão Voltar fica uns dez dias. Depois, o Windows apaga a versão antiga.",
         "visual": {
           "tipo": "contador",
           "valor": 10,
@@ -3875,30 +4060,27 @@
         }
       },
       {
-        "titulo": "Série ==completa==",
-        "fala": "Essa foi a parte dois. Salva pra próxima atualização.",
-        "visual": {
-          "tipo": "flash"
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "O DT Boost, programa aqui do canal, também desfaz tudo o que ele mexer, se você quiser.",
+        "rotulo": "Detalhe",
+        "titulo": "Faz ==backup antes==",
+        "fala": "Detalhe: antes de desfazer, copia seus arquivos importantes. É raro dar problema, mas não custa.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+            "Fotos",
+            "Documentos",
+            "Depois desfaz"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta desfazer que eu te mando o link no direct.",
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta desfazer que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -3917,80 +4099,191 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nNo Gerenciador de Tarefas > Desempenho > GPU, olha a Memória dedicada da GPU com o jogo aberto."
+      "texto": "Pronto, aqui está 👇\n\n1. Abre o jogo e aperta Ctrl + Shift + Esc\n2. Desempenho > GPU > Memória dedicada da GPU\n3. Encostando no máximo? Baixa Texturas um nível no jogo\n4. Fecha navegador e Discord antes de jogar"
     },
-    "legenda": "Jogo travando com placa boa? Pode ser falta de VRAM: veja no Gerenciador de Tarefas 👇\n\nComenta \"VRAM\" que eu te mando o link no direct.\n\n1. Textura no máximo enche a memória da placa de vídeo\n2. Gerenciador de Tarefas > Desempenho > GPU > Memória dedicada\n3. Lotou? Baixa a textura um nível\n\nSalva pra não esquecer e compartilha com aquele amigo que coloca tudo no ultra.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#vram #placadevideo #fps #pcgamer #dicasdepc",
+    "legenda": "Jogo travando com placa boa? Pode ser falta de VRAM: veja no Gerenciador de Tarefas 👇\n\nComenta \"VRAM\" que eu te mando o link no direct.\n\n1. Textura no máximo enche a memória da placa de vídeo\n2. Gerenciador de Tarefas > Desempenho > GPU > Memória dedicada\n3. Lotou? Baixa a textura um nível\n\nSalva pra não esquecer e compartilha com aquele amigo que coloca tudo no ultra.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#vram #placadevideo #fps #pcgamer #dicasdepc",
     "cenas": [
       {
-        "titulo": "Travando com ==placa boa==?",
-        "fala": "O jogo trava mesmo com placa boa? Pode ser a memória da placa de vídeo.",
+        "titulo": "Placa boa e o jogo ==travando==?",
+        "fala": "Placa de vídeo boa e o jogo dando travada do nada? Pode ser a memória da placa lotando.",
         "visual": {
-          "tipo": "fps",
-          "media": 70,
-          "low": 15,
-          "picos": true
-        }
-      },
-      {
-        "titulo": "Se chama ==VRAM==",
-        "fala": "Essa memória se chama VRAM. Textura no máximo enche ela rapidinho.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Textura ultra",
-            "VRAM cheia"
+          "tipo": "vs",
+          "esq": [
+            "VRAM CHEIA",
+            "TRAVANDO"
+          ],
+          "dir": [
+            "COM FOLGA",
+            "LISO"
           ]
         }
       },
       {
-        "titulo": "Onde ==ver==",
-        "fala": "No Gerenciador de Tarefas, em Desempenho, GPU, olha a memória dedicada com o jogo aberto.",
+        "rotulo": "O porquê",
+        "titulo": "Se chama ==VRAM==",
+        "fala": "A placa tem memória própria, a VRAM. Quando lota, ela pega emprestado da memória do PC, que é bem mais lenta. Aí vem a travada.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "VRAM lotou",
+            "Usa a RAM do PC",
+            "Travada"
+          ]
+        }
+      },
+      {
+        "rotulo": "Abrir",
+        "titulo": "Abre o ==Gerenciador==",
+        "fala": "Confere aí. Abre o jogo e aperta Control, Shift, Esc.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "Ctrl",
+            "Shift",
+            "Esc"
+          ]
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Olha a ==memória dedicada==",
+        "fala": "Aba Desempenho, GPU. Olha a memória dedicada. Encostando no máximo? É isso.",
         "visual": {
           "tipo": "gerenciador",
           "aba": "GPU",
-          "total": "8,0 GB",
+          "total": "8 GB",
           "campos": [
             [
               "Memória dedicada",
-              "7,8 / 8,0 GB"
+              "7,8/8,0 GB"
             ],
             [
-              "Uso",
+              "Utilização",
               "97%"
+            ],
+            [
+              "Compartilhada",
+              "2,1/15,9 GB"
+            ],
+            [
+              "Temperatura",
+              "71 °C"
             ]
           ],
-          "destaque": 0
+          "destaque": 0,
+          "selo": [
+            "LOTADA",
+            "x"
+          ]
         }
       },
       {
-        "titulo": "Lotou? ==Baixa a textura==",
-        "fala": "Se tá no limite, baixa a textura um nível. Quase não muda a imagem e para a travada.",
+        "rotulo": "Resolver",
+        "titulo": "Baixa a ==textura==",
+        "fala": "No jogo, baixa a qualidade de textura um nível. É a opção que mais gasta VRAM.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Gráficos",
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Texturas",
+              "v": "Ultra",
+              "vira": true,
+              "v2": "Alta"
+            },
+            {
+              "k": "campo",
+              "t": "Sombras",
+              "v": "Alta"
+            },
+            {
+              "k": "campo",
+              "t": "Resolução",
+              "v": "1920x1080"
+            }
+          ],
+          "foco": 0,
+          "selo": [
+            [
+              "ULTRA",
+              "x"
+            ],
+            [
+              "ALTA",
+              "ok"
+            ]
+          ]
+        }
+      },
+      {
+        "rotulo": "Mais",
+        "titulo": "Fecha o ==navegador==",
+        "fala": "Navegador e Discord abertos também usam memória da placa. Fecha antes de jogar.",
         "visual": {
           "tipo": "chips",
           "itens": [
+            "Navegador",
+            "Discord",
+            "Fecha antes"
+          ]
+        }
+      },
+      {
+        "rotulo": "Resultado",
+        "titulo": "Agora ==com folga==",
+        "fala": "Volta no Gerenciador. Com folga na memória dedicada, a travada costuma sumir.",
+        "visual": {
+          "tipo": "gerenciador",
+          "aba": "GPU",
+          "total": "8 GB",
+          "campos": [
+            [
+              "Memória dedicada",
+              "6,1/8,0 GB"
+            ],
+            [
+              "Utilização",
+              "97%"
+            ],
+            [
+              "Compartilhada",
+              "0,4/15,9 GB"
+            ],
+            [
+              "Temperatura",
+              "70 °C"
+            ]
+          ],
+          "destaque": 0,
+          "selo": [
+            "COM FOLGA",
+            "ok"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "8 GB ==já aperta==",
+        "fala": "Detalhe: em jogo novo no ultra, oito gigas de VRAM já apertam. Não é defeito da placa.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Jogo novo",
             "Ultra",
-            "Alto"
+            "8 GB aperta"
           ]
         }
       },
       {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que o Windows está perdendo e mede antes e depois.",
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta vram que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
           ]
-        }
-      },
-      {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta vram que eu te mando o link no direct.",
-        "visual": {
-          "tipo": "cta",
-          "premio": "o link"
         }
       }
     ]
@@ -4009,62 +4302,131 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nCaminho: Configurações > Jogos > Modo de Jogo."
+      "texto": "Pronto, aqui está 👇\n\nWindows + I > Jogos > Modo de Jogo > Ligado.\n\nSe algum jogo travar com ele ligado, desliga e testa."
     },
-    "legenda": "Modo de Jogo do Windows 11: onde fica e por que deixar ligado no PC gamer 👇\n\nComenta \"MODOJOGO\" que eu te mando o link no direct.\n\n1. Configurações > Jogos > Modo de Jogo\n2. Prioriza o jogo e segura o Windows Update durante a partida\n3. Vem ligado: confere se ninguém desligou\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no PC e nunca abriu as configurações.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #pcgamer #fps #modojogo #dicasdepc",
+    "legenda": "Modo de Jogo do Windows 11: onde fica e por que deixar ligado no PC gamer 👇\n\nComenta \"MODOJOGO\" que eu te mando o link no direct.\n\n1. Configurações > Jogos > Modo de Jogo\n2. Prioriza o jogo e segura o Windows Update durante a partida\n3. Vem ligado: confere se ninguém desligou\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no PC e nunca abriu as configurações.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#windows11 #pcgamer #fps #modojogo #dicasdepc",
     "cenas": [
       {
-        "titulo": "O ==Modo de Jogo== tá ligado?",
-        "fala": "O Modo de Jogo do Windows tá ligado no seu PC?",
+        "titulo": "O Windows pode ==atrapalhar== seu jogo",
+        "fala": "O Windows pode até instalar driver no meio da sua partida. Tem uma chave que segura isso.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Modo de Jogo",
+          "itens": [
+            {
+              "k": "check",
+              "t": "Modo de Jogo"
+            }
+          ],
+          "foco": 0,
+          "selo": [
+            "DESLIGADO",
+            "x"
+          ]
+        }
+      },
+      {
+        "rotulo": "O porquê",
+        "titulo": "O que o ==Modo de Jogo== faz",
+        "fala": "O Modo de Jogo dá prioridade pro jogo e segura o Windows Update: nada de instalar driver ou pedir pra reiniciar no meio da partida.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Ligado?",
-            "Desligado?"
-          ]
-        }
-      },
-      {
-        "titulo": "O que ele ==faz==",
-        "fala": "Ele dá prioridade pro jogo e segura o Windows Update de instalar coisa no meio da partida.",
-        "visual": {
-          "tipo": "passos",
-          "itens": [
             "Prioriza o jogo",
-            "Segura atualização"
+            "Segura o Windows Update",
+            "Sem aviso de reiniciar"
           ]
         }
       },
       {
-        "titulo": "Onde ==fica==",
-        "fala": "Vai em Configurações, Jogos, Modo de Jogo. Ele vem ligado, mas confere.",
+        "rotulo": "Abrir",
+        "titulo": "Aperta ==Windows + I==",
+        "fala": "Confere aí. Aperta Windows mais I.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "⊞",
+            "I"
+          ]
+        }
+      },
+      {
+        "rotulo": "Caminho",
+        "titulo": "Vai em ==Jogos==",
+        "fala": "Vai em Jogos, e depois em Modo de Jogo.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "Configurações",
             "Jogos",
             "Modo de Jogo"
           ]
         }
       },
       {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "E o DT Boost, programa aqui do canal, acha o resto do desempenho perdido e mede o antes e depois.",
+        "rotulo": "Ligar",
+        "titulo": "==Liga== se tiver desligado",
+        "fala": "Tá desligado? Liga. No Windows onze ele vem ligado, mas tem programa e tutorial antigo que desliga.",
         "visual": {
-          "tipo": "chips",
+          "tipo": "janela",
+          "titulo": "Modo de Jogo",
           "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+            {
+              "k": "texto",
+              "t": "Otimize o PC para jogar desativando coisas em segundo plano"
+            },
+            {
+              "k": "check",
+              "t": "Modo de Jogo",
+              "vira": true
+            }
+          ],
+          "foco": 1,
+          "selo": [
+            [
+              "DESLIGADO",
+              "x"
+            ],
+            [
+              "LIGADO",
+              "ok"
+            ]
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta modojogo que eu te mando o link no direct.",
+        "rotulo": "Quem ganha",
+        "titulo": "PC fraco ==sente mais==",
+        "fala": "Em PC com processador fraco, a diferença aparece mais. Em PC forte, o FPS quase não muda.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "chips",
+          "itens": [
+            "CPU fraca: ajuda",
+            "CPU forte: quase igual"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Jogo estranho? ==Testa sem==",
+        "fala": "Detalhe: se algum jogo ficar travando com ele ligado, desliga e testa. Em caso raro, ele atrapalha.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Travou?",
+            "Desliga",
+            "Testa de novo"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==caminho==?",
+        "fala": "Comenta modojogo que eu te mando o caminho no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4083,70 +4445,138 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nNo Painel de Controle da NVIDIA: Gerenciar configurações 3D > Taxa máxima de quadros."
+      "texto": "Pronto, aqui está 👇\n\n1. Vê quanto FPS o PC segura na maior parte do tempo\n2. Limita um pouco abaixo, primeiro nas opções do jogo\n3. Sem opção no jogo: Painel de Controle NVIDIA > Gerenciar configurações 3D > Taxa máxima de quadros\n4. Monitor com G-Sync/FreeSync: uns 3 abaixo da taxa (ex.: 141 em 144 Hz)"
     },
-    "legenda": "Limitar o FPS deixa o jogo mais liso e a placa mais fria: como fazer na NVIDIA 👇\n\nComenta \"LIMITAR\" que eu te mando o link no direct.\n\n1. FPS pulando muito dá sensação de travada\n2. Painel de Controle da NVIDIA > Taxa máxima de quadros\n3. Limita perto da taxa do seu monitor\n\nSalva pra não esquecer e compartilha com aquele amigo que joga com FPS pulando.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#fps #nvidia #pcgamer #placadevideo #dicasdepc",
+    "legenda": "Limitar o FPS deixa o jogo mais liso e a placa mais fria: como fazer na NVIDIA 👇\n\nComenta \"LIMITAR\" que eu te mando o link no direct.\n\n1. FPS pulando muito dá sensação de travada\n2. Painel de Controle da NVIDIA > Taxa máxima de quadros\n3. Limita perto da taxa do seu monitor\n\nSalva pra não esquecer e compartilha com aquele amigo que joga com FPS pulando.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#fps #nvidia #pcgamer #placadevideo #dicasdepc",
     "cenas": [
       {
-        "titulo": "==Menos FPS==, jogo melhor?",
-        "fala": "Limitar o FPS pode deixar o jogo mais liso. Parece estranho, mas faz sentido.",
+        "titulo": "Menos FPS e o jogo ==mais liso==?",
+        "fala": "Limitar o FPS pode deixar o jogo mais liso. Parece errado, mas faz sentido.",
         "visual": {
           "tipo": "fps",
-          "media": 140,
-          "low": 60,
-          "picos": true
+          "media": 144,
+          "low": 58
         }
       },
       {
-        "titulo": "FPS ==pulando==",
-        "fala": "FPS pulando de cento e quarenta pra sessenta dá sensação de travada. Estável é melhor.",
+        "rotulo": "O porquê",
+        "titulo": "FPS ==pulando== engasga",
+        "fala": "Quando o FPS pula de cento e quarenta pra sessenta, você sente engasgo. Num valor fixo, o tempo entre os quadros fica igual.",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "SEM LIMITE",
+            "PULANDO"
+          ],
+          "dir": [
+            "COM LIMITE",
+            "ESTÁVEL"
+          ]
+        }
+      },
+      {
+        "rotulo": "Quanto",
+        "titulo": "Limita ==abaixo do mínimo==",
+        "fala": "Olha quanto o seu PC segura na maior parte do tempo, e limita um pouco abaixo disso.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Pulando: travado",
-            "Estável: liso"
+            "Segura uns 90?",
+            "Limita em 80"
           ]
         }
       },
       {
-        "titulo": "Onde ==limita==",
-        "fala": "No Painel de Controle da NVIDIA, em Gerenciar configurações 3D, Taxa máxima de quadros.",
+        "rotulo": "No jogo",
+        "titulo": "Primeiro ==no jogo==",
+        "fala": "Confere aí. Procura nas opções do jogo: limite de FPS ou taxa máxima de quadros.",
         "visual": {
-          "tipo": "passos",
+          "tipo": "janela",
+          "titulo": "Gráficos",
           "itens": [
-            "Painel NVIDIA",
-            "Configurações 3D",
-            "Taxa máxima de quadros"
+            {
+              "k": "campo",
+              "t": "Limite de FPS",
+              "v": "Ilimitado",
+              "vira": true,
+              "v2": "80"
+            },
+            {
+              "k": "campo",
+              "t": "V-Sync",
+              "v": "Desligado"
+            }
+          ],
+          "foco": 0,
+          "selo": [
+            [
+              "ILIMITADO",
+              "x"
+            ],
+            [
+              "80 FPS",
+              "ok"
+            ]
           ]
         }
       },
       {
-        "titulo": "E fica mais ==fria==",
-        "fala": "Limita perto da taxa do seu monitor. A placa trabalha menos e esquenta menos.",
+        "rotulo": "NVIDIA",
+        "titulo": "Ou no ==painel da NVIDIA==",
+        "fala": "Não tem no jogo? Painel de Controle NVIDIA, Gerenciar configurações 3D, Taxa máxima de quadros.",
         "visual": {
-          "tipo": "gpu",
-          "uso": 70,
-          "temp": 62
+          "tipo": "janela",
+          "titulo": "Painel de controle da NVIDIA",
+          "itens": [
+            {
+              "k": "grupo",
+              "t": "Gerenciar configurações 3D"
+            },
+            {
+              "k": "campo",
+              "t": "Taxa máx. quadros",
+              "v": "Desativado",
+              "vira": true,
+              "v2": "80 FPS"
+            }
+          ],
+          "foco": 1
         }
       },
       {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que o PC está perdendo e mede antes e depois.",
+        "rotulo": "Monitor",
+        "titulo": "Monitor ==144 Hz==?",
+        "fala": "Monitor com G-Sync ou FreeSync? Limita uns três abaixo da taxa dele, tipo cento e quarenta e um num de cento e quarenta e quatro.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+            "144 Hz",
+            "Limita em 141"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta limitar que eu te mando o link no direct.",
+        "rotulo": "Bônus",
+        "titulo": "E ==esquenta menos==",
+        "fala": "De quebra, a placa trabalha menos, esquenta menos e faz menos barulho.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "chips",
+          "itens": [
+            "Menos calor",
+            "Menos barulho",
+            "Menos energia"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta limitar que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4165,82 +4595,169 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nNa BIOS: Above 4G Decoding e Re-Size BAR Support ativados. Confere no Painel de Controle da NVIDIA > Informações do sistema."
+      "texto": "Pronto, aqui está 👇\n\n1. Confere: GPU-Z (linha Resizable BAR) ou Painel de Controle NVIDIA > Informações do sistema\n2. Precisa de RTX 30+ ou RX 6000+, com CPU e placa-mãe compatíveis\n3. BIOS (Del ou F2): Above 4G Decoding = Enabled, Re-Size BAR Support = Enabled, CSM desligado\n4. F10 pra salvar\nWindows não ligou? Volta o CSM."
     },
-    "legenda": "Resizable BAR: a opção da BIOS que deixa a placa de vídeo acessar toda a memória 👇\n\nComenta \"REBAR\" que eu te mando o link no direct.\n\n1. Na BIOS: Above 4G Decoding e Re-Size BAR\n2. Precisa de placa-mãe e placa de vídeo compatíveis\n3. Confere no Painel de Controle da NVIDIA\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca entrou na BIOS.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#resizablebar #bios #placadevideo #pcgamer #fps",
+    "legenda": "Resizable BAR: a opção da BIOS que deixa a placa de vídeo acessar toda a memória 👇\n\nComenta \"REBAR\" que eu te mando o link no direct.\n\n1. Na BIOS: Above 4G Decoding e Re-Size BAR\n2. Precisa de placa-mãe e placa de vídeo compatíveis\n3. Confere no Painel de Controle da NVIDIA\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca entrou na BIOS.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#resizablebar #bios #placadevideo #pcgamer #fps",
     "cenas": [
       {
-        "titulo": "A opção da ==BIOS== que pouca gente liga",
-        "fala": "Tem uma opção na BIOS que muita gente nunca ligou.",
+        "titulo": "A opção da ==BIOS== que vem desligada",
+        "fala": "Tem uma opção na BIOS que deixa o processador ver a memória inteira da placa de vídeo. E vem desligada em muito PC.",
         "visual": {
-          "tipo": "chips",
+          "tipo": "janela",
+          "titulo": "TechPowerUp GPU-Z",
           "itens": [
-            "BIOS",
-            "Desligada?"
+            {
+              "k": "campo",
+              "t": "Resizable BAR",
+              "v": "Disabled"
+            }
+          ],
+          "foco": 0,
+          "selo": [
+            "DESLIGADO",
+            "x"
           ]
         }
       },
       {
+        "rotulo": "O porquê",
         "titulo": "Se chama ==Resizable BAR==",
-        "fala": "Se chama... Resizable BAR. Ela deixa o processador acessar a memória da placa de vídeo de uma vez.",
+        "fala": "Se chama Resizable BAR. Sem ela, o processador acessa a memória da placa em pedaços pequenos.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Resizable BAR",
+            "Na AMD: SAM",
+            "VRAM inteira de uma vez"
+          ]
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Olha no ==GPU-Z==",
+        "fala": "Confere aí. No GPU-Z, olha a linha Resizable BAR. Ou no Painel da NVIDIA, em Informações do sistema.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "TechPowerUp GPU-Z",
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Bus Interface",
+              "v": "PCIe x16 4.0"
+            },
+            {
+              "k": "campo",
+              "t": "Resizable BAR",
+              "v": "Disabled"
+            }
+          ],
+          "foco": 1,
+          "abas": [
+            "Graphics Card",
+            "Sensors",
+            "Advanced"
+          ],
+          "aba": "Graphics Card"
+        }
+      },
+      {
+        "rotulo": "Requisito",
+        "titulo": "Quem ==tem==",
+        "fala": "Precisa de placa RTX trinta em diante ou Radeon RX seis mil em diante, e processador e placa-mãe que suportem.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "RTX 30, 40 e 50",
+            "Radeon RX 6000+",
+            "CPU e placa-mãe recentes"
+          ]
+        }
+      },
+      {
+        "rotulo": "BIOS",
+        "titulo": "Entra na ==BIOS==",
+        "fala": "Reinicia e aperta Delete ou F2 assim que ligar.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "Del",
+            "F2"
+          ],
+          "sep": "ou"
+        }
+      },
+      {
+        "rotulo": "Ligar",
+        "titulo": "Liga as ==duas==",
+        "fala": "Liga Above 4G Decoding e Re-Size BAR. O CSM precisa estar desligado. F10 pra salvar.",
         "visual": {
           "tipo": "bios",
+          "aba": "Avançado",
+          "destaque": 1,
           "linhas": [
             [
               "Above 4G Decoding",
-              "Desativado",
-              "Ativado"
+              "Disabled",
+              "Enabled"
             ],
             [
               "Re-Size BAR Support",
-              "Desativado",
-              "Ativado"
+              "Disabled",
+              "Enabled"
+            ],
+            [
+              "CSM",
+              "Disabled",
+              ""
             ]
           ],
-          "aba": "Avançado"
-        }
-      },
-      {
-        "titulo": "Onde ==confere==",
-        "fala": "Depois, no Painel de Controle da NVIDIA, em Informações do sistema, confere se ficou ligado.",
-        "visual": {
-          "tipo": "passos",
-          "itens": [
-            "Painel NVIDIA",
-            "Informações do sistema",
-            "Resizable BAR: Sim"
+          "selo": [
+            [
+              "DISABLED",
+              "x"
+            ],
+            [
+              "ENABLED",
+              "ok"
+            ]
           ]
         }
       },
       {
+        "rotulo": "Cuidado",
+        "titulo": "CSM: ==cuidado==",
+        "fala": "Cuidado: se o Windows foi instalado no modo antigo, desligar o CSM faz ele não ligar. Aí é só voltar o CSM.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Não ligou?",
+            "Volta o CSM",
+            "Windows no modo antigo"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
         "titulo": "O ganho ==varia==",
-        "fala": "O ganho muda de jogo pra jogo, e precisa de peças compatíveis.",
+        "fala": "O ganho muda de jogo pra jogo. Em alguns é zero, em outros aparece. Testa antes e depois.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Depende do jogo",
-            "Peças compatíveis"
+            "Jogo A: zero",
+            "Jogo B: ganha",
+            "Testa antes e depois"
           ]
         }
       },
       {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "E o DT Boost, programa aqui do canal, mede o antes e depois pra você ver o que mudou no seu PC.",
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta rebar que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
           ]
-        }
-      },
-      {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta rebar que eu te mando o link no direct.",
-        "visual": {
-          "tipo": "cta",
-          "premio": "o link"
         }
       }
     ]
@@ -4259,60 +4776,127 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nCaminho: Configurações > Jogos > Capturas > Gravar o que aconteceu."
+      "texto": "Pronto, aqui está 👇\n\nWindows + I > Jogos > Capturas > Gravar o que aconteceu > Desligado.\n\nPlaca NVIDIA: Alt + Z > Replay instantâneo > Desligar (se não usa)."
     },
-    "legenda": "Seu Windows grava o jogo sem você saber: desligue Gravar o que aconteceu e ganhe desempenho 👇\n\nComenta \"CAPTURA\" que eu te mando o link no direct.\n\n1. Configurações > Jogos > Capturas\n2. Gravar o que aconteceu fica gravando em segundo plano\n3. Não usa? Desliga\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no PC fraco.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #pcgamer #fps #pclento #dicasdepc",
+    "legenda": "Seu Windows grava o jogo sem você saber: desligue Gravar o que aconteceu e ganhe desempenho 👇\n\nComenta \"CAPTURA\" que eu te mando o link no direct.\n\n1. Configurações > Jogos > Capturas\n2. Gravar o que aconteceu fica gravando em segundo plano\n3. Não usa? Desliga\n\nSalva pra não esquecer e compartilha com aquele amigo que joga no PC fraco.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#windows11 #pcgamer #fps #pclento #dicasdepc",
     "cenas": [
       {
-        "titulo": "Seu Windows ==grava== o jogo?",
+        "titulo": "Seu Windows tá ==gravando== o jogo?",
         "fala": "Seu Windows pode estar gravando o jogo o tempo todo, sem você saber.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Gravando",
-            "Sem você saber"
+          "tipo": "vs",
+          "esq": [
+            "GRAVANDO",
+            "PESADO"
+          ],
+          "dir": [
+            "DESLIGADO",
+            "LEVE"
           ]
         }
       },
       {
-        "titulo": "==Gravar o que aconteceu==",
-        "fala": "A opção se chama Gravar o que aconteceu. Ela fica gravando em segundo plano.",
+        "rotulo": "O porquê",
+        "titulo": "Gravar o ==que aconteceu==",
+        "fala": "A opção se chama Gravar o que aconteceu. Ela grava os últimos minutos em segundo plano, pra você salvar um lance. Isso usa placa e disco.",
         "visual": {
-          "tipo": "gpu",
-          "uso": 85
+          "tipo": "chips",
+          "itens": [
+            "Grava sem parar",
+            "Usa a placa",
+            "Usa o disco"
+          ]
         }
       },
       {
-        "titulo": "Onde ==desliga==",
-        "fala": "Vai em Configurações, Jogos, Capturas, e desliga se você não usa.",
+        "rotulo": "Abrir",
+        "titulo": "Aperta ==Windows + I==",
+        "fala": "Confere aí. Aperta Windows mais I.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "⊞",
+            "I"
+          ]
+        }
+      },
+      {
+        "rotulo": "Caminho",
+        "titulo": "Vai em ==Capturas==",
+        "fala": "Vai em Jogos, e depois em Capturas.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "Configurações",
             "Jogos",
-            "Capturas",
-            "Desliga"
+            "Capturas"
           ]
         }
       },
       {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "E o DT Boost, programa aqui do canal, acha outros ajustes assim e corrige só o que você marcar.",
+        "rotulo": "Desligar",
+        "titulo": "==Desliga== se não usa",
+        "fala": "Gravar o que aconteceu tá ligado e você não usa? Desliga.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Capturas",
+          "itens": [
+            {
+              "k": "texto",
+              "t": "Grave os últimos minutos de jogo em segundo plano"
+            },
+            {
+              "k": "check",
+              "t": "Gravar o que aconteceu",
+              "on": true,
+              "vira": true
+            }
+          ],
+          "foco": 1,
+          "selo": [
+            [
+              "LIGADO",
+              "x"
+            ],
+            [
+              "DESLIGADO",
+              "ok"
+            ]
+          ]
+        }
+      },
+      {
+        "rotulo": "NVIDIA",
+        "titulo": "E o ==Replay Instantâneo==",
+        "fala": "Tem placa NVIDIA? O app da NVIDIA tem o Replay Instantâneo, que faz a mesma coisa. Alt Z abre o painel.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "Alt",
+            "Z"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Faz clipe? ==Deixa==",
+        "fala": "Detalhe: se você grava clipe sempre, pode deixar. O ponto é não deixar ligado à toa.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+            "Grava clipe? Deixa",
+            "Não usa? Desliga"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta captura que eu te mando o link no direct.",
+        "titulo": "Quer o ==caminho==?",
+        "fala": "Comenta captura que eu te mando o caminho no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4331,78 +4915,150 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nPra ver há quanto tempo o PC não reinicia: Gerenciador de Tarefas > Desempenho > CPU > Tempo de atividade."
+      "texto": "Pronto, aqui está 👇\n\n1. Ctrl + Shift + Esc > Desempenho > CPU > Tempo de atividade\n2. Mostra dias? Iniciar > Energia > Reiniciar\n3. Pra tirar de vez: Painel de Controle > Opções de Energia > Escolher a função dos botões de energia > Alterar configurações não disponíveis no momento > desmarca Ligar inicialização rápida > Salvar alterações"
     },
-    "legenda": "Desligar não é reiniciar: por que o PC fica lento mesmo desligando todo dia 👇\n\nComenta \"REINICIAR\" que eu te mando o link no direct.\n\n1. A Inicialização rápida faz o Desligar não zerar o sistema\n2. Gerenciador de Tarefas > Desempenho > CPU > Tempo de atividade\n3. Reiniciar zera de verdade\n\nSalva pra não esquecer e compartilha com aquele amigo que desliga o PC todo dia e acha que basta.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#windows11 #pclento #dicasdepc #windows10 #pc",
+    "legenda": "Desligar não é reiniciar: por que o PC fica lento mesmo desligando todo dia 👇\n\nComenta \"REINICIAR\" que eu te mando o link no direct.\n\n1. A Inicialização rápida faz o Desligar não zerar o sistema\n2. Gerenciador de Tarefas > Desempenho > CPU > Tempo de atividade\n3. Reiniciar zera de verdade\n\nSalva pra não esquecer e compartilha com aquele amigo que desliga o PC todo dia e acha que basta.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#windows11 #pclento #dicasdepc #windows10 #pc",
     "cenas": [
       {
         "titulo": "Desligar ==não é== reiniciar",
-        "fala": "Você desliga o PC todo dia e ele continua lento? Desligar não é reiniciar.",
+        "fala": "Você desliga o PC todo dia e ele nunca reinicia de verdade. Sabia disso?",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "DESLIGAR",
+            "GUARDA TUDO"
+          ],
+          "dir": [
+            "REINICIAR",
+            "ZERA TUDO"
+          ]
+        }
+      },
+      {
+        "rotulo": "O porquê",
+        "titulo": "Se chama ==Inicialização rápida==",
+        "fala": "Com a Inicialização rápida, o desligar salva o Windows num arquivo pra ligar mais rápido. Bug e lentidão vão junto pro dia seguinte.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Desligar",
+            "Desliga",
+            "Salva o estado",
+            "Bug vai junto"
+          ]
+        }
+      },
+      {
+        "rotulo": "Abrir",
+        "titulo": "Abre o ==Gerenciador==",
+        "fala": "Confere aí. Aperta Control, Shift, Esc.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "Ctrl",
+            "Shift",
+            "Esc"
+          ]
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Olha o ==Tempo de atividade==",
+        "fala": "Aba Desempenho, CPU. Olha o Tempo de atividade. Mostra dias, mesmo desligando todo dia? É a Inicialização rápida.",
+        "visual": {
+          "tipo": "gerenciador",
+          "aba": "CPU",
+          "total": "",
+          "campos": [
+            [
+              "Tempo de atividade",
+              "12:04:31:09"
+            ],
+            [
+              "Utilização",
+              "14%"
+            ],
+            [
+              "Velocidade",
+              "3,9 GHz"
+            ],
+            [
+              "Processos",
+              "248"
+            ]
+          ],
+          "destaque": 0,
+          "selo": [
+            "12 DIAS LIGADO",
+            "x"
+          ]
+        }
+      },
+      {
+        "rotulo": "Resolver",
+        "titulo": "==Reinicia==",
+        "fala": "Resolve na hora: Iniciar, Energia, Reiniciar. O reiniciar zera tudo.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Iniciar",
+            "Energia",
             "Reiniciar"
           ]
         }
       },
       {
-        "titulo": "A ==Inicialização rápida==",
-        "fala": "Com a Inicialização rápida, o Windows guarda parte do sistema ao desligar. Não zera tudo.",
+        "rotulo": "De vez",
+        "titulo": "Ou desliga ==de vez==",
+        "fala": "Quer tirar de vez? Painel de Controle, Opções de Energia, Escolher a função dos botões. Desmarca Ligar inicialização rápida.",
         "visual": {
-          "tipo": "passos",
+          "tipo": "janela",
+          "titulo": "Configurações do sistema",
           "itens": [
-            "Desliga",
-            "Guarda o sistema",
-            "Volta igual"
+            {
+              "k": "grupo",
+              "t": "Configurações de desligamento"
+            },
+            {
+              "k": "check",
+              "t": "Ligar inicialização rápida (recomendado)",
+              "on": true,
+              "vira": true
+            }
+          ],
+          "foco": 1,
+          "selo": [
+            [
+              "LIGADA",
+              "x"
+            ],
+            [
+              "DESLIGADA",
+              "ok"
+            ]
           ]
         }
       },
       {
-        "titulo": "Olha o ==tempo de atividade==",
-        "fala": "No Gerenciador de Tarefas, em Desempenho, CPU, olha o tempo de atividade.",
-        "visual": {
-          "tipo": "gerenciador",
-          "aba": "CPU",
-          "total": "Uso 34%",
-          "campos": [
-            [
-              "Tempo de atividade",
-              "12:07:31:15"
-            ],
-            [
-              "Processos",
-              "286"
-            ]
-          ],
-          "destaque": 0
-        }
-      },
-      {
-        "titulo": "==Reinicia==",
-        "fala": "Se tá em dias, reinicia. O reiniciar zera de verdade.",
-        "visual": {
-          "tipo": "flash"
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "E o DT Boost, programa aqui do canal, acha o que mais está deixando o PC lento e mede antes e depois.",
+        "rotulo": "Detalhe",
+        "titulo": "Liga ==uns segundos depois==",
+        "fala": "Detalhe: sem ela, o PC demora uns segundos a mais pra ligar. Em SSD, quase não se nota.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+            "Uns segundos a mais",
+            "Em SSD: quase nada"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta reiniciar que eu te mando o link no direct.",
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta reiniciar que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4421,63 +5077,110 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nO driver do chipset fica no site da AMD, da Intel ou do fabricante da sua placa-mãe."
+      "texto": "Pronto, aqui está 👇\n\nAMD: amd.com > Drivers > Chipsets > escolhe o chipset da sua placa-mãe.\nIntel: Intel Driver & Support Assistant, ou o site do fabricante da placa-mãe.\n\nInstala com as opções que já vêm marcadas e reinicia."
     },
-    "legenda": "Driver do chipset: o driver que todo mundo esquece depois de formatar o PC 👇\n\nComenta \"CHIPSET\" que eu te mando o link no direct.\n\n1. O chipset controla USB, SSD e a comunicação das peças\n2. O Windows Update nem sempre instala o mais novo\n3. Baixa no site da AMD, Intel ou da placa-mãe\n\nSalva pra não esquecer e compartilha com aquele amigo que acabou de formatar o PC.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#driver #formatarpc #pcgamer #windows11 #dicasdepc",
+    "legenda": "Driver do chipset: o driver que todo mundo esquece depois de formatar o PC 👇\n\nComenta \"CHIPSET\" que eu te mando o link no direct.\n\n1. O chipset controla USB, SSD e a comunicação das peças\n2. O Windows Update nem sempre instala o mais novo\n3. Baixa no site da AMD, Intel ou da placa-mãe\n\nSalva pra não esquecer e compartilha com aquele amigo que acabou de formatar o PC.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#driver #formatarpc #pcgamer #windows11 #dicasdepc",
     "cenas": [
       {
         "titulo": "O driver que ==todo mundo esquece==",
-        "fala": "Formatou o PC e instalou só o driver da placa de vídeo? Faltou um.",
+        "fala": "Você atualiza o driver da placa de vídeo, mas esquece um que mexe direto no processador.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Placa de vídeo: ok",
-            "Chipset: ?"
+          "tipo": "vs",
+          "esq": [
+            "SEM CHIPSET",
+            "GENÉRICO"
+          ],
+          "dir": [
+            "COM CHIPSET",
+            "COMPLETO"
           ]
         }
       },
       {
+        "rotulo": "O que é",
         "titulo": "Se chama ==chipset==",
-        "fala": "É o driver do chipset. Ele cuida da comunicação das peças, do USB e do SSD.",
+        "fala": "É o driver do chipset. Ele ensina o Windows a conversar com a placa-mãe: USB, SSD e a energia do processador.",
         "visual": {
           "tipo": "chips",
           "itens": [
             "USB",
             "SSD",
-            "Comunicação"
+            "Energia da CPU"
           ]
         }
       },
       {
-        "titulo": "Onde ==baixa==",
-        "fala": "O Windows Update nem sempre põe o mais novo. Baixa no site da AMD, da Intel ou da sua placa-mãe.",
-        "visual": {
-          "tipo": "passos",
-          "itens": [
-            "Vê o modelo da placa-mãe",
-            "Site do fabricante",
-            "Instala o chipset"
-          ]
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "E o DT Boost, programa aqui do canal, acha o desempenho que o PC está perdendo depois de formatar.",
+        "rotulo": "Importante",
+        "titulo": "Ryzen X3D ==precisa==",
+        "fala": "Em Ryzen X3D de dois blocos de núcleos, tipo o 7950X3D, é ele que manda o jogo pros núcleos certos.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
+            "Ryzen 7950X3D",
+            "Jogo nos núcleos certos"
+          ]
+        }
+      },
+      {
+        "rotulo": "Baixar",
+        "titulo": "Onde ==baixar==",
+        "fala": "Confere aí. Processador AMD: site da AMD, procura Chipset e o modelo da placa-mãe. Intel: o Driver and Support Assistant, ou o site da placa-mãe.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "AMD: amd.com > Chipset",
+            "Intel: Driver & Support Assistant",
+            "Ou o site da placa-mãe"
+          ]
+        }
+      },
+      {
+        "rotulo": "Instalar",
+        "titulo": "Instala e ==reinicia==",
+        "fala": "Baixa, instala com as opções que já vêm marcadas e reinicia.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Baixa o instalador",
+            "Instala o que vem marcado",
+            "Reinicia"
+          ]
+        }
+      },
+      {
+        "rotulo": "Por quê",
+        "titulo": "O do Windows é ==genérico==",
+        "fala": "O Windows Update até instala um, mas costuma ser genérico ou antigo. O do fabricante é o completo.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Windows Update: genérico",
+            "Fabricante: completo"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Quando ==atualizar==",
+        "fala": "Detalhe: instala depois de formatar e quando sair versão nova. Não precisa toda semana.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Depois de formatar",
+            "Versão nova",
+            "Não toda semana"
           ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta chipset que eu te mando o link no direct.",
+        "fala": "Comenta chipset que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4496,56 +5199,134 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nO teste de gargalo é grátis no DT Boost."
+      "texto": "Pronto, aqui está 👇\n\n1. Joga com o Gerenciador de Tarefas (Desempenho > GPU) ou o MSI Afterburner aberto\n2. GPU perto de 100% = normal. GPU em 50–60% com um núcleo da CPU no talo = gargalo\n3. Teste: sobe resolução/gráfico. FPS quase não caiu? É a CPU\n4. Antes de trocar a CPU: memória em dual channel e XMP ligado\n\nO teste de gargalo é grátis no DT Boost."
     },
-    "legenda": "Gargalo no PC gamer: como saber se o processador segura a placa de vídeo 👇\n\nComenta \"GARGALO\" que eu te mando o link no direct.\n\n1. Placa bem abaixo de 100% de uso no jogo: o processador pode estar segurando\n2. Processador no limite e placa folgada = gargalo de CPU\n3. O DT Boost testa o gargalo de graça\n\nSalva pra não esquecer e compartilha com aquele amigo que vai trocar a placa de vídeo.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#gargalo #pcgamer #placadevideo #fps #dicasdepc",
+    "legenda": "Gargalo no PC gamer: como saber se o processador segura a placa de vídeo 👇\n\nComenta \"GARGALO\" que eu te mando o link no direct.\n\n1. Placa bem abaixo de 100% de uso no jogo: o processador pode estar segurando\n2. Processador no limite e placa folgada = gargalo de CPU\n3. O DT Boost testa o gargalo de graça\n\nSalva pra não esquecer e compartilha com aquele amigo que vai trocar a placa de vídeo.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#gargalo #pcgamer #placadevideo #fps #dicasdepc",
     "cenas": [
       {
-        "titulo": "Placa nova e ==FPS igual==?",
+        "titulo": "Placa nova e o ==FPS igual==?",
         "fala": "Trocou a placa de vídeo e o FPS quase não mudou? Pode ser gargalo.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Placa nova",
-            "FPS igual"
-          ]
-        }
-      },
-      {
-        "titulo": "O que é ==gargalo==",
-        "fala": "Gargalo é quando uma peça segura a outra. A placa fica esperando o processador.",
         "visual": {
           "tipo": "gargalo",
           "cpu": 100,
-          "gpu": 61
+          "gpu": 55
         }
       },
       {
-        "titulo": "Como ==ver==",
-        "fala": "No jogo, se a placa fica bem abaixo de 100% de uso, o processador pode estar segurando.",
+        "rotulo": "O porquê",
+        "titulo": "O que é ==gargalo==",
+        "fala": "O processador prepara os quadros e a placa desenha. Se o processador não dá conta, a placa fica esperando.",
         "visual": {
-          "tipo": "gpu",
-          "uso": 61
+          "tipo": "gargalo",
+          "cpu": 100,
+          "gpu": 50
         }
       },
       {
-        "titulo": "O ==DT Boost== testa",
-        "fala": "O DT Boost, programa aqui do canal, testa o gargalo de graça e mede o desempenho antes e depois.",
+        "rotulo": "Conferir",
+        "titulo": "Olha o ==uso da placa==",
+        "fala": "Confere aí. Joga com o Gerenciador de Tarefas aberto do lado, ou com o MSI Afterburner, e olha o uso da GPU.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Teste de gargalo",
-            "Benchmark",
-            "Grátis"
+          "tipo": "gerenciador",
+          "aba": "GPU",
+          "total": "",
+          "campos": [
+            [
+              "Utilização",
+              "54%"
+            ],
+            [
+              "Memória dedicada",
+              "5,2/8,0 GB"
+            ],
+            [
+              "Temperatura",
+              "61 °C"
+            ],
+            [
+              "Mecanismo",
+              "3D"
+            ]
+          ],
+          "destaque": 0,
+          "selo": [
+            "PLACA ESPERANDO",
+            "x"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta gargalo que eu te mando o link no direct.",
+        "rotulo": "Ler",
+        "titulo": "Como ==ler==",
+        "fala": "Placa perto de cem por cento é normal, ela tá trabalhando. Placa em cinquenta, sessenta, com um núcleo do processador no talo, é gargalo.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "chips",
+          "itens": [
+            "GPU perto de 100%: normal",
+            "GPU baixa + CPU no talo: gargalo"
+          ]
+        }
+      },
+      {
+        "rotulo": "Teste",
+        "titulo": "Sobe a ==resolução==",
+        "fala": "Teste rápido: sobe a resolução ou o gráfico. O FPS quase não caiu? Quem segura é o processador.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Gráficos",
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Qualidade",
+              "v": "Média",
+              "vira": true,
+              "v2": "Ultra"
+            },
+            {
+              "k": "campo",
+              "t": "FPS",
+              "v": "92",
+              "vira": true,
+              "v2": "89"
+            }
+          ],
+          "foco": 1
+        }
+      },
+      {
+        "rotulo": "O que fazer",
+        "titulo": "Aproveita a ==placa==",
+        "fala": "Já que a placa sobra, sobe o gráfico: ganha visual sem perder FPS. E fecha programa em segundo plano.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Sobe o gráfico",
+            "Mesmo FPS",
+            "Fecha o que não usa"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Confere a ==memória==",
+        "fala": "Detalhe: antes de trocar o processador, confere se a memória tá em dual channel e com o XMP ligado. Ajuda o processador.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Dual channel",
+            "XMP ligado"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==passo a passo==?",
+        "fala": "Comenta gargalo que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4564,69 +5345,117 @@
           "botao": "Baixar DT Boost"
         }
       ],
-      "texto": "Pronto, aqui está 👇\n\nA saúde do PC é grátis; o laudo em PDF é do Pro."
+      "texto": "Pronto, aqui está 👇\n\nOs 4 testes antes de pagar:\n1. Peças batem com o anúncio? CPU-Z e GPU-Z\n2. Saúde do SSD: CrystalDiskInfo (amarelo ou vermelho = desconfia)\n3. 15 min de jogo pesado com o HWiNFO aberto: travou, reiniciou ou temperatura no limite = desconfia\n4. Todas as USB, saída de vídeo, som e Wi-Fi\n+ Pede nota ou comprovante das peças.\n\nA saúde do PC é grátis no DT Boost; o laudo em PDF é do Pro."
     },
-    "legenda": "Comprar PC usado sem cair em cilada: o que conferir antes de pagar 👇\n\nComenta \"LAUDO\" que eu te mando o link no direct.\n\n1. Saúde e vida útil do SSD\n2. Peças iguais às do anúncio\n3. Temperatura em uso\n4. O DT Boost gera laudo de PC usado em PDF\n\nSalva pra não esquecer e compartilha com aquele amigo que vai comprar PC usado no Marketplace.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#pcusado #pcgamer #dicasdepc #ssd #windows11",
+    "legenda": "Comprar PC usado sem cair em cilada: o que conferir antes de pagar 👇\n\nComenta \"LAUDO\" que eu te mando o link no direct.\n\n1. Saúde e vida útil do SSD\n2. Peças iguais às do anúncio\n3. Temperatura em uso\n4. O DT Boost gera laudo de PC usado em PDF\n\nSalva pra não esquecer e compartilha com aquele amigo que vai comprar PC usado no Marketplace.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#pcusado #pcgamer #dicasdepc #ssd #windows11",
     "cenas": [
       {
         "titulo": "Vai comprar ==PC usado==?",
-        "fala": "Vai comprar PC usado? Confere isso antes de pagar.",
+        "fala": "Vai comprar PC usado? Faz esses quatro testes antes de pagar.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "SSD",
-            "Peças",
-            "Temperatura"
+            "1. Peças",
+            "2. SSD",
+            "3. Calor",
+            "4. Portas"
           ]
         }
       },
       {
-        "titulo": "Confere o ==SSD==",
-        "fala": "Olha a saúde e quanto o SSD já foi usado. SSD gasto é dor de cabeça.",
+        "rotulo": "Teste 1",
+        "titulo": "As peças ==batem==?",
+        "fala": "Primeiro: as peças batem com o anúncio? Abre o CPU-Z e o GPU-Z e confere processador, memória e placa de vídeo.",
+        "visual": {
+          "tipo": "cpuz",
+          "campos": [
+            [
+              "Type",
+              "DDR4"
+            ],
+            [
+              "Size",
+              "16 GBytes"
+            ],
+            [
+              "Channel #",
+              "Dual"
+            ],
+            [
+              "DRAM Frequency",
+              "1600 MHz"
+            ]
+          ],
+          "destaque": 1
+        }
+      },
+      {
+        "rotulo": "Teste 2",
+        "titulo": "Saúde do ==SSD==",
+        "fala": "Segundo: CrystalDiskInfo. Mostra a saúde do SSD em porcentagem. Amarelo ou vermelho, desconfia.",
         "visual": {
           "tipo": "ssd",
           "saude": 92
         }
       },
       {
-        "titulo": "As peças ==batem==?",
-        "fala": "Confere se processador, placa de vídeo e memória batem com o anúncio.",
+        "rotulo": "Teste 3",
+        "titulo": "Testa ==esquentando==",
+        "fala": "Terceiro: roda um jogo pesado por quinze minutos com o HWiNFO aberto. Travou, reiniciou ou a temperatura bateu no limite? Desconfia.",
+        "visual": {
+          "tipo": "gpu",
+          "uso": 99,
+          "temp": 76
+        }
+      },
+      {
+        "rotulo": "Teste 4",
+        "titulo": "==Portas== e Wi-Fi",
+        "fala": "Quarto: testa todas as USB, a saída de vídeo, o som e o Wi-Fi. Coisa boba que dá dor de cabeça depois.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "Processador",
-            "Placa de vídeo",
-            "Memória",
-            "Armazenamento"
+            "Todas as USB",
+            "Saída de vídeo e som",
+            "Wi-Fi"
           ]
         }
       },
       {
-        "titulo": "Testa ==esquentando==",
-        "fala": "Roda um jogo pesado por uns minutos e vê se a temperatura fica sob controle.",
-        "visual": {
-          "tipo": "gpu",
-          "temp": 72
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== faz o laudo",
-        "fala": "O DT Boost, programa aqui do canal, mostra a saúde do PC de graça e gera um laudo de PC usado em PDF.",
+        "rotulo": "Extra",
+        "titulo": "Pede a ==nota==",
+        "fala": "E pede nota ou comprovante das peças, se tiver. Ajuda na garantia e mostra que não é roubado.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Saúde do PC",
-            "Vida do SSD",
-            "Laudo em PDF"
+            "Nota fiscal",
+            "Garantia",
+            "Não é roubado"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta laudo que eu te mando o link no direct.",
+        "rotulo": "Detalhe",
+        "titulo": "Paga ==depois do teste==",
+        "fala": "Detalhe: nunca paga antes de ver tudo isso funcionando na sua frente.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "chips",
+          "itens": [
+            "Testou?",
+            "Funcionou?",
+            "Aí paga"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer a ==lista==?",
+        "fala": "Comenta laudo que eu te mando a lista no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4646,25 +5475,29 @@
     "legenda": "Melhorar foto borrada com IA de graça: o Upscayl aumenta a resolução no PC 👇\n\nComenta \"NITIDEZ\" que eu te mando o link no direct.\n\n1. Aumenta a resolução de foto com IA\n2. Roda no PC: Windows, Mac e Linux\n3. Grátis e código aberto\n\nSalva pra não esquecer e compartilha com aquele amigo que tem foto antiga borrada da família.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#upscayl #iagratis #melhorarfoto #inteligenciaartificial #github",
     "cenas": [
       {
-        "titulo": "Foto ==borrada==? A IA resolve",
-        "fala": "Tem foto borrada ou pequena? Uma IA grátis aumenta a resolução no seu PC.",
+        "titulo": "Foto ==borrada==? A IA arruma",
+        "fala": "Tem foto borrada ou pequena? Uma IA grátis aumenta a resolução, dentro do seu PC.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Foto pequena",
-            "Mais resolução",
-            "Grátis"
+          "tipo": "vs",
+          "esq": [
+            "ANTES",
+            "BORRADA"
+          ],
+          "dir": [
+            "DEPOIS",
+            "NÍTIDA"
           ]
         }
       },
       {
+        "rotulo": "O nome",
         "titulo": "Se chama ==Upscayl==",
-        "fala": "Se chama... Upscayl, é código aberto e tem mais de 50 mil estrelas.",
+        "fala": "Se chama... Upscayl. É código aberto e passou de cinquenta mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "Upscayl",
           "desc": "Aumenta a resolução de imagem com IA",
-          "estrelas": 53465,
+          "estrelas": 54630,
           "chips": [
             "AGPL-3.0",
             "Windows, Mac, Linux"
@@ -4672,32 +5505,89 @@
         }
       },
       {
-        "titulo": "Como ==usar==",
-        "fala": "Abre o programa, escolhe a foto, escolhe o modelo e manda aumentar.",
+        "rotulo": "Baixar",
+        "titulo": "Baixa no ==GitHub==",
+        "fala": "Confere aí. No GitHub do projeto, vai em Releases e baixa o instalador do Windows. Tem pra Mac e Linux também.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "Escolhe a foto",
-            "Escolhe o modelo",
-            "Manda aumentar",
-            "Salva"
+            "github.com/upscayl/upscayl",
+            "Releases",
+            "Instalador do Windows"
           ]
         }
       },
       {
-        "titulo": "Roda no ==seu PC==",
-        "fala": "Ele usa a sua placa de vídeo, então a foto não sai do PC.",
+        "rotulo": "Usar",
+        "titulo": "Escolhe e ==manda aumentar==",
+        "fala": "Abre, clica em Select Image, escolhe o modelo e aperta Upscayl.",
         "visual": {
-          "tipo": "foto",
-          "url": "https://github.com/upscayl/upscayl"
+          "tipo": "janela",
+          "titulo": "Upscayl",
+          "itens": [
+            {
+              "k": "botao",
+              "t": "Select Image"
+            },
+            {
+              "k": "campo",
+              "t": "Modelo",
+              "v": "Padrão"
+            },
+            {
+              "k": "botao",
+              "t": "Upscayl"
+            }
+          ],
+          "foco": 2
+        }
+      },
+      {
+        "rotulo": "Escala",
+        "titulo": "Até ==4 vezes==",
+        "fala": "Dá pra escolher quanto aumentar. Em quatro vezes, uma foto de oitocentos pixels vira três mil e duzentos.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "2x",
+            "3x",
+            "4x"
+          ]
+        }
+      },
+      {
+        "rotulo": "Lote",
+        "titulo": "Uma ==pasta inteira==",
+        "fala": "Tem modo em lote: você escolhe uma pasta e ele faz todas as fotos.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Modo em lote",
+            "Pasta inteira"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Usa a ==placa de vídeo==",
+        "fala": "Detalhe: ele usa a placa de vídeo. Em PC mais fraco, funciona, mas demora mais. E a foto não sai do seu PC.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Usa a GPU",
+            "Foto fica no PC"
+          ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta nitidez que eu te mando o link no direct.",
+        "fala": "Comenta nitidez que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4718,12 +5608,12 @@
     "cenas": [
       {
         "titulo": "O plugin de ==Claude Code== que bombou",
-        "fala": "Esse plugin de Claude Code passou de 330 mil estrelas no GitHub.",
+        "fala": "Esse plugin de Claude Code passou de trezentas e quarenta mil estrelas no GitHub. E muda como a IA programa.",
         "visual": {
           "tipo": "github",
           "repo": "superpowers",
           "desc": "Framework de skills e método de desenvolvimento",
-          "estrelas": 330870,
+          "estrelas": 341211,
           "chips": [
             "MIT",
             "Claude Code"
@@ -4731,44 +5621,94 @@
         }
       },
       {
-        "titulo": "Ele ensina ==método==",
-        "fala": "Ele ensina a IA a trabalhar com método: entender o pedido, planejar e só depois programar.",
+        "rotulo": "O problema",
+        "titulo": "A IA sai ==programando sem pensar==",
+        "fala": "Sem método, a IA já sai escrevendo código antes de entender o que você quer. Aí vem retrabalho.",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "SEM MÉTODO",
+            "RETRABALHO"
+          ],
+          "dir": [
+            "COM MÉTODO",
+            "ORGANIZADO"
+          ]
+        }
+      },
+      {
+        "rotulo": "O que faz",
+        "titulo": "Pensa ==antes== de programar",
+        "fala": "Com ele, o Claude primeiro faz perguntas, depois escreve um plano, e só então programa e testa.",
         "visual": {
           "tipo": "passos",
           "itens": [
             "Entende o pedido",
             "Escreve o plano",
-            "Programa em partes",
-            "Testa e revisa"
+            "Programa e testa"
           ]
         }
       },
       {
+        "rotulo": "Como",
         "titulo": "Feito de ==skills==",
-        "fala": "Tudo isso vem em forma de skills, que o Claude carrega quando precisa.",
+        "fala": "Tudo vem em skills: o Claude só carrega a habilidade na hora que precisa.",
         "visual": {
-          "tipo": "foto",
-          "url": "https://github.com/obra/superpowers"
+          "tipo": "chips",
+          "itens": [
+            "Brainstorm",
+            "Plano",
+            "Testes",
+            "Depuração"
+          ]
         }
       },
       {
-        "titulo": "Instala no ==marketplace==",
-        "fala": "No Claude Code ele está no marketplace oficial de plugins.",
+        "rotulo": "Instalar",
+        "titulo": "Instala com ==/plugin==",
+        "fala": "Pra instalar: no Claude Code, digita barra plugin, procura superpowers e instala.",
         "visual": {
           "tipo": "terminal",
           "linhas": [
             "> /plugin",
-            "Marketplace oficial",
-            "superpowers   instalar"
+            "Procura: superpowers",
+            "Instalar"
+          ]
+        }
+      },
+      {
+        "rotulo": "Usar",
+        "titulo": "Depois é ==pedir normal==",
+        "fala": "Depois é só pedir normal. Ele mesmo puxa a skill certa, tipo o brainstorm antes de começar um projeto.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Pede normal",
+            "Ele escolhe a skill"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Brilha em ==projeto grande==",
+        "fala": "Detalhe: em tarefa pequena, ele pode perguntar mais do que precisa. Brilha em projeto de verdade.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Tarefa pequena: exagera",
+            "Projeto grande: brilha"
           ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta poder que eu te mando o link no direct.",
+        "fala": "Comenta poder que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4793,11 +5733,11 @@
       ],
       "texto": "Pronto, aqui está 👇\n\nNo celular, instala o Moonlight pra conectar."
     },
-    "legenda": "Jogar jogo do PC no celular: o Sunshine transmite o seu PC pro celular ou TV pela rede 👇\n\nComenta \"SUNSHINE\" que eu te mando o link no direct.\n\n1. Sunshine no PC, Moonlight no celular ou TV\n2. Funciona com placa NVIDIA, AMD e Intel\n3. Grátis e código aberto\n\nSalva pra não esquecer e compartilha com aquele amigo que queria jogar o jogo do PC deitado na cama.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#pcgamer #jogarnocelular #sunshine #moonlight #github",
+    "legenda": "Jogar jogo do PC no celular: o Sunshine transmite o seu PC pro celular ou TV pela rede 👇\n\nComenta \"SUNSHINE\" que eu te mando o link no direct.\n\n1. Sunshine no PC, Moonlight no celular ou TV\n2. Funciona com placa NVIDIA, AMD e Intel\n3. Grátis e código aberto\n\nSalva pra não esquecer e compartilha com aquele amigo que queria jogar o jogo do PC deitado na cama.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#pcgamer #jogarnocelular #sunshine #moonlight #github",
     "cenas": [
       {
-        "titulo": "Jogo do ==PC no celular==",
-        "fala": "Dá pra jogar o jogo do seu PC no celular ou na TV, pela rede de casa.",
+        "titulo": "Jogo do PC ==no celular==",
+        "fala": "Dá pra jogar o jogo do seu PC no celular ou na TV, pela rede de casa, de graça.",
         "visual": {
           "tipo": "dispositivos",
           "rotulos": [
@@ -4809,13 +5749,14 @@
         }
       },
       {
-        "titulo": "==Sunshine== e Moonlight",
-        "fala": "No PC você instala o Sunshine. No celular, o Moonlight.",
+        "rotulo": "O nome",
+        "titulo": "==Sunshine== + Moonlight",
+        "fala": "No PC, instala o Sunshine. No celular, o Moonlight. Os dois são grátis e de código aberto.",
         "visual": {
           "tipo": "github",
           "repo": "Sunshine",
           "desc": "Servidor de streaming de jogos pro Moonlight",
-          "estrelas": 44145,
+          "estrelas": 45165,
           "chips": [
             "GPL-3.0",
             "Grátis"
@@ -4823,43 +5764,91 @@
         }
       },
       {
+        "rotulo": "Requisito",
         "titulo": "Qualquer ==placa==",
         "fala": "Funciona com placa NVIDIA, AMD e Intel.",
         "visual": {
-          "tipo": "gpu"
+          "tipo": "chips",
+          "itens": [
+            "NVIDIA",
+            "AMD",
+            "Intel"
+          ]
         }
       },
       {
-        "titulo": "Como ==ligar==",
-        "fala": "Instala o Sunshine, cria a senha, abre o Moonlight no celular e pareia com o PIN.",
+        "rotulo": "Instalar",
+        "titulo": "Instala o ==Sunshine==",
+        "fala": "Confere aí. Baixa o Sunshine no GitHub, instala e abre a página dele no navegador.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "Instala o Sunshine",
-            "Cria a senha",
-            "Abre o Moonlight",
-            "Pareia com o PIN"
+            "Baixa no GitHub",
+            "Instala",
+            "Abre a página dele"
           ]
         }
       },
       {
-        "titulo": "PC ==rendendo mais==",
-        "fala": "E pro PC render mais no jogo, o DT Boost, programa aqui do canal, acha o desempenho perdido e mede antes e depois.",
+        "rotulo": "Senha",
+        "titulo": "Cria a ==senha==",
+        "fala": "Na primeira vez, ele pede pra você criar um usuário e uma senha.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Sunshine",
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Usuário",
+              "v": "dann"
+            },
+            {
+              "k": "campo",
+              "t": "Senha",
+              "v": "••••••••"
+            },
+            {
+              "k": "botao",
+              "t": "Login"
+            }
+          ],
+          "foco": 2
+        }
+      },
+      {
+        "rotulo": "Parear",
+        "titulo": "Pareia com o ==PIN==",
+        "fala": "Abre o Moonlight no celular. Ele acha o PC e mostra um PIN. Digita esse PIN na aba PIN do Sunshine.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Moonlight acha o PC",
+            "Mostra um PIN",
+            "Digita o PIN no Sunshine"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Cabo + Wi-Fi ==5 GHz==",
+        "fala": "Detalhe: deixa o PC no cabo e o celular no Wi-Fi de cinco gigahertz. Wi-Fi fraco vira atraso.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Ganho escondido",
-            "Perfil por jogo",
-            "Grátis"
+            "PC no cabo",
+            "Celular no 5 GHz"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta sunshine que eu te mando o link no direct.",
+        "titulo": "Quer os ==links==?",
+        "fala": "Comenta sunshine que eu te mando os links no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4887,25 +5876,24 @@
     "legenda": "Truque do Mac no Windows: aperta espaço e vê qualquer arquivo sem abrir, com o QuickLook 👇\n\nComenta \"QUICKLOOK\" que eu te mando o link no direct.\n\n1. Seleciona o arquivo e aperta espaço\n2. Foto, vídeo, PDF e texto na hora\n3. Grátis e código aberto\n\nSalva pra não esquecer e compartilha com aquele amigo que abre arquivo por arquivo pra achar o certo.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#windows11 #quicklook #dicasdewindows #produtividade #github",
     "cenas": [
       {
-        "titulo": "==Espaço== e você vê o arquivo",
+        "titulo": "Aperta ==espaço== e vê o arquivo",
         "fala": "No Mac você aperta espaço e vê o arquivo sem abrir. No Windows também dá.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Seleciona",
-            "Aperta espaço",
-            "Pronto"
+          "tipo": "teclas",
+          "teclas": [
+            "Espaço"
           ]
         }
       },
       {
+        "rotulo": "O nome",
         "titulo": "Se chama ==QuickLook==",
-        "fala": "Se chama... QuickLook, é grátis e tem mais de 25 mil estrelas no GitHub.",
+        "fala": "Se chama... QuickLook. É grátis e passou de vinte e seis mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "QuickLook",
           "desc": "O Quick Look do Mac no Windows",
-          "estrelas": 25974,
+          "estrelas": 26406,
           "chips": [
             "GPL-3.0",
             "Grátis"
@@ -4913,32 +5901,75 @@
         }
       },
       {
+        "rotulo": "O que faz",
         "titulo": "Abre ==de tudo==",
-        "fala": "Mostra foto, vídeo, PDF e texto na hora, direto no Explorador.",
+        "fala": "Mostra foto, vídeo, PDF, texto e até o que tem dentro de um zip, na hora.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Foto",
-            "Vídeo",
-            "PDF",
-            "Texto"
+            "Foto e vídeo",
+            "PDF e texto",
+            "Dentro do zip"
           ]
         }
       },
       {
-        "titulo": "Direto do ==GitHub==",
-        "fala": "Baixa no GitHub do projeto, instala e pronto.",
+        "rotulo": "Baixar",
+        "titulo": "Baixa no ==GitHub==",
+        "fala": "Confere aí. Baixa no GitHub do projeto ou na Microsoft Store.",
         "visual": {
-          "tipo": "foto",
-          "url": "https://github.com/QL-Win/QuickLook"
+          "tipo": "passos",
+          "itens": [
+            "GitHub > Releases",
+            "Ou Microsoft Store",
+            "Instala"
+          ]
+        }
+      },
+      {
+        "rotulo": "Usar",
+        "titulo": "Clica e ==espaço==",
+        "fala": "No Explorador, clica uma vez no arquivo e aperta espaço. Espaço de novo fecha.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "Espaço"
+          ]
+        }
+      },
+      {
+        "rotulo": "Abrir",
+        "titulo": "==Enter== abre",
+        "fala": "Gostou? Aperta Enter e ele abre no programa padrão.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "Enter"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Roda ==leve==",
+        "fala": "Detalhe: ele fica perto do relógio e usa pouca memória. E tem plugin pra mais formatos.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Perto do relógio",
+            "Leve",
+            "Plugins"
+          ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta quicklook que eu te mando o link no direct.",
+        "fala": "Comenta quicklook que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -4959,23 +5990,28 @@
     "cenas": [
       {
         "titulo": "Um ==ChatGPT== só seu",
-        "fala": "Quer uma tela igual a do ChatGPT, mas com a IA rodando no seu PC?",
+        "fala": "Quer uma tela igual à do ChatGPT, mas com a IA rodando no seu PC, sem mandar nada pra fora?",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Tela de chat",
-            "No seu PC"
+          "tipo": "vs",
+          "esq": [
+            "NA NUVEM",
+            "SAI DO PC"
+          ],
+          "dir": [
+            "NO SEU PC",
+            "FICA COM VOCÊ"
           ]
         }
       },
       {
+        "rotulo": "O nome",
         "titulo": "Se chama ==Open WebUI==",
-        "fala": "Se chama... Open WebUI e passou de 150 mil estrelas no GitHub.",
+        "fala": "Se chama... Open WebUI, e passou de cento e sessenta mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "open-webui",
           "desc": "Interface de IA fácil de usar",
-          "estrelas": 159909,
+          "estrelas": 161586,
           "chips": [
             "Ollama",
             "Grátis"
@@ -4983,31 +6019,74 @@
         }
       },
       {
+        "rotulo": "Como",
         "titulo": "Junta com o ==Ollama==",
-        "fala": "Você liga ele no Ollama e conversa com o modelo que tá no seu computador.",
-        "visual": {
-          "tipo": "foto",
-          "url": "https://github.com/open-webui/open-webui"
-        }
-      },
-      {
-        "titulo": "O que ==dá pra fazer==",
-        "fala": "Conversa, manda arquivo e guarda o histórico, tudo no seu PC.",
+        "fala": "Ele é a tela. Quem roda a IA é o Ollama, que você instala antes.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Conversa",
-            "Arquivos",
-            "Histórico"
+            "Ollama: roda a IA",
+            "Open WebUI: a tela"
+          ]
+        }
+      },
+      {
+        "rotulo": "Instalar",
+        "titulo": "Instala com ==pip==",
+        "fala": "Confere aí. Com o Python instalado, roda pip install open-webui, e depois open-webui serve.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "> pip install open-webui",
+            "> open-webui serve"
+          ]
+        }
+      },
+      {
+        "rotulo": "Abrir",
+        "titulo": "Abre no ==navegador==",
+        "fala": "Abre o navegador em localhost, porta oito mil e oitenta. Cria a conta, que fica só no seu PC.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "http://localhost:8080"
+          ]
+        }
+      },
+      {
+        "rotulo": "Usar",
+        "titulo": "Conversa e ==manda arquivo==",
+        "fala": "Escolhe o modelo do Ollama lá em cima e conversa. Dá pra mandar arquivo, e o histórico fica guardado.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Escolhe o modelo",
+            "Manda PDF",
+            "Guarda o histórico"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Quem pesa é o ==modelo==",
+        "fala": "Detalhe: quem pesa é o modelo. Com oito gigas de memória na placa de vídeo, modelo pequeno roda bem.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Modelo pequeno",
+            "8 GB de VRAM"
           ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta chatlocal que eu te mando o link no direct.",
+        "fala": "Comenta chatlocal que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -5027,25 +6106,29 @@
     "legenda": "Transcrever áudio em texto de graça e sem internet: o Buzz usa o Whisper no seu PC 👇\n\nComenta \"TRANSCREVER\" que eu te mando o link no direct.\n\n1. Transforma áudio e vídeo em texto\n2. Traduz e gera legenda\n3. Roda offline no PC, código aberto\n\nSalva pra não esquecer e compartilha com aquele amigo que transcreve aula ou reunião na mão.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#transcrever #whisper #iagratis #legendas #github",
     "cenas": [
       {
-        "titulo": "==Áudio vira texto== sem internet",
-        "fala": "Transforma áudio e vídeo em texto, sem internet e de graça.",
+        "titulo": "Áudio vira ==texto== sem internet",
+        "fala": "Transforma áudio e vídeo em texto, de graça e sem internet.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Aula",
-            "Reunião",
-            "Vídeo"
+          "tipo": "vs",
+          "esq": [
+            "ÁUDIO",
+            "1 HORA"
+          ],
+          "dir": [
+            "TEXTO",
+            "PRONTO"
           ]
         }
       },
       {
+        "rotulo": "O nome",
         "titulo": "Se chama ==Buzz==",
         "fala": "Se chama... Buzz. Ele usa o Whisper, a IA de transcrição, dentro do seu PC.",
         "visual": {
           "tipo": "github",
           "repo": "Buzz",
           "desc": "Transcreve e traduz áudio offline",
-          "estrelas": 23204,
+          "estrelas": 23565,
           "chips": [
             "MIT",
             "Whisper"
@@ -5053,31 +6136,95 @@
         }
       },
       {
-        "titulo": "Legenda ==pronta==",
-        "fala": "Além do texto, ele traduz e gera arquivo de legenda pro seu vídeo.",
+        "rotulo": "Baixar",
+        "titulo": "Baixa no ==GitHub==",
+        "fala": "Confere aí. Baixa no GitHub do projeto e instala.",
         "visual": {
-          "tipo": "terminal",
-          "linhas": [
-            "> aula.mp3",
-            "00:00:01 Hoje a gente vai falar de...",
-            "00:00:04 ...memória RAM e SSD."
+          "tipo": "passos",
+          "itens": [
+            "GitHub > Releases",
+            "Instalador do Windows",
+            "Instala"
           ]
         }
       },
       {
-        "titulo": "Direto do ==GitHub==",
-        "fala": "Baixa no GitHub do projeto, arrasta o arquivo e espera.",
+        "rotulo": "Usar",
+        "titulo": "Arrasta e ==manda rodar==",
+        "fala": "Arrasta o arquivo, escolhe o modelo e o idioma, e manda rodar.",
         "visual": {
-          "tipo": "foto",
-          "url": "https://github.com/chidiwilliams/buzz"
+          "tipo": "janela",
+          "titulo": "Buzz",
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Arquivo",
+              "v": "aula.mp3"
+            },
+            {
+              "k": "campo",
+              "t": "Model",
+              "v": "Whisper"
+            },
+            {
+              "k": "campo",
+              "t": "Language",
+              "v": "Portuguese"
+            },
+            {
+              "k": "botao",
+              "t": "Run"
+            }
+          ],
+          "foco": 3
+        }
+      },
+      {
+        "rotulo": "Modelo",
+        "titulo": "Rápido ou ==preciso==",
+        "fala": "Modelo pequeno é rápido. O grande erra menos, mas demora mais.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Pequeno: rápido",
+            "Grande: mais preciso"
+          ]
+        }
+      },
+      {
+        "rotulo": "Exportar",
+        "titulo": "Sai ==legenda pronta==",
+        "fala": "No fim, exporta em texto ou em arquivo de legenda, pronto pro seu vídeo.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "TXT",
+            "SRT",
+            "VTT"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Traduz ==pro inglês==",
+        "fala": "Detalhe: ele traduz também, mas só pro inglês. Com placa NVIDIA, fica bem mais rápido.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Tradução: só inglês",
+            "NVIDIA: mais rápido"
+          ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta transcrever que eu te mando o link no direct.",
+        "fala": "Comenta transcrever que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -5097,25 +6244,13 @@
     "legenda": "Claude Code: a IA que trabalha dentro do seu PC e automatiza até um perfil do Instagram 👇\n\nComenta \"CLAUDE\" que eu te mando o link no direct.\n\n1. Agente de IA que roda no terminal\n2. Lê seus arquivos, edita e roda comandos\n3. Mais de 150 mil estrelas no GitHub\n\nSalva pra não esquecer e compartilha com aquele amigo que quer automatizar tarefa chata.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#claudecode #claude #inteligenciaartificial #automacao #ia",
     "cenas": [
       {
-        "titulo": "Uma ==IA== que mexe no seu PC",
+        "titulo": "Uma IA que ==mexe no seu PC==",
         "fala": "Essa IA não só conversa: ela mexe nos seus arquivos e roda comando no seu PC.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Lê arquivos",
-            "Edita",
-            "Roda comandos"
-          ]
-        }
-      },
-      {
-        "titulo": "Se chama ==Claude Code==",
-        "fala": "Se chama... Claude Code e o repositório passou de 150 mil estrelas.",
         "visual": {
           "tipo": "github",
           "repo": "claude-code",
           "desc": "Programação com IA no terminal",
-          "estrelas": 157650,
+          "estrelas": 159859,
           "chips": [
             "Anthropic",
             "Terminal"
@@ -5123,31 +6258,89 @@
         }
       },
       {
-        "titulo": "Você ==pede==, ela faz",
-        "fala": "Você pede em português e ela planeja, escreve o código e testa.",
+        "rotulo": "Como",
+        "titulo": "Você pede, ==ela faz==",
+        "fala": "Você pede em português. Ela planeja, escreve o código e testa sozinha.",
         "visual": {
-          "tipo": "terminal",
-          "linhas": [
-            "> cria um carrossel sobre PC lento",
-            "Lendo fila.json...",
-            "Gerando os slides...",
-            "Pronto: saida/003/"
+          "tipo": "passos",
+          "itens": [
+            "Você pede em português",
+            "Ela planeja",
+            "Escreve e testa"
           ]
         }
       },
       {
-        "titulo": "Esse perfil roda nela",
+        "rotulo": "Instalar",
+        "titulo": "Instala no ==PowerShell==",
+        "fala": "Confere aí. No Windows, abre o PowerShell, cola o comando de instalação e depois digita claude.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "> irm https://claude.ai/install.ps1 | iex",
+            "> claude"
+          ]
+        }
+      },
+      {
+        "rotulo": "Requisito",
+        "titulo": "Precisa de ==plano==",
+        "fala": "Precisa de um plano pago do Claude ou de uma chave da API.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Plano pago do Claude",
+            "Ou chave da API"
+          ]
+        }
+      },
+      {
+        "rotulo": "Usar",
+        "titulo": "Pede ==qualquer coisa==",
+        "fala": "Daí é pedir: organiza essa pasta, cria um site, corrige esse erro.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Organiza a pasta",
+            "Cria um site",
+            "Corrige o erro"
+          ]
+        }
+      },
+      {
+        "rotulo": "Segurança",
+        "titulo": "Pede ==permissão==",
+        "fala": "E ela pede permissão antes de mexer em arquivo ou rodar comando. Você aprova.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Pede antes",
+            "Você aprova"
+          ]
+        }
+      },
+      {
+        "rotulo": "Prova",
+        "titulo": "Esse perfil ==roda nela==",
         "fala": "Esse perfil mesmo roda nela: os posts, os vídeos e as respostas no direct.",
         "visual": {
-          "tipo": "flash"
+          "tipo": "chips",
+          "itens": [
+            "Posts",
+            "Vídeos",
+            "Direct"
+          ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta claude que eu te mando o link no direct.",
+        "fala": "Comenta claude que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -5172,11 +6365,11 @@
       ],
       "texto": "Pronto, aqui está 👇"
     },
-    "legenda": "Todos os seus jogos do PC num lugar só: Steam, Epic e GOG juntos no Playnite 👇\n\nComenta \"PLAYNITE\" que eu te mando o link no direct.\n\n1. Junta Steam, Epic, GOG e outras lojas\n2. Abre emulador também\n3. Grátis e código aberto\n\nSalva pra não esquecer e compartilha com aquele amigo que tem jogo espalhado em vários launchers.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#pcgamer #playnite #steam #epicgames #github",
+    "legenda": "Todos os seus jogos do PC num lugar só: Steam, Epic e GOG juntos no Playnite 👇\n\nComenta \"PLAYNITE\" que eu te mando o link no direct.\n\n1. Junta Steam, Epic, GOG e outras lojas\n2. Abre emulador também\n3. Grátis e código aberto\n\nSalva pra não esquecer e compartilha com aquele amigo que tem jogo espalhado em vários launchers.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#pcgamer #playnite #steam #epicgames #github",
     "cenas": [
       {
-        "titulo": "Jogo espalhado em ==vários launchers==?",
-        "fala": "Tem jogo na Steam, na Epic, na GOG e não lembra onde?",
+        "titulo": "Jogo ==espalhado== em vários launchers?",
+        "fala": "Tem jogo na Steam, na Epic, na GOG e nunca lembra onde tá?",
         "visual": {
           "tipo": "chips",
           "itens": [
@@ -5188,13 +6381,14 @@
         }
       },
       {
+        "rotulo": "O nome",
         "titulo": "Se chama ==Playnite==",
-        "fala": "O Playnite junta tudo numa biblioteca só. Grátis e código aberto.",
+        "fala": "O Playnite junta tudo numa biblioteca só. Grátis e de código aberto.",
         "visual": {
           "tipo": "github",
           "repo": "Playnite",
           "desc": "Biblioteca de jogos de várias lojas",
-          "estrelas": 14645,
+          "estrelas": 14793,
           "chips": [
             "MIT",
             "Grátis"
@@ -5202,31 +6396,90 @@
         }
       },
       {
-        "titulo": "Até ==emulador==",
-        "fala": "Ele também abre jogo de emulador, na mesma biblioteca.",
+        "rotulo": "Baixar",
+        "titulo": "Baixa e ==instala==",
+        "fala": "Confere aí. Baixa no site ou no GitHub e instala.",
         "visual": {
-          "tipo": "foto",
-          "url": "https://github.com/JosefNemec/Playnite"
+          "tipo": "passos",
+          "itens": [
+            "playnite.link ou GitHub",
+            "Instala",
+            "Abre"
+          ]
         }
       },
       {
-        "titulo": "E o PC ==rendendo mais==",
-        "fala": "E pra cada jogo render mais, o DT Boost, programa aqui do canal, cria perfil por jogo e mede antes e depois.",
+        "rotulo": "Importar",
+        "titulo": "Marca suas ==lojas==",
+        "fala": "Na primeira vez, ele pergunta quais lojas você usa. Marca todas e ele importa os jogos sozinho.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Playnite",
+          "itens": [
+            {
+              "k": "check",
+              "t": "Steam",
+              "on": true
+            },
+            {
+              "k": "check",
+              "t": "Epic Games",
+              "vira": true
+            },
+            {
+              "k": "check",
+              "t": "GOG",
+              "vira": true
+            }
+          ],
+          "foco": 1
+        }
+      },
+      {
+        "rotulo": "Extra",
+        "titulo": "Até ==emulador==",
+        "fala": "Ele também abre jogo de emulador, na mesma biblioteca.",
         "visual": {
           "tipo": "chips",
           "itens": [
-            "Perfil por jogo",
-            "Antes e depois",
-            "Grátis"
+            "Emuladores",
+            "Mesma biblioteca"
+          ]
+        }
+      },
+      {
+        "rotulo": "TV",
+        "titulo": "Modo ==TV==",
+        "fala": "E tem modo tela cheia pra usar na TV com controle.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Tela cheia",
+            "Controle"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Não ==substitui== as lojas",
+        "fala": "Detalhe: as lojas continuam instaladas. O Playnite só abre o jogo por elas.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Lojas instaladas",
+            "Playnite abre por elas"
           ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta playnite que eu te mando o link no direct.",
+        "fala": "Comenta playnite que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -5249,22 +6502,24 @@
         "titulo": "Arruma o PC da família ==de longe==",
         "fala": "Dá pra arrumar o PC da família de longe, de graça.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Do PC",
-            "Do celular",
-            "Grátis"
-          ]
+          "tipo": "dispositivos",
+          "rotulos": [
+            "Você",
+            "Família"
+          ],
+          "sentido": "pc>cel",
+          "espelho": true
         }
       },
       {
+        "rotulo": "O nome",
         "titulo": "Se chama ==RustDesk==",
-        "fala": "Se chama... RustDesk. É uma alternativa ao TeamViewer, de código aberto.",
+        "fala": "Se chama... RustDesk. Uma alternativa ao TeamViewer, de código aberto.",
         "visual": {
           "tipo": "github",
           "repo": "RustDesk",
           "desc": "Acesso remoto, alternativa ao TeamViewer",
-          "estrelas": 132260,
+          "estrelas": 136550,
           "chips": [
             "AGPL-3.0",
             "Grátis"
@@ -5272,31 +6527,98 @@
         }
       },
       {
-        "titulo": "Como ==conectar==",
-        "fala": "Instala nos dois, a pessoa te passa o ID e a senha, e você conecta.",
+        "rotulo": "Baixar",
+        "titulo": "Baixa ==nos dois==",
+        "fala": "Confere aí. Baixa nos dois computadores e abre. Dá até pra usar sem instalar.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "Instala nos dois",
-            "Pega o ID",
-            "Pega a senha",
-            "Conecta"
+            "Baixa nos dois PCs",
+            "Abre o RustDesk",
+            "Nem precisa instalar"
           ]
         }
       },
       {
-        "titulo": "Nunca passa o ID pra estranho",
-        "fala": "Cuidado: nunca passa o seu ID pra estranho. Golpe usa acesso remoto.",
+        "rotulo": "ID",
+        "titulo": "Pega o ==ID e a senha==",
+        "fala": "A pessoa abre e te passa o ID e a senha que aparecem na tela dela.",
         "visual": {
-          "tipo": "flash"
+          "tipo": "janela",
+          "titulo": "RustDesk",
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Seu ID",
+              "v": "123 456 789"
+            },
+            {
+              "k": "campo",
+              "t": "Senha única",
+              "v": "a7k2q9"
+            }
+          ],
+          "foco": 0
+        }
+      },
+      {
+        "rotulo": "Conectar",
+        "titulo": "==Conecta==",
+        "fala": "Você digita o ID dela, clica em Conectar e põe a senha. A tela dela aparece pra você.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "RustDesk",
+          "itens": [
+            {
+              "k": "campo",
+              "t": "ID do parceiro",
+              "v": "123 456 789"
+            },
+            {
+              "k": "botao",
+              "t": "Conectar"
+            }
+          ],
+          "foco": 1
+        }
+      },
+      {
+        "rotulo": "Cuidado",
+        "titulo": "Nunca pra ==estranho==",
+        "fala": "Cuidado: nunca passa o seu ID e senha pra estranho. Golpe de falso suporte usa justamente acesso remoto.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Nunca passa seu ID",
+            "Banco não pede isso"
+          ],
+          "selo": [
+            "GOLPE",
+            "x"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Terminou? ==Fecha==",
+        "fala": "Detalhe: terminou a ajuda, fecha o RustDesk nos dois lados.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Terminou",
+            "Fecha nos dois"
+          ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta remoto que eu te mando o link no direct.",
+        "fala": "Comenta remoto que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -5317,24 +6639,28 @@
     "cenas": [
       {
         "titulo": "Tarefa repetida? ==Automatiza==",
-        "fala": "Toda tarefa que você repete no computador dá pra automatizar.",
+        "fala": "Toda tarefa que você repete no computador dá pra automatizar, de graça.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "E-mail",
-            "Planilha",
-            "Mensagem"
+          "tipo": "vs",
+          "esq": [
+            "NA MÃO",
+            "TODO DIA"
+          ],
+          "dir": [
+            "AUTOMÁTICO",
+            "SOZINHO"
           ]
         }
       },
       {
+        "rotulo": "O nome",
         "titulo": "Se chama ==n8n==",
-        "fala": "O n8n passou de 200 mil estrelas no GitHub.",
+        "fala": "Se chama n8n, e passou de duzentas mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "n8n",
           "desc": "Automação de fluxos com IA",
-          "estrelas": 212631,
+          "estrelas": 214765,
           "chips": [
             "Fair-code",
             "Self-host"
@@ -5342,32 +6668,76 @@
         }
       },
       {
-        "titulo": "Arrasta os ==blocos==",
-        "fala": "Você liga os apps arrastando blocos e coloca uma IA no meio pra decidir.",
+        "rotulo": "Como",
+        "titulo": "Liga em ==blocos==",
+        "fala": "Você liga os apps arrastando blocos: um gatilho, uma IA no meio pra decidir, e uma ação no fim.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "Chegou e-mail",
-            "IA resume",
-            "Salva na planilha",
-            "Te avisa"
+            "Gatilho: chegou e-mail",
+            "IA lê e decide",
+            "Ação: salva na planilha"
           ]
         }
       },
       {
-        "titulo": "Roda no ==seu PC==",
-        "fala": "Dá pra rodar no seu próprio computador ou servidor.",
+        "rotulo": "Instalar",
+        "titulo": "Roda com ==npx==",
+        "fala": "Confere aí. Com o Node instalado, roda npx n8n e abre o navegador na porta cinco seis sete oito.",
         "visual": {
-          "tipo": "foto",
-          "url": "https://github.com/n8n-io/n8n"
+          "tipo": "terminal",
+          "linhas": [
+            "> npx n8n",
+            "Editor em http://localhost:5678"
+          ]
+        }
+      },
+      {
+        "rotulo": "Exemplo",
+        "titulo": "Um ==exemplo==",
+        "fala": "Exemplo: chegou e-mail com nota fiscal, ele salva na planilha e te avisa no Telegram.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "E-mail com nota fiscal",
+            "Vai pra planilha",
+            "Aviso no Telegram"
+          ]
+        }
+      },
+      {
+        "rotulo": "Atalho",
+        "titulo": "Tem ==modelo pronto==",
+        "fala": "Tem milhares de modelos prontos no site deles. Copia e adapta.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Modelos prontos",
+            "Copia e adapta"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "PC ==ligado==",
+        "fala": "Detalhe: rodando no seu PC, só funciona com ele ligado. Pra rodar direto, precisa de um servidor.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "PC ligado",
+            "Ou servidor"
+          ]
         }
       },
       {
         "titulo": "Quer o ==link==?",
-        "fala": "Comenta n8n que eu te mando o link no direct.",
+        "fala": "Comenta n8n que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
@@ -5387,24 +6757,26 @@
     "legenda": "Sair do Google Fotos sem perder nada: o Immich guarda suas fotos no seu próprio PC 👇\n\nComenta \"GALERIA\" que eu te mando o link no direct.\n\n1. Backup automático do celular pro seu PC\n2. App pra Android e iPhone\n3. Código aberto, mais de 120 mil estrelas\n\nSalva pra não esquecer e compartilha com aquele amigo que vive com o armazenamento do Google cheio.\n\nMais dicas de IA, Windows e PC no canal Dann Tech no YouTube.\n\n#googlefotos #backup #immich #android #github",
     "cenas": [
       {
-        "titulo": "==Google Fotos== cheio?",
+        "titulo": "Google Fotos ==cheio==?",
         "fala": "Armazenamento do Google cheio? Dá pra guardar as fotos no seu próprio PC.",
         "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Sem mensalidade",
-            "No seu PC"
-          ]
+          "tipo": "dispositivos",
+          "rotulos": [
+            "Celular",
+            "PC"
+          ],
+          "sentido": "cel>pc"
         }
       },
       {
+        "rotulo": "O nome",
         "titulo": "Se chama ==Immich==",
-        "fala": "Se chama... Immich e tem mais de 120 mil estrelas no GitHub.",
+        "fala": "Se chama... Immich, e passou de cento e vinte mil estrelas no GitHub.",
         "visual": {
           "tipo": "github",
           "repo": "Immich",
           "desc": "Fotos e vídeos no seu próprio servidor",
-          "estrelas": 120560,
+          "estrelas": 122763,
           "chips": [
             "AGPL-3.0",
             "Android e iPhone"
@@ -5412,32 +6784,76 @@
         }
       },
       {
-        "titulo": "Backup ==automático==",
-        "fala": "O app no celular manda as fotos sozinho pro seu PC ou servidor.",
+        "rotulo": "Como",
+        "titulo": "Backup ==sozinho==",
+        "fala": "O app no celular manda as fotos sozinho pro seu PC ou servidor, igual o backup do Google.",
         "visual": {
-          "tipo": "foto",
-          "url": "https://github.com/immich-app/immich"
+          "tipo": "chips",
+          "itens": [
+            "Tirou a foto",
+            "Foi pro PC"
+          ]
         }
       },
       {
-        "titulo": "O que ==precisa==",
-        "fala": "Precisa de um computador ligado pra guardar as fotos e um pouco de configuração.",
+        "rotulo": "Recursos",
+        "titulo": "Busca por ==rosto==",
+        "fala": "E tem busca por rosto, busca escrevendo o que tem na foto, e álbum compartilhado.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Busca por rosto",
+            "Busca por texto",
+            "Álbum compartilhado"
+          ]
+        }
+      },
+      {
+        "rotulo": "Instalar",
+        "titulo": "Sobe no ==Docker==",
+        "fala": "Confere aí. Ele roda no Docker. Com o arquivo do site, um comando sobe tudo. Abre no navegador na porta dois dois oito três.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "> docker compose up -d",
+            "http://localhost:2283"
+          ]
+        }
+      },
+      {
+        "rotulo": "Celular",
+        "titulo": "Liga no ==celular==",
+        "fala": "No celular, instala o app, coloca o endereço do seu PC e liga o backup.",
         "visual": {
           "tipo": "passos",
           "itens": [
-            "PC ou servidor",
-            "Instala o Immich",
-            "App no celular",
+            "Instala o app Immich",
+            "Endereço do PC",
             "Liga o backup"
           ]
         }
       },
       {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta galeria que eu te mando o link no direct.",
+        "rotulo": "Detalhe",
+        "titulo": "Backup num ==lugar só== não vale",
+        "fala": "Detalhe: o PC precisa ficar ligado pra receber as fotos. E faz uma cópia do HD em outro lugar: backup num lugar só não é backup.",
         "visual": {
-          "tipo": "cta",
-          "premio": "o link"
+          "tipo": "chips",
+          "itens": [
+            "PC ligado",
+            "Cópia em outro lugar"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==link==?",
+        "fala": "Comenta galeria que eu te mando o link no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
         }
       }
     ]
