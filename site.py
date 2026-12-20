@@ -143,8 +143,8 @@ if __name__ == "__main__":
     gerar()
     marca_deploy = ROOT / "site" / ".vercel" / "ultimo-deploy.txt"
     if "--deploy" in sys.argv or ("--deploy-se-mudou" in sys.argv and (not marca_deploy.is_file() or marca_deploy.read_text() != assinatura())):
-        url = subprocess.run("vercel deploy --prod --yes", cwd=ROOT / "site", shell=True, check=True,
-                             capture_output=True, text=True).stdout.strip().splitlines()[-1]
+        r = subprocess.run("vercel deploy --prod --yes", cwd=ROOT / "site", shell=True, check=True, capture_output=True, text=True)
+        url = re.findall(r"https://danntech-[a-z0-9]+-[a-z0-9]+\.vercel\.app", r.stdout + r.stderr)[-1]
         subprocess.run(f"vercel alias set {url} {DOMINIO}", cwd=ROOT / "site", shell=True, check=True)
         marca_deploy.write_text(assinatura())
         print("Site publicado em https://" + DOMINIO)
