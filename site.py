@@ -181,6 +181,8 @@ def gerar():
 <div class='passo'><h3>Sair ou apagar</h3><p>Todo e-mail tem link pra sair. Pra apagar seus dados, manda mensagem no direct do <a href='""" + IG + """'>@dann.tech</a> com o e-mail usado.</p></div>"""
     (OUT / "politica" / "index.html").write_text(pagina("Privacidade", priv, "Política de privacidade do Dann Tech."), encoding="utf-8")
     print(f"{len(lista)} páginas em {OUT}")
+    import redes
+    print(f"{redes.atualizar()} textos de TikTok/Shorts atualizados")
 
 
 def assinatura() -> str:

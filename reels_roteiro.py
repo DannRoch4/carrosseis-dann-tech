@@ -26,7 +26,7 @@ Visuais ("visual.tipo"):
   · "selo" em qualquer visual: ["TEXTO", "ok"|"x"] ou [[antes, "x"], [depois, "ok"]]. Cena aceita "rotulo" (contador 03/07 no topo).
   foto aceita "foco": [x, y, largura, altura] (0-1) pra dar zoom e destacar um trecho do print.
 Tema (rodízio pelo id se faltar): neon, rosa, creme, verde.
-Vídeo: saida/<id>/reels.mp4. --site = versão TikTok/Shorts (fim manda pro site, sem "Comenta"): saida/<id>/reels-site.mp4. A voz e o render reaproveitam o reels_motion.py.
+Vídeo: saida/<id>/reels.mp4. --site = versão TikTok/Shorts (fim manda pro site, sem "Comenta"): saida/<id>/reels-site.mp4 + cópia em ~/Videos/Reels Dann Tech com os textos do redes.py. A versão do Instagram não vai pra pasta. A voz e o render reaproveitam o reels_motion.py.
 """
 import concurrent.futures as cf
 import base64
@@ -428,13 +428,15 @@ def gerar(item: dict) -> Path:
                     "-map", "0:v", "-map", "[a]"]
         subprocess.run([rm.FFMPEG, "-v", "error", "-y", *entradas, *mapa, "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
                         "-movflags", "+faststart", "-shortest", str(destino)], check=True)
-    # cópia durável fora do repo pra subir também como Short no YouTube (vídeo + texto da legenda)
-    pasta_pc = Path.home() / "Videos" / "Reels Dann Tech"
-    pasta_pc.mkdir(parents=True, exist_ok=True)
-    nome = f"{item['id']} - {item['palavra_chave']}{item.get('_nome', '')}"
-    (pasta_pc / f"{nome}.mp4").write_bytes(destino.read_bytes())
-    (pasta_pc / f"{nome}.txt").write_text(item.get("legenda", ""), encoding="utf-8")
-    print(f"Reels pronto: {destino} ({duracao:.0f}s, tema {dados['tema']}) | cópia: {pasta_pc / (nome + '.mp4')}")
+    # só a versão TikTok/Shorts (--site) vai pra pasta de vídeos; o texto pronto pra colar sai do redes.py
+    if item.get("_sufixo"):
+        pasta_pc = Path.home() / "Videos" / "Reels Dann Tech"
+        pasta_pc.mkdir(parents=True, exist_ok=True)
+        nome = f"{item['id']} - {item['palavra_chave']}{item.get('_nome', '')}"
+        (pasta_pc / f"{nome}.mp4").write_bytes(destino.read_bytes())
+        import redes
+        redes.atualizar()
+    print(f"Reels pronto: {destino} ({duracao:.0f}s, tema {dados['tema']})")
     return destino
 
 
