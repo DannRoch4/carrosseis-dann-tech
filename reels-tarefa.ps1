@@ -14,6 +14,8 @@ if ($Rodar) {
         git pull --ff-only --quiet
         python reels.py motion 2
         "saida: $LASTEXITCODE"
+        python site.py --deploy-se-mudou
+        "site: $LASTEXITCODE"
         if (git status --porcelain reels.json) {
             git add reels.json
             git commit -m "reels: animado com voz clonada (PC)" --quiet
