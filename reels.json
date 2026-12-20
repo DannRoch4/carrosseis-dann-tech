@@ -3327,7 +3327,7 @@
   },
   {
     "id": "N057",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N057.mp4",
     "palavra_chave": "ERRO99",
@@ -3478,7 +3478,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18122977754465740",
+    "postado_em": "2026-12-20T20:02:11+00:00"
   },
   {
     "id": "N058",
