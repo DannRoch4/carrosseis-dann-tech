@@ -78,8 +78,9 @@ const d=Object.fromEntries(new FormData(f));d.consentimento=f.consentimento.chec
 try{const r=await fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});const j=await r.json();
 if(!j.ok)throw new Error(j.erro||"Erro");const en=j.entrega;let h="<h2>Pronto! Aqui está 👇</h2>"+(j.email_enviado?"<p class='sub' style='margin:6px 0 0'>Também mandei pro seu e-mail (olha o spam se não achar).</p>":"");
 if(en.texto)h+=`<div class="ent">${en.texto.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</div>`;
-if(en.pdf)h+=`<a class="bt" href="${en.pdf}">Baixar o PDF completo</a>`;
+if(en.pdf)h+=`<a class="bt" href="${en.pdf}" download>Baixar o PDF</a>`;
 for(const x of en.botoes||[])h+=`<a class="bt sec" href="${x.url}">${x.botao}</a>`;
+if(en.dtboost)h+=`<div class="passo" style="margin-top:18px;border-color:#2b6be2"><h3>Quer deixar o PC ainda melhor, além dessa dica?</h3><p>{dt}</p><a class="bt sec" href="https://dtboost.pages.dev/">Conhecer o DT Boost</a></div>`;
 h+=`<p style="margin-top:20px;font-weight:800">Tem dica nova todo dia:</p>{seguir}`;
 document.getElementById("box").innerHTML=h;}catch(err){document.getElementById("erro").textContent=err.message;b.disabled=false;b.textContent="Quero o guia";}};
 </script>"""
@@ -92,12 +93,57 @@ def itens():
     for r in reels:  # Reels de roteiro primeiro (é o que vai pro TikTok/Shorts)
         if r.get("fonte") == "roteiro" and r.get("status") in ("pendente", "postado") and r.get("cenas"):
             passos = [(c.get("rotulo", ""), c["titulo"], c["fala"]) for c in r["cenas"][1:] if (c.get("visual") or {}).get("tipo") not in ("perfil", "cta", "flash")]
-            yield r["palavra_chave"], r["cenas"][0]["titulo"], r["cenas"][0]["fala"], passos, "Passo a passo, links e o que fazer se não aparecer."
+            yield r["palavra_chave"], r["cenas"][0]["titulo"], r["cenas"][0]["fala"], passos, "PDF com o passo a passo completo e os links.", r.get("link_dm") or {}, ""
     for p in fila:
         if p.get("palavra_chave") and p.get("status") in ("pendente", "postado"):
             s = p["slides"]
             passos = [("", x.get("titulo", ""), x.get("texto", "")) for x in s[1:]]
-            yield p["palavra_chave"], s[0]["texto"].split("\n")[0], s[0]["texto"], passos, ("PDF completo com os bônus que não couberam no post." if not p.get("link_dm") else "Links e passo a passo completo.")
+            pdf_passos = passos + [("Bônus", x.get("titulo", ""), x.get("texto", "")) for x in p.get("pdf_extra") or []]
+            yield (p["palavra_chave"], s[0]["texto"].split("\n")[0], s[0]["texto"], (passos, pdf_passos),
+                   "PDF completo com os bônus que não couberam no post.", p.get("link_dm") or {}, p.get("pdf_url", ""))
+
+
+DT_TXT = ("O DT Boost é o otimizador do canal Dann Tech pra Windows 10 e 11: acha o desempenho que o PC está perdendo, "
+          "corrige só o que você marcar, mede antes e depois e desfaz tudo. Grátis.")
+PDF_CSS = """*{box-sizing:border-box;margin:0}body{font-family:Inter,'Segoe UI',Arial,sans-serif;color:#0f172a;font-size:13.5px;line-height:1.55}
+.cab{display:flex;align-items:center;gap:12px;border-bottom:3px solid #0ea5e9;padding-bottom:12px}.cab img{width:46px;height:46px;border-radius:50%}
+.cab b{font-size:16px}.cab span{color:#64748b}h1{font-size:26px;line-height:1.2;margin:20px 0 8px}mark{background:none;color:#0284c7}
+.sub{color:#475569;margin-bottom:16px}.p{border:1px solid #e2e8f0;border-left:5px solid #0ea5e9;border-radius:10px;padding:12px 14px;margin:10px 0;page-break-inside:avoid}
+.p small{font-weight:800;color:#0284c7;text-transform:uppercase;font-size:10.5px;letter-spacing:1px}.p h3{font-size:15px;margin:2px 0}
+h2{font-size:18px;margin:22px 0 8px}.box{background:#f1f5f9;border-radius:10px;padding:14px;white-space:pre-line;page-break-inside:avoid}
+a{color:#0284c7;font-weight:700}.l{margin:6px 0}.dt{margin-top:22px;border:2px solid #2b6be2;border-radius:12px;padding:14px;page-break-inside:avoid}
+.rod{margin-top:26px;border-top:1px solid #e2e8f0;padding-top:12px;color:#475569}"""
+
+
+def pdf_html(gancho, intro, passos, ln, avatar):
+    bts = [b for b in ln.get("botoes") or ([ln] if ln.get("url") else []) if b.get("url")]
+    dt = any("dtboost" in b["url"] for b in bts)
+    links = [b for b in bts if "dtboost" not in b["url"]]
+    texto = re.sub(r"^Pronto, aqui está 👇\s*", "", ln.get("texto", ""))
+    h = (f"<div class='cab'><img src='{avatar}'><div><b>Dann Tech</b> <span>@dann.tech</span><br><span>{DOMINIO}</span></div></div>"
+         f"<h1>{marca(gancho)}</h1><p class='sub'>{marca(intro)}</p>")
+    h += "".join(f"<div class='p'>{f'<small>{html.escape(r)}</small>' if r else ''}<h3>{marca(t)}</h3><p>{marca(f)}</p></div>" for r, t, f in passos)
+    if texto:
+        h += f"<div style='page-break-inside:avoid'><h2>Passo a passo completo</h2><div class='box'>{html.escape(texto)}</div></div>"
+    if links:
+        h += "<h2>Links</h2>" + "".join(f"<p class='l'>{html.escape(b.get('botao', 'Link'))}: <a href='{html.escape(b['url'])}'>{html.escape(b['url'])}</a></p>" for b in links)
+    if dt:
+        h += f"<div class='dt'><b>Quer deixar o PC ainda melhor, além dessa dica?</b><p>{DT_TXT}</p><p class='l'><a href='https://dtboost.pages.dev/'>dtboost.pages.dev</a></p></div>"
+    h += f"<div class='rod'>Tem dica nova todo dia: <a href='{YT}'>canal Dann Tech no YouTube</a> · <a href='{IG}'>@dann.tech no Instagram</a></div>"
+    return f"<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><style>{PDF_CSS}</style></head><body>{h}</body></html>"
+
+
+def gerar_pdfs(pdfs):
+    from playwright.sync_api import sync_playwright
+    import base64
+    (OUT / "pdf").mkdir(exist_ok=True)
+    av = "data:image/jpeg;base64," + base64.b64encode((ROOT / CFG["avatar"]).read_bytes()).decode()
+    with sync_playwright() as p:
+        nav = p.chromium.launch(); pg = nav.new_page()
+        for s, gancho, intro, passos, ln in pdfs:
+            pg.set_content(pdf_html(gancho, intro, passos, ln, av))
+            pg.pdf(path=str(OUT / "pdf" / f"{s}.pdf"), format="A4", print_background=True, margin={"top": "16mm", "bottom": "16mm", "left": "14mm", "right": "14mm"})
+        nav.close()
 
 
 def gerar():
@@ -106,7 +152,9 @@ def gerar():
     OUT.mkdir(parents=True)
     shutil.copy(ROOT / CFG["avatar"], OUT / "avatar.jpg")
     lista, feitos = [], set()
-    for kw, gancho, intro, passos, oferta in itens():
+    pdfs = []
+    for kw, gancho, intro, passos, oferta, ln, pdf_url in itens():
+        passos, pdf_passos = passos if isinstance(passos, tuple) else (passos, passos)
         s = slug(kw)
         if s in feitos:
             continue
@@ -114,12 +162,15 @@ def gerar():
         titulo = re.sub(r"==|\*\*", "", gancho)
         corpo = f"<h1>{marca(gancho)}</h1><p class='sub'>{marca(intro)}</p>" + "".join(
             f"<div class='passo'>{f'<small>{html.escape(r)}</small>' if r else ''}<h3>{marca(t)}</h3><p>{marca(f)}</p></div>" for r, t, f in passos)
-        corpo += FORM.replace("{oferta}", html.escape(oferta)).replace("{kw}", kw).replace("{seguir}", SEGUIR.replace("`", ""))
+        corpo += FORM.replace("{oferta}", html.escape(oferta)).replace("{kw}", kw).replace("{seguir}", SEGUIR.replace("`", "")).replace("{dt}", DT_TXT)
         (OUT / s).mkdir()
         (OUT / s / "index.html").write_text(pagina(titulo, corpo, re.sub(r"==|\*\*", "", intro)[:160]), encoding="utf-8")
         lista.append((s, titulo))
+        if not pdf_url:
+            pdfs.append((s, gancho, intro, pdf_passos, ln))
     corpo = "<h1>Dicas de <mark>Windows, PC e IA</mark></h1><p class='sub'>Escolhe o assunto do vídeo que você viu:</p><div class='lista'>" + "".join(
         f"<a href='/{s}/'><b>/{s}</b><br>{html.escape(t)}</a>" for s, t in lista) + "</div>" + SEGUIR
+    gerar_pdfs(pdfs)
     (OUT / "index.html").write_text(pagina("Dann Tech", corpo, "Dicas de Windows, PC e IA do Dann Tech."), encoding="utf-8")
     (OUT / "politica").mkdir(exist_ok=True)
     priv = """<h1>Privacidade</h1><p class='sub'>Como o Dann Tech usa os seus dados (LGPD).</p>

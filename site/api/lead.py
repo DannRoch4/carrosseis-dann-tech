@@ -19,6 +19,9 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler
 
+SITE = "https://danntechbr.vercel.app"
+DT_TXT = ("O DT Boost é o otimizador do canal Dann Tech pra Windows 10 e 11: acha o desempenho que o PC está perdendo, "
+          "corrige só o que você marcar, mede antes e depois e desfaz tudo. Grátis.")
 RAW = os.environ.get("REPO_RAW_URL", "https://raw.githubusercontent.com/DannRoch4/carrosseis-dann-tech/main")
 CONSENTIMENTO = "Aceito receber conteúdos e novidades do Dann Tech por e-mail (e WhatsApp, se informei). Posso sair quando quiser."
 EMAIL = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[a-z]{2,}$", re.I)
@@ -42,7 +45,10 @@ def entrega(palavra: str) -> dict | None:
                 ln = x.get("link_dm") or {}
                 botoes = ln.get("botoes") or ([{"url": ln["url"], "botao": ln.get("botao", "Abrir")}] if ln.get("url") else [])
                 texto = re.sub(r"^Pronto, aqui está 👇\s*", "", ln.get("texto", ""))
-                return {"texto": texto, "botoes": botoes, "pdf": x.get("pdf_url", "")}
+                slug = kw.lower()
+                return {"texto": texto, "botoes": [b for b in botoes if "dtboost" not in b["url"]],
+                        "dtboost": any("dtboost" in b["url"] for b in botoes), "slug": slug,
+                        "pdf": x.get("pdf_url") or f"{SITE}/pdf/{slug}.pdf"}
     return None
 
 
@@ -99,14 +105,24 @@ def enviar_email(email: str, titulo: str, ent: dict) -> bool:
     if ent.get("texto"):
         corpo += f'<div style="white-space:pre-line;background:#f3f5f8;border-radius:10px;padding:16px;line-height:1.5">{h.escape(ent["texto"])}</div>'
     if ent.get("pdf"):
-        corpo += bt(ent["pdf"], "Baixar o PDF completo")
+        corpo += '<p style="margin:16px 0 4px"><b>O PDF com o guia completo vai anexado neste e-mail.</b></p>' + bt(ent["pdf"], "Baixar o PDF")
     for b in ent.get("botoes") or []:
         corpo += bt(b["url"], b.get("botao", "Abrir"), "#334155")
+    if ent.get("dtboost"):
+        corpo += (f'<div style="margin-top:22px;border:2px solid #2b6be2;border-radius:12px;padding:16px"><b>Quer deixar o PC ainda melhor, além dessa dica?</b>'
+                  f'<p>{h.escape(DT_TXT)}</p>{bt("https://dtboost.pages.dev/", "Conhecer o DT Boost", "#2b6be2")}</div>')
     corpo += ('<p style="margin-top:26px"><b>Tem dica nova todo dia:</b></p>' + bt(YT, "Inscrever no YouTube", "#ff0033")
               + bt(IG, "Seguir no Instagram", "#d62976") + '<p style="color:#888;font-size:12px">Você recebeu porque pediu este material no site do Dann Tech.</p></div>')
+    msg = {"sender": {"name": "Dann Tech", "email": de}, "to": [{"email": email}], "subject": f"Seu guia: {titulo}", "htmlContent": corpo}
+    if ent.get("pdf"):  # anexa o PDF: chega mesmo se o link do botão não abrir
+        try:
+            import base64
+            with urllib.request.urlopen(urllib.request.Request(ent["pdf"], headers={"user-agent": "danntech"}), timeout=15) as pr:
+                msg["attachment"] = [{"name": f"guia-{ent.get('slug') or 'dann-tech'}.pdf", "content": base64.b64encode(pr.read(8_000_000)).decode()}]
+        except Exception as e:  # noqa: BLE001
+            print("PDF não anexado", e)
     r = urllib.request.Request("https://api.brevo.com/v3/smtp/email", method="POST", headers={"api-key": chave, "content-type": "application/json", "accept": "application/json"},
-                               data=json.dumps({"sender": {"name": "Dann Tech", "email": de}, "to": [{"email": email}],
-                                                "subject": f"Seu guia: {titulo}", "htmlContent": corpo}).encode())
+                               data=json.dumps(msg).encode())
     try:
         urllib.request.urlopen(r, timeout=15).read()
         return True
