@@ -2587,6 +2587,957 @@
     "postado_em": "2026-12-19T20:00:34+00:00"
   },
   {
+    "id": "N053",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N053.mp4",
+    "palavra_chave": "X16",
+    "tema": "neon",
+    "cta": "pergunta",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://www.techpowerup.com/download/techpowerup-gpu-z/",
+          "botao": "Baixar GPU-Z"
+        },
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nNo GPU-Z, olha o Bus Interface. Clica no ? do lado pra placa sair da economia e ver o valor real."
+    },
+    "legenda": "Placa de vídeo rodando pela metade: confere se ela tá em x16 com o GPU-Z 👇\n\nO que apareceu no seu? Me diz nos comentários.\n\n1. Baixa o GPU-Z (grátis)\n2. Olha o Bus Interface\n3. Clica no ? pra placa acordar\n4. Deu x4 ou x8? Slot errado ou pista dividida com SSD M.2\n5. RTX 4060 e 4060 Ti são x8 de fábrica\n\nSalva pra conferir depois e compartilha com aquele amigo que montou o PC sozinho.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#placadevideo #pcgamer #nvidia #fps #montagemdepc",
+    "cenas": [
+      {
+        "titulo": "Sua placa de vídeo tá ==pela metade==?",
+        "fala": "Sua placa de vídeo pode estar rodando pela metade, e o jogo não avisa nada.",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "SLOT ERRADO",
+            "x4"
+          ],
+          "dir": [
+            "SLOT CERTO",
+            "x16"
+          ]
+        }
+      },
+      {
+        "rotulo": "O porquê",
+        "titulo": "A placa usa ==pistas==",
+        "fala": "A placa conversa com o processador por pistas do PCI Express. No slot certo, são dezesseis. No errado, podem ser quatro.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Slot certo: 16 pistas",
+            "Slot errado: 4 pistas",
+            "Menos pista, menos banda"
+          ]
+        }
+      },
+      {
+        "rotulo": "Baixar",
+        "titulo": "Baixa o ==GPU-Z==",
+        "fala": "Confere aí. Baixa o GPU-Z, é grátis, do site da TechPowerUp.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "GPU-Z",
+            "Grátis",
+            "techpowerup.com"
+          ]
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Olha o ==Bus Interface==",
+        "fala": "Abre e olha a linha Bus Interface. Antes do arroba é o que a placa aceita. Depois do arroba, o que ela tá usando agora.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "TechPowerUp GPU-Z",
+          "abas": [
+            "Graphics Card",
+            "Sensors",
+            "Advanced"
+          ],
+          "aba": "Graphics Card",
+          "foco": 3,
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Name",
+              "v": "NVIDIA GeForce RTX"
+            },
+            {
+              "k": "campo",
+              "t": "GPU",
+              "v": "AD104"
+            },
+            {
+              "k": "campo",
+              "t": "Memory Type",
+              "v": "GDDR6X"
+            },
+            {
+              "k": "campo",
+              "t": "Bus Interface",
+              "v": "PCIe x16 4.0 @ x16 1.1"
+            },
+            {
+              "k": "campo",
+              "t": "Driver Version",
+              "v": "32.0.15"
+            }
+          ]
+        }
+      },
+      {
+        "rotulo": "Teste",
+        "titulo": "Deu ==1.1==? Calma",
+        "fala": "Mostrou um ponto um? É economia de energia. Clica no ponto de interrogação do lado e começa o teste: a placa acorda.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "TechPowerUp GPU-Z",
+          "abas": [
+            "Graphics Card",
+            "Sensors",
+            "Advanced"
+          ],
+          "aba": "Graphics Card",
+          "foco": 1,
+          "itens": [
+            {
+              "k": "texto",
+              "t": "Clica no ? ao lado do Bus Interface"
+            },
+            {
+              "k": "campo",
+              "t": "Bus Interface",
+              "v": "PCIe x16 4.0 @ x16 1.1",
+              "vira": true,
+              "v2": "PCIe x16 4.0 @ x16 4.0"
+            },
+            {
+              "k": "botao",
+              "t": "Start Render Test"
+            }
+          ]
+        }
+      },
+      {
+        "rotulo": "Problema",
+        "titulo": "Deu ==x4 ou x8==?",
+        "fala": "Se depois do arroba aparecer x4 ou x8, a placa tá no slot errado, ou dividindo pista com um SSD M ponto dois.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "TechPowerUp GPU-Z",
+          "abas": [
+            "Graphics Card",
+            "Sensors",
+            "Advanced"
+          ],
+          "aba": "Graphics Card",
+          "foco": 0,
+          "itens": [
+            {
+              "k": "campo",
+              "t": "Bus Interface",
+              "v": "PCIe x16 4.0 @ x4 4.0"
+            }
+          ],
+          "selo": [
+            "PELA METADE",
+            "x"
+          ]
+        }
+      },
+      {
+        "rotulo": "Resolver",
+        "titulo": "Passa pro ==slot de cima==",
+        "fala": "Desliga o PC, tira da tomada e passa a placa pro slot de cima, o mais perto do processador. E olha no manual da placa-mãe qual M ponto dois divide pista.",
+        "visual": {
+          "tipo": "passos",
+          "itens": [
+            "Desliga e tira da tomada",
+            "Slot de cima, perto da CPU",
+            "Manual: qual M.2 divide pista"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Algumas são ==x8 de fábrica==",
+        "fala": "Detalhe importante: a RTX quarenta sessenta e a quarenta sessenta Ti já são x8 de fábrica. Nelas, x8 é normal.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "RTX 4060",
+            "RTX 4060 Ti",
+            "x8 é normal"
+          ]
+        }
+      },
+      {
+        "titulo": "Deu ==quanto== no seu?",
+        "fala": "Me diz nos comentários o que apareceu no seu. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "N054",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N054.mp4",
+    "palavra_chave": "PENTES",
+    "tema": "verde",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://www.cpuid.com/softwares/cpu-z.html",
+          "botao": "Baixar CPU-Z"
+        },
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nCPU-Z > aba Memory > Channel #. Single = 1 canal. Com 4 slots, o comum é pentes no A2 e B2 (confere no manual da placa-mãe)."
+    },
+    "legenda": "Dual channel: 2 pentes de RAM e o PC lento? Pode ser o slot errado 👇\n\nComenta \"PENTES\" que eu te mando o link do CPU-Z no direct.\n\n1. Pente colado no outro costuma ficar no mesmo canal (single channel)\n2. CPU-Z > Memory > Channel #\n3. Pula um slot: geralmente A2 e B2\n4. Vídeo integrado ganha muito com dual channel\n\nSalva pra não esquecer e compartilha com aquele amigo que fez upgrade de memória RAM.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#memoriaram #dualchannel #pclento #pcgamer #upgradepc",
+    "cenas": [
+      {
+        "titulo": "2 pentes de RAM e o PC ==lento==?",
+        "fala": "Tem dois pentes de memória e o PC continua lento? Pode ser o lugar onde eles estão.",
+        "visual": {
+          "tipo": "slots",
+          "usados": [
+            0,
+            1
+          ],
+          "certo": false
+        }
+      },
+      {
+        "rotulo": "O porquê",
+        "titulo": "==Dual channel== = 2 estradas",
+        "fala": "Com os pentes no lugar certo, a memória roda em dual channel: duas estradas até o processador, em vez de uma.",
+        "visual": {
+          "tipo": "ram",
+          "pentes": 2,
+          "rotulo": "DDR4"
+        }
+      },
+      {
+        "rotulo": "O erro",
+        "titulo": "Colado no outro ==não vale==",
+        "fala": "Mas na maioria das placas-mãe de quatro slots, um pente colado no outro fica no mesmo canal. Aí roda em single channel.",
+        "visual": {
+          "tipo": "slots",
+          "usados": [
+            0,
+            1
+          ],
+          "certo": false
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Abre o ==CPU-Z==",
+        "fala": "Confere aí. Baixa o CPU-Z, que é grátis, e abre a aba Memory.",
+        "visual": {
+          "tipo": "cpuz",
+          "campos": [
+            [
+              "Type",
+              "DDR4"
+            ],
+            [
+              "Size",
+              "16 GBytes"
+            ],
+            [
+              "Channel #",
+              "Single"
+            ],
+            [
+              "DRAM Frequency",
+              "1600 MHz"
+            ]
+          ],
+          "destaque": 2
+        }
+      },
+      {
+        "rotulo": "Ler",
+        "titulo": "Olha o ==Channel #==",
+        "fala": "Na linha Channel, se aparecer Single, tá num canal só. O certo é aparecer Dual.",
+        "visual": {
+          "tipo": "cpuz",
+          "campos": [
+            [
+              "Type",
+              "DDR4"
+            ],
+            [
+              "Size",
+              "16 GBytes"
+            ],
+            [
+              "Channel #",
+              "Single"
+            ],
+            [
+              "DRAM Frequency",
+              "1600 MHz"
+            ]
+          ],
+          "destaque": 2,
+          "para": "Dual",
+          "selo": [
+            [
+              "SINGLE",
+              "x"
+            ],
+            [
+              "DUAL",
+              "ok"
+            ]
+          ]
+        }
+      },
+      {
+        "rotulo": "Resolver",
+        "titulo": "Pula ==um slot==",
+        "fala": "Desliga o PC, tira da tomada e põe os pentes pulando um slot. Geralmente é A2 e B2. O manual da placa-mãe confirma.",
+        "visual": {
+          "tipo": "slots",
+          "usados": [
+            1,
+            3
+          ],
+          "certo": true
+        }
+      },
+      {
+        "rotulo": "Resultado",
+        "titulo": "Até o ==dobro de banda==",
+        "fala": "Em dual channel, a banda da memória pode chegar ao dobro. Em PC com vídeo integrado, a diferença no jogo é grande.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Single: 1 canal",
+            "Dual: até 2x a banda",
+            "Vídeo integrado agradece"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Só 2 slots? ==Tá certo==",
+        "fala": "Detalhe: placa com só dois slots, como a maioria dos notebooks, já roda em dual com dois pentes.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "2 slots",
+            "2 pentes",
+            "Dual"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==CPU-Z==?",
+        "fala": "Comenta pentes que eu te mando o link do CPU-Z no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "N055",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N055.mp4",
+    "palavra_chave": "RAMLENTA",
+    "tema": "rosa",
+    "cta": "salvar",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nCtrl + Shift + Esc > Desempenho > Memória > Velocidade. Abaixo da caixa? BIOS (Del ou F2) > XMP / EXPO / DOCP > Perfil 1 > F10."
+    },
+    "legenda": "Memória RAM mais lenta que a da caixa? Liga o XMP na BIOS 👇\n\nSalva pra fazer com calma.\n\n1. Gerenciador de Tarefas > Desempenho > Memória > Velocidade\n2. BIOS: Del ou F2 ao ligar\n3. XMP (na AMD: EXPO ou DOCP) > Perfil 1\n4. F10 pra salvar\n5. Travou? Muitas placas voltam sozinhas pro padrão\n\nCompartilha com aquele amigo que comprou RAM de 3200 e nunca entrou na BIOS.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#memoriaram #xmp #pcgamer #bios #pclento",
+    "cenas": [
+      {
+        "titulo": "Sua RAM de 3200 tá em ==2133==?",
+        "fala": "Comprou memória de três mil e duzentos e ela tá rodando a dois mil cento e trinta e três? Acontece muito em PC montado.",
+        "visual": {
+          "tipo": "ram",
+          "pentes": 0,
+          "rotulo": "DDR4 3200",
+          "de": 2133,
+          "para": 2133
+        }
+      },
+      {
+        "rotulo": "O porquê",
+        "titulo": "Vem no ==modo seguro==",
+        "fala": "A placa-mãe liga a memória na velocidade padrão, mais baixa. A velocidade da caixa fica num perfil desligado: o XMP.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Padrão: 2133",
+            "Caixa: 3200",
+            "XMP desligado"
+          ]
+        }
+      },
+      {
+        "rotulo": "Conferir",
+        "titulo": "Olha a ==Velocidade==",
+        "fala": "Confere aí. Control, Shift, Esc, aba Desempenho, Memória. Olha a Velocidade.",
+        "visual": {
+          "tipo": "gerenciador",
+          "aba": "Memória",
+          "total": "16 GB",
+          "campos": [
+            [
+              "Velocidade",
+              "2133 MT/s"
+            ],
+            [
+              "Slots usados",
+              "2 de 4"
+            ],
+            [
+              "Em uso",
+              "7,1 GB"
+            ],
+            [
+              "Disponível",
+              "8,7 GB"
+            ]
+          ],
+          "destaque": 0,
+          "selo": [
+            "ABAIXO DA CAIXA",
+            "x"
+          ]
+        }
+      },
+      {
+        "rotulo": "BIOS",
+        "titulo": "Entra na ==BIOS==",
+        "fala": "Reinicia e aperta Delete ou F2 assim que ligar. Cada placa usa uma, a mais comum é Delete.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "Del",
+            "F2"
+          ],
+          "sep": "ou"
+        }
+      },
+      {
+        "rotulo": "Ligar",
+        "titulo": "Liga o ==XMP==",
+        "fala": "Procura XMP. Na AMD pode se chamar EXPO ou DOCP. Muda de desativado pra Perfil 1.",
+        "visual": {
+          "tipo": "bios",
+          "aba": "Overclock",
+          "destaque": 0,
+          "linhas": [
+            [
+              "XMP / EXPO",
+              "Desativado",
+              "Perfil 1"
+            ],
+            [
+              "DRAM Frequency",
+              "Auto",
+              "3200"
+            ],
+            [
+              "DRAM Voltage",
+              "Auto",
+              "1.35 V"
+            ]
+          ],
+          "selo": [
+            [
+              "DESATIVADO",
+              "x"
+            ],
+            [
+              "PERFIL 1",
+              "ok"
+            ]
+          ]
+        }
+      },
+      {
+        "rotulo": "Salvar",
+        "titulo": "==F10== e salva",
+        "fala": "Aperta F10 pra salvar e sair. O PC reinicia sozinho.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "F10"
+          ]
+        }
+      },
+      {
+        "rotulo": "Resultado",
+        "titulo": "Agora ==bate com a caixa==",
+        "fala": "Volta no Gerenciador de Tarefas. A velocidade tem que bater com a da caixa.",
+        "visual": {
+          "tipo": "gerenciador",
+          "aba": "Memória",
+          "total": "16 GB",
+          "campos": [
+            [
+              "Velocidade",
+              "3200 MT/s"
+            ],
+            [
+              "Slots usados",
+              "2 de 4"
+            ],
+            [
+              "Em uso",
+              "7,1 GB"
+            ],
+            [
+              "Disponível",
+              "8,7 GB"
+            ]
+          ],
+          "destaque": 0,
+          "selo": [
+            "IGUAL À CAIXA",
+            "ok"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Travou? ==Tem volta==",
+        "fala": "Se o PC não ligar, muitas placas voltam sozinhas pro padrão depois de algumas tentativas. Aí é só desligar o XMP de novo.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Não ligou?",
+            "Volta pro padrão",
+            "Desliga o XMP"
+          ]
+        }
+      },
+      {
+        "titulo": "Salva pra ==fazer com calma==",
+        "fala": "Salva esse vídeo pra fazer com calma. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "N056",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N056.mp4",
+    "palavra_chave": "PLANO",
+    "tema": "creme",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nWin + R > powercfg.cpl > Mostrar planos adicionais > Alto desempenho.\n\nNão aparece? Cola no terminal:\npowercfg -duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+    },
+    "legenda": "PC lento no Windows 11 e 10: confere se ele tá no plano de energia certo 👇\n\nComenta \"PLANO\" que eu te mando o comando no direct.\n\n1. Win + R, digita powercfg.cpl\n2. Mostrar planos adicionais > Alto desempenho\n3. Não aparece? Um comando traz de volta\n4. Notebook: na tomada\n\nSalva pra não esquecer e compartilha com aquele amigo que reclama que o PC engasga.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#pclento #windows11 #windows10 #pcgamer #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "Seu PC tá ==economizando== no jogo?",
+        "fala": "Seu PC pode estar economizando energia no meio do jogo, e você nem sabe.",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "EQUILIBRADO",
+            "SEGURANDO"
+          ],
+          "dir": [
+            "ALTO DESEMPENHO",
+            "LIVRE"
+          ]
+        }
+      },
+      {
+        "rotulo": "O porquê",
+        "titulo": "Vem no ==Equilibrado==",
+        "fala": "O Windows vem no plano Equilibrado. Ele baixa o clock do processador pra economizar, e às vezes demora pra subir de volta.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Clock baixa",
+            "Demora pra subir",
+            "Engasgo"
+          ]
+        }
+      },
+      {
+        "rotulo": "Abrir",
+        "titulo": "Aperta ==Windows + R==",
+        "fala": "Confere aí. Aperta Windows mais R.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "⊞",
+            "R"
+          ]
+        }
+      },
+      {
+        "rotulo": "Digitar",
+        "titulo": "Digita ==powercfg.cpl==",
+        "fala": "Digita powercfg, ponto, cpl, e dá Enter.",
+        "visual": {
+          "tipo": "executar",
+          "texto": "powercfg.cpl"
+        }
+      },
+      {
+        "rotulo": "Marcar",
+        "titulo": "Marca ==Alto desempenho==",
+        "fala": "Tá no Equilibrado? Abre Mostrar planos adicionais e marca Alto desempenho.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Opções de Energia",
+          "foco": 4,
+          "itens": [
+            {
+              "k": "grupo",
+              "t": "Planos preferenciais"
+            },
+            {
+              "k": "radio",
+              "t": "Equilibrado (recomendado)",
+              "on": true,
+              "vira": true
+            },
+            {
+              "k": "radio",
+              "t": "Economia de energia"
+            },
+            {
+              "k": "grupo",
+              "t": "Mostrar planos adicionais"
+            },
+            {
+              "k": "radio",
+              "t": "Alto desempenho",
+              "vira": true
+            }
+          ],
+          "selo": [
+            [
+              "EQUILIBRADO",
+              "x"
+            ],
+            [
+              "ALTO DESEMPENHO",
+              "ok"
+            ]
+          ]
+        }
+      },
+      {
+        "rotulo": "Não aparece?",
+        "titulo": "Um comando ==traz de volta==",
+        "fala": "Não aparece Alto desempenho? Abre o terminal e cola esse comando. Ele traz o plano de volta. Eu te mando ele no direct.",
+        "visual": {
+          "tipo": "terminal",
+          "linhas": [
+            "> powercfg -duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+            "(Alto desempenho)"
+          ]
+        }
+      },
+      {
+        "rotulo": "Notebook",
+        "titulo": "Notebook? ==Na tomada==",
+        "fala": "No notebook, deixa na tomada. Na bateria, ele segura o desempenho de qualquer jeito.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Na tomada",
+            "Alto desempenho",
+            "Bateria segura"
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Esquenta ==um pouco mais==",
+        "fala": "Detalhe: gasta um pouco mais de energia e esquenta um pouco mais. Pra voltar, é só marcar Equilibrado.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Mais energia",
+            "Mais calor",
+            "Volta fácil"
+          ]
+        }
+      },
+      {
+        "titulo": "Quer o ==comando==?",
+        "fala": "Comenta plano que eu te mando o comando no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "N049",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "roteiro-N049.mp4",
+    "tema": "rosa",
+    "palavra_chave": "EFEITOS",
+    "link_dm": {
+      "botoes": [
+        {
+          "url": "https://dtboost.pages.dev/",
+          "botao": "Baixar DT Boost"
+        }
+      ],
+      "texto": "Pronto, aqui está 👇\n\nWin + R > sysdm.cpl > Avançado > Desempenho: Configurações > Ajustar para obter um melhor desempenho. Depois marca só Suavizar bordas das fontes de tela > Aplicar > OK.\n\nPra voltar: Deixar o Windows escolher."
+    },
+    "legenda": "PC fraco mais rápido: desliga as animações do Windows 11 e 10 em 1 minuto 👇\n\nComenta \"EFEITOS\" que eu te mando o passo a passo no direct.\n\n1. Win + R, digita sysdm.cpl\n2. Avançado > Desempenho > Configurações\n3. Ajustar para obter um melhor desempenho\n4. Marca de volta Suavizar bordas das fontes de tela\n5. Pra desfazer: Deixar o Windows escolher\n\nSalva pra não esquecer e compartilha com aquele amigo que tem PC ou notebook fraco.\n\nDT Boost, o otimizador do canal pra Windows 10 e 11: acha o desempenho que o PC está perdendo, mede antes e depois e desfaz tudo. Grátis: https://dtboost.pages.dev/\n\n#pcfraco #pclento #windows11 #windows10 #dicasdepc",
+    "cenas": [
+      {
+        "titulo": "PC fraco ==travando== até na pasta?",
+        "fala": "Seu PC trava até pra abrir uma pasta? O Windows gasta força com animação que você nem repara.",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "COM EFEITOS",
+            "TRAVANDO"
+          ],
+          "dir": [
+            "SEM EFEITOS",
+            "NA HORA"
+          ]
+        }
+      },
+      {
+        "rotulo": "O que pesa",
+        "titulo": "Animação ==pesa== no PC fraco",
+        "fala": "Sombra, transparência, janela que abre animada. Em PC fraco, cada uma come memória e vídeo.",
+        "visual": {
+          "tipo": "chips",
+          "itens": [
+            "Sombras",
+            "Animação de janela",
+            "Miniaturas"
+          ]
+        }
+      },
+      {
+        "rotulo": "Abrir",
+        "titulo": "Aperta ==Windows + R==",
+        "fala": "Confere aí. Aperta Windows mais R.",
+        "visual": {
+          "tipo": "teclas",
+          "teclas": [
+            "⊞",
+            "R"
+          ]
+        }
+      },
+      {
+        "rotulo": "Digitar",
+        "titulo": "Digita ==sysdm.cpl==",
+        "fala": "Digita sysdm, ponto, cpl, e dá Enter.",
+        "visual": {
+          "tipo": "executar",
+          "texto": "sysdm.cpl"
+        }
+      },
+      {
+        "rotulo": "Avançado",
+        "titulo": "Aba ==Avançado==",
+        "fala": "Na aba Avançado, em Desempenho, clica em Configurações.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Propriedades do Sistema",
+          "abas": [
+            "Nome do Computador",
+            "Hardware",
+            "Avançado",
+            "Remoto"
+          ],
+          "aba": "Avançado",
+          "foco": 2,
+          "itens": [
+            {
+              "k": "grupo",
+              "t": "Desempenho"
+            },
+            {
+              "k": "texto",
+              "t": "Efeitos visuais, agendamento do processador, uso de memória e memória virtual"
+            },
+            {
+              "k": "botao",
+              "t": "Configurações..."
+            }
+          ]
+        }
+      },
+      {
+        "rotulo": "Marcar",
+        "titulo": "Marca ==melhor desempenho==",
+        "fala": "Tá em Deixar o Windows escolher? Marca Ajustar para obter um melhor desempenho.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Opções de Desempenho",
+          "abas": [
+            "Efeitos Visuais",
+            "Avançado"
+          ],
+          "aba": "Efeitos Visuais",
+          "foco": 2,
+          "itens": [
+            {
+              "k": "radio",
+              "t": "Deixar o Windows escolher",
+              "on": true,
+              "vira": true
+            },
+            {
+              "k": "radio",
+              "t": "Ajustar para obter uma melhor aparência"
+            },
+            {
+              "k": "radio",
+              "t": "Ajustar para obter um melhor desempenho",
+              "vira": true
+            },
+            {
+              "k": "radio",
+              "t": "Personalizar:"
+            }
+          ],
+          "selo": [
+            [
+              "WINDOWS ESCOLHE",
+              "x"
+            ],
+            [
+              "MELHOR DESEMPENHO",
+              "ok"
+            ]
+          ]
+        }
+      },
+      {
+        "rotulo": "Detalhe",
+        "titulo": "Letra ficou ==feia==?",
+        "fala": "Se a letra ficar serrilhada, marca de volta só Suavizar bordas das fontes de tela. Depois, Aplicar e OK.",
+        "visual": {
+          "tipo": "janela",
+          "titulo": "Opções de Desempenho",
+          "abas": [
+            "Efeitos Visuais",
+            "Avançado"
+          ],
+          "aba": "Efeitos Visuais",
+          "foco": 3,
+          "botoes": [
+            "OK",
+            "Cancelar",
+            "Aplicar"
+          ],
+          "itens": [
+            {
+              "k": "check",
+              "t": "Animar janelas ao minimizar"
+            },
+            {
+              "k": "check",
+              "t": "Mostrar sombras sob janelas"
+            },
+            {
+              "k": "check",
+              "t": "Mostrar miniaturas, e não ícones"
+            },
+            {
+              "k": "check",
+              "t": "Suavizar bordas das fontes de tela",
+              "vira": true
+            }
+          ]
+        }
+      },
+      {
+        "rotulo": "Resultado",
+        "titulo": "Menu e pasta ==na hora==",
+        "fala": "Pronto. Menu, pasta e janela abrem sem animação travando. Não aumenta FPS, mas o PC responde mais rápido. Pra voltar, marca Deixar o Windows escolher.",
+        "visual": {
+          "tipo": "vs",
+          "esq": [
+            "ANTES",
+            "ENGASGANDO"
+          ],
+          "dir": [
+            "DEPOIS",
+            "NA HORA"
+          ]
+        }
+      },
+      {
+        "titulo": "Manda pro amigo do ==PC fraco==",
+        "fala": "Comenta efeitos que eu te mando o passo a passo no direct. E segue o perfil, que todo dia tem um ajuste desses.",
+        "visual": {
+          "tipo": "perfil",
+          "bio": [
+            "Windows, PC e IA sem enrolação",
+            "Um ajuste novo todo dia"
+          ]
+        }
+      }
+    ]
+  },
+  {
     "id": "N040",
     "status": "postado",
     "fonte": "roteiro",
@@ -3359,92 +4310,6 @@
       {
         "titulo": "Quer o ==link==?",
         "fala": "Comenta captura que eu te mando o link no direct.",
-        "visual": {
-          "tipo": "cta",
-          "premio": "o link"
-        }
-      }
-    ]
-  },
-  {
-    "id": "N049",
-    "status": "pendente",
-    "fonte": "roteiro",
-    "video": "roteiro-N049.mp4",
-    "tema": "rosa",
-    "palavra_chave": "EFEITOS",
-    "link_dm": {
-      "botoes": [
-        {
-          "url": "https://dtboost.pages.dev/",
-          "botao": "Baixar DT Boost"
-        }
-      ],
-      "texto": "Pronto, aqui está 👇\n\nWin + R > sysdm.cpl > Avançado > Desempenho > Configurações > Ajustar para obter um melhor desempenho."
-    },
-    "legenda": "PC fraco mais rápido: desligue os efeitos visuais do Windows em 3 cliques 👇\n\nComenta \"EFEITOS\" que eu te mando o link no direct.\n\n1. Win + R, digita sysdm.cpl\n2. Avançado > Desempenho > Configurações\n3. Ajustar para obter um melhor desempenho\n\nSalva pra não esquecer e compartilha com aquele amigo que tem PC ou notebook fraco.\n\nMais dicas de Windows, PC e IA no canal Dann Tech no YouTube.\n\n#pcfraco #pclento #windows11 #windows10 #dicasdepc",
-    "cenas": [
-      {
-        "titulo": "PC fraco ==mais rápido==",
-        "fala": "Tem PC fraco? Desliga a animação do Windows e ele responde mais rápido.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "PC fraco",
-            "Mais rápido"
-          ]
-        }
-      },
-      {
-        "titulo": "Abre o ==sysdm.cpl==",
-        "fala": "Aperta Windows mais R e digita sysdm, ponto, cpl.",
-        "visual": {
-          "tipo": "terminal",
-          "linhas": [
-            "Win + R",
-            "> sysdm.cpl",
-            "Propriedades do Sistema"
-          ]
-        }
-      },
-      {
-        "titulo": "Melhor ==desempenho==",
-        "fala": "Vai em Avançado, Desempenho, Configurações, e marca Ajustar para obter um melhor desempenho.",
-        "visual": {
-          "tipo": "passos",
-          "itens": [
-            "Avançado",
-            "Desempenho",
-            "Melhor desempenho"
-          ]
-        }
-      },
-      {
-        "titulo": "A fonte ==bonita==",
-        "fala": "Se a letra ficar feia, marca de volta só Suavizar bordas das fontes de tela.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Suavizar fontes",
-            "Marca de volta"
-          ]
-        }
-      },
-      {
-        "titulo": "O ==DT Boost== ajuda",
-        "fala": "O DT Boost, programa aqui do canal, é leve até em PC de quatro gigas e acha mais ajustes assim.",
-        "visual": {
-          "tipo": "chips",
-          "itens": [
-            "Acha o desempenho perdido",
-            "Mede antes e depois",
-            "Grátis"
-          ]
-        }
-      },
-      {
-        "titulo": "Quer o ==link==?",
-        "fala": "Comenta efeitos que eu te mando o link no direct.",
         "visual": {
           "tipo": "cta",
           "premio": "o link"

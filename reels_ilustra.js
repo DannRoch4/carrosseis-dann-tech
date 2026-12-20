@@ -150,3 +150,117 @@ function ilustra(v, t, p, c) {
   }
   return null;
 }
+
+// ---- Visuais "guia" (estilo tutorial com janela real do Windows recriada) ----
+// janela   {titulo, abas, aba, itens: [{t, k: radio|check|botao|texto|grupo, on, vira}], foco, botoes}
+//          o item "foco" ganha caixa vermelha; com "vira" ele troca de estado no clique (55%) e a caixa fica verde
+// executar {texto}  · teclas {teclas: ["⊞", "R"]} · vs {esq: [rótulo, selo], dir: [rótulo, selo]}
+// perfil   {bio: [linhas]}  (mockup do perfil: toca em Seguir e vira Seguindo)
+// selo em qualquer visual: ["TEXTO", "ok"|"x"] ou [[antes, "x"], [depois, "ok"]] (troca no clique)
+const CLIQUE = 0.55;
+const WCSS = `position:absolute;inset:0;margin:auto;background:#f3f3f3;color:#1b1b1b;border-radius:16px;border:2px solid #c8c8c8;
+  box-shadow:0 40px 90px #000a;font-family:'Segoe UI',Inter,sans-serif;overflow:hidden`;
+function wbarra(tit) {
+  return `<div style="display:flex;align-items:center;justify-content:space-between;background:#fff;padding:18px 26px;font-size:32px;border-bottom:2px solid #e2e2e2">
+    <span>${esc(tit)}</span><span style="font-size:30px;opacity:.6">✕</span></div>`;
+}
+function cursor(x, y, clique) {
+  return `<svg style="position:absolute;left:${x}px;top:${y}px;width:70px;filter:drop-shadow(0 6px 10px #0008);z-index:5" viewBox="0 0 24 24">
+    <path d="M3 2l7 19 2.6-7.4L20 11z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg>` +
+    (clique > 0 && clique < 1 ? `<div style="position:absolute;left:${x - 50 + 10}px;top:${y - 50 + 6}px;width:100px;height:100px;border-radius:50%;
+      border:6px solid var(--cor);opacity:${1 - clique};transform:scale(${0.4 + clique})"></div>` : "");
+}
+function controle(it, on) {
+  if (it.k === "radio") return `<span style="flex:none;width:40px;height:40px;border-radius:50%;border:3px solid ${on ? "#0067c0" : "#777"};display:flex;align-items:center;justify-content:center">${on ? '<i style="width:20px;height:20px;border-radius:50%;background:#0067c0"></i>' : ""}</span>`;
+  if (it.k === "check") return `<span style="flex:none;width:40px;height:40px;border-radius:8px;border:3px solid ${on ? "#0067c0" : "#777"};background:${on ? "#0067c0" : "#fff"};color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center">${on ? "✓" : ""}</span>`;
+  return "";
+}
+function ilustra2(v, t, p, c) {
+  const k = back(t / 0.5), ent = `opacity:${Math.min(1, t / 0.25)};transform:translateY(${(1 - k) * 160}px) scale(${0.88 + 0.12 * k})`;
+  if (v.tipo === "janela") {
+    const clk = (p - CLIQUE) / 0.12, foco = v.foco ?? -1, km = ease((p - 0.25) / 0.28);
+    let alvo = null;
+    const linhas = (v.itens || []).map((it, i) => {
+      const on = it.vira && p >= CLIQUE ? !it.on : !!it.on, f = i === foco && p > 0.22;
+      const cor = it.vira && p >= CLIQUE ? "#16a34a" : "#dc2626";
+      const caixa = f ? `outline:6px solid ${cor};outline-offset:6px;border-radius:10px;box-shadow:0 0 30px ${cor}88;` : "";
+      const cur = i === foco && p > 0.2 ? `<span style="position:absolute;right:${40 + 160 * (1 - km)}px;top:${14 + 220 * (1 - km)}px;width:0;height:0">${cursor(0, 0, clk)}</span>` : "";
+      if (i === foco) alvo = i;
+      if (it.k === "grupo") return `<div style="font-size:30px;font-weight:700;color:#0067c0;margin:22px 0 8px">${esc(it.t)}</div>`;
+      if (it.k === "texto") return `<div style="font-size:30px;line-height:1.35;color:#444;margin:8px 0">${esc(it.t)}</div>`;
+      if (it.k === "campo") return `<div style="display:flex;align-items:center;gap:18px;margin:10px 0;font-size:30px"><span style="flex:none;width:250px;text-align:right;color:#555">${esc(it.t)}</span>
+        <span style="${caixa}position:relative;flex:1;padding:14px 18px;background:#fff;border:2px solid #bbb;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700">${esc(it.vira && p >= CLIQUE ? it.v2 : it.v)}${cur}</span></div>`;
+      if (it.k === "botao") return `<div data-i="${i}" style="display:flex;justify-content:flex-end;margin:12px 0"><span style="${caixa}position:relative;padding:14px 36px;font-size:32px;background:#fff;border:2px solid #aaa;border-radius:8px">${esc(it.t)}${cur}</span></div>`;
+      return `<div style="${caixa}position:relative;display:flex;align-items:center;gap:22px;padding:14px 12px;font-size:34px;margin:4px 0;${on ? "font-weight:700" : ""}">${controle(it, on)}<span>${esc(it.t)}</span>${cur}</div>`;
+    }).join("");
+    const abas = (v.abas || []).map(a => `<span style="padding:14px 18px;font-size:27px;${a === v.aba ? "background:#fff;border:2px solid #c8c8c8;border-bottom:none;border-radius:10px 10px 0 0;font-weight:700" : "opacity:.65"}">${esc(a)}</span>`).join("");
+    const bts = (v.botoes || []).map(b => `<span style="padding:14px 34px;font-size:30px;background:${b === "OK" ? "#0067c0" : "#fff"};color:${b === "OK" ? "#fff" : "#111"};border:2px solid #aaa;border-radius:8px">${esc(b)}</span>`).join("");
+    // cursor vai do canto até o item em foco e clica
+    return `<div style="${WCSS};right:auto;width:800px;height:fit-content;min-height:420px;padding-bottom:${bts ? 90 : 10}px;zoom:1.2;${ent}">${wbarra(v.titulo || "")}
+      ${abas ? `<div style="display:flex;gap:4px;padding:16px 18px 0;border-bottom:2px solid #c8c8c8;flex-wrap:wrap">${abas}</div>` : ""}
+      <div style="padding:20px 34px">${linhas}</div>
+      ${bts ? `<div style="position:absolute;bottom:24px;right:28px;display:flex;gap:16px">${bts}</div>` : ""}</div>`;
+  }
+  if (v.tipo === "executar") {
+    const txt = v.texto || "", q = Math.round(ease((t - 0.35) / Math.max(0.5, c.dur * 0.45)) * txt.length), ok = p > 0.82;
+    return `<div style="${WCSS};height:560px;top:100px;bottom:auto;${ent}">${wbarra("Executar")}
+      <div style="display:flex;gap:28px;padding:34px 36px 10px"><div style="flex:none;width:90px;height:90px;border-radius:16px;background:#0067c0;color:#fff;font-size:54px;display:flex;align-items:center;justify-content:center">▶</div>
+      <div style="font-size:30px;line-height:1.4;color:#333">Digite o nome de um programa, pasta, documento ou recurso da Internet, e o Windows o abrirá para você.</div></div>
+      <div style="display:flex;align-items:center;gap:22px;padding:20px 36px"><span style="font-size:34px">Abrir:</span>
+      <div style="flex:1;height:84px;border:3px solid var(--cor);border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 22px;font-size:46px;font-family:'JetBrains Mono',monospace;font-weight:700">${esc(txt.slice(0, q))}<span class="car"></span></div></div>
+      <div style="position:absolute;bottom:30px;right:34px;display:flex;gap:16px">
+      <span style="padding:16px 50px;font-size:32px;border-radius:8px;background:#0067c0;color:#fff;transform:scale(${ok ? 0.94 : 1});box-shadow:${ok ? "0 0 0 8px var(--cor)" : "none"}">OK</span>
+      <span style="padding:16px 34px;font-size:32px;border-radius:8px;background:#fff;border:2px solid #aaa">Cancelar</span></div></div>`;
+  }
+  if (v.tipo === "teclas") {
+    const tk = v.teclas || ["⊞", "R"], passo = 0.35;
+    const cap = (x, i) => { const kk = back((t - 0.15 - i * passo) / 0.4), aperta = t > 0.15 + i * passo + 0.35 && t < 0.15 + tk.length * passo + 0.9;
+      return `<div style="width:250px;height:250px;border-radius:44px;background:linear-gradient(#2a2f3a,#151922);border:5px solid ${aperta ? "var(--cor)" : "#3b4252"};
+        box-shadow:0 ${aperta ? 8 : 28}px 0 #0a0d13,0 0 ${aperta ? 60 : 0}px var(--glow);display:flex;align-items:center;justify-content:center;color:#fff;
+        font-size:${x.length > 2 ? 70 : 130}px;font-weight:900;opacity:${Math.min(1, kk)};transform:translateY(${aperta ? 20 : 0}px) scale(${0.6 + 0.4 * kk})">${esc(x)}</div>`; };
+    return `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:40px">${tk.map((x, i) =>
+      (i ? `<div style="font-size:${v.sep ? 80 : 110}px;font-weight:900;color:var(--cor);opacity:${Math.min(1, t / 0.4)}">${esc(v.sep || "+")}</div>` : "") + cap(x, i)).join("")}</div>`;
+  }
+  if (v.tipo === "vs") {
+    const lado = (r, bom, i) => {
+      const kk = back((t - 0.1 - i * 0.35) / 0.45), cor = bom ? "#22c55e" : "#ef4444";
+      // gráfico de tempo de quadro: liso (bom) ou com picos (ruim)
+      let d = "M0 90"; for (let x = 0; x <= 360; x += 12) { const pico = !bom && (x % 84 === 36 || x % 132 === 60); d += ` L${x} ${pico ? 18 + 20 * Math.sin(x + G) : 90 + (bom ? 3 : 10) * Math.sin(x * 0.3 + G * 6)}`; }
+      const ab = bom ? ease((p - 0.15) / 0.15) : Math.min(1, Math.floor(ease((p - 0.15) / 0.75) * 4) / 4);
+      return `<div style="width:420px;opacity:${Math.min(1, kk)};transform:translateY(${(1 - kk) * 120}px)">
+        <div style="font-size:40px;font-weight:900;text-align:center;margin-bottom:18px">${esc(r[0])}</div>
+        <div style="height:300px;border-radius:24px;background:var(--card);border:4px solid ${cor};position:relative;overflow:hidden;box-shadow:0 0 40px ${cor}44">
+          <div style="position:absolute;left:40px;right:40px;top:40px;height:200px;border-radius:14px;background:#e9e9e9;transform-origin:50% 100%;transform:scale(${0.2 + 0.8 * ab});opacity:${ab}">
+            <div style="height:36px;background:#fff;border-radius:14px 14px 0 0"></div></div></div>
+        <svg viewBox="0 0 360 110" width="420" style="margin-top:16px"><path d="${d}" fill="none" stroke="${cor}" stroke-width="7" stroke-linejoin="round"/></svg>
+        ${r[1] ? `<div style="margin:14px auto 0;width:fit-content;padding:12px 30px;border-radius:14px;border:4px solid ${cor};color:${cor};font-size:38px;font-weight:900;transform:rotate(-4deg) scale(${p > 0.5 ? 1 : 0})">${esc(r[1])} ${bom ? "✓" : "✗"}</div>` : ""}</div>`;
+    };
+    return `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:24px">${lado(v.esq, false, 0)}
+      <div style="font-size:80px;font-weight:900;font-style:italic;color:var(--cor)">VS</div>${lado(v.dir, true, 1)}</div>`;
+  }
+  if (v.tipo === "perfil") {
+    const seg = p > 0.5, clk = (p - 0.5) / 0.12, km = ease((p - 0.2) / 0.3);
+    return `<div style="position:absolute;inset:0;margin:auto;width:700px;border-radius:60px;background:#0b0b0f;border:6px solid #333;box-shadow:0 40px 90px #000a;height:fit-content;padding:46px 42px;color:#fff;font-family:Inter,sans-serif;${ent}">
+      <div style="display:flex;align-items:center;gap:30px"><img src="${AV}" style="width:170px;height:170px;border-radius:50%;border:6px solid var(--cor)">
+        <div><div style="font-size:46px;font-weight:900">dann.tech</div><div style="font-size:30px;opacity:.7;margin-top:6px">Dann Tech</div></div></div>
+      ${(v.bio || ["Windows, PC e IA sem enrolação"]).map(b => `<div style="font-size:32px;margin-top:22px;opacity:.9">${esc(b)}</div>`).join("")}
+      <div style="display:flex;gap:18px;margin-top:40px">
+        <div style="flex:1;text-align:center;padding:24px;border-radius:18px;font-size:36px;font-weight:900;background:${seg ? "#2a2a30" : "#0095f6"};transform:scale(${seg && clk < 1 ? 0.95 : 1})">${seg ? "Seguindo ✓" : "Seguir"}</div>
+        <div style="flex:1;text-align:center;padding:24px;border-radius:18px;font-size:36px;font-weight:900;background:#2a2a30">Mensagem</div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:30px">${Array.from({length: 3}, (_, i) =>
+        `<div style="height:150px;border-radius:10px;background:linear-gradient(${120 + i * 40}deg,var(--cor),#1f2937);opacity:.75"></div>`).join("")}</div>
+      ${p > 0.15 && p < 0.7 ? cursor(150 + 60 * (1 - km), 470 + 300 * (1 - km), clk) : ""}
+      ${KW ? `<div style="margin-top:34px;padding:24px;border-radius:24px;background:var(--cor);color:var(--tx);font-size:42px;font-weight:900;text-align:center;opacity:${ease((p - 0.55) / 0.15)}">Comenta "${esc(KW)}" 👇</div>` : ""}</div>`;
+  }
+  return null;
+}
+function selo(v, p) {
+  const s = v.selo; if (!s) return "";
+  const par = Array.isArray(s[0]) ? (p >= CLIQUE ? s[1] : s[0]) : s, ok = par[1] === "ok";
+  const ini = Array.isArray(s[0]) ? (p >= CLIQUE ? CLIQUE : 0.2) : 0.45, k = back((p - ini) / 0.08);
+  if (p < ini) return "";
+  const cor = ok ? "#16a34a" : "#dc2626";
+  return `<div style="position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:center;z-index:6">
+    <div style="padding:18px 40px;border-radius:16px;background:${cor};color:#fff;font-size:46px;font-weight:900;letter-spacing:1px;
+      box-shadow:0 16px 40px ${cor}88;transform:rotate(-3deg) scale(${Math.max(0, 1.6 - 0.6 * k)});opacity:${Math.min(1, k)}">${esc(par[0])} ${ok ? "✓" : "✗"}</div></div>`;
+}

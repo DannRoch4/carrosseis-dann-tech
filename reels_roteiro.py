@@ -21,6 +21,9 @@ Visuais ("visual.tipo"):
   · whatsapp {nome, msgs [["eu"|"ia", texto]]} · precos {produto, lojas [[nome, preço]], nota}
   · cpuz {campos [[rótulo, valor]], destaque, para} (aba Memory; "para" troca o valor em destaque)
   · slots {usados [índices 0-3 de A1 A2 B1 B2], certo true|false}
+  Estilo guia (20/12/2026): janela {titulo, abas, aba, foco, botoes, itens [{t, k radio|check|campo|botao|texto|grupo, on, vira, v, v2}]}
+  · executar {texto} · teclas {teclas, sep} · vs {esq [rótulo, selo], dir [...]} · perfil {bio} (Seguir vira Seguindo)
+  · "selo" em qualquer visual: ["TEXTO", "ok"|"x"] ou [[antes, "x"], [depois, "ok"]]. Cena aceita "rotulo" (contador 03/07 no topo).
   foto aceita "foco": [x, y, largura, altura] (0-1) pra dar zoom e destacar um trecho do print.
 Tema (rodízio pelo id se faltar): neon, rosa, creme, verde.
 Vídeo: saida/<id>/reels.mp4. A voz e o render reaproveitam o reels_motion.py.
@@ -42,7 +45,7 @@ ROOT = rm.ROOT
 # o "impacto" do gancho soava como latido e cobria a 1ª palavra: aqui o gancho entra só com o whoosh, mais baixo
 rm._impacto = lambda dur=0.45, forte=0.5: rm._whoosh(0.3, 0.2)
 TEMAS = ["neon", "rosa", "creme", "verde"]
-SOM = {"cta": "cta", "passos": "config", "terminal": "config"}  # tipo do efeito sonoro do reels_motion
+SOM = {"cta": "cta", "perfil": "cta", "passos": "config", "terminal": "config", "janela": "config", "executar": "config", "teclas": "config"}  # tipo do efeito sonoro do reels_motion
 
 HTML = """<!doctype html><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
@@ -60,15 +63,20 @@ body.creme #fundo{background:radial-gradient(circle at 20% 10%,#fde68a55,transpa
 #marca{position:absolute;top:160px;left:80px;display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800}
 #marca img{width:62px;height:62px;border-radius:50%;border:3px solid var(--cor)}
 #kw{position:absolute;top:166px;right:80px;padding:10px 26px;border-radius:30px;background:var(--cor);color:var(--tx);font-size:32px;font-weight:900;display:none}
-#tit{position:absolute;left:80px;right:80px;top:330px;font-size:88px;font-weight:900;line-height:1.06;letter-spacing:-2px;text-transform:uppercase}
-#tit.g{top:420px;font-size:112px}
+#tit{position:absolute;left:80px;right:80px;top:400px;font-size:80px;font-weight:900;line-height:1.06;letter-spacing:-2px;text-transform:uppercase}
+#tit.g{top:360px;font-size:108px}
+#passo{position:absolute;left:80px;top:300px;display:none;align-items:center;gap:18px;font-size:34px;font-weight:900;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+#passo b{background:var(--cor);color:var(--tx);padding:8px 18px;border-radius:12px;font-family:'JetBrains Mono',monospace;letter-spacing:0}
+#guia{position:absolute;left:80px;right:80px;top:1760px;font-size:26px;font-weight:900;letter-spacing:3px;opacity:.85}
+#guia .lb{display:flex;justify-content:space-between;margin-bottom:12px}
+#guia .sg{display:flex;gap:8px}#guia .sg i{flex:1;height:14px;border-radius:7px;background:#8883;overflow:hidden}#guia .sg i u{display:block;height:100%;background:var(--cor)}
 body.creme #tit{text-transform:none;font-weight:800;letter-spacing:-1px}
 #tit span{display:inline-block;margin-right:22px}
 #tit .hl{color:var(--cor)}
 body.creme #tit .hl{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#1e3a8a;font-size:1.12em;text-transform:none}
-#palco{position:absolute;left:80px;right:80px;top:800px;height:600px}
-#tit.g ~ #palco{top:960px;height:500px}
-#leg{position:absolute;left:60px;right:60px;top:1520px;text-align:center;font-size:62px;font-weight:800;line-height:1.35}
+#palco{position:absolute;left:60px;right:60px;top:640px;height:820px}
+#tit.g ~ #palco{top:820px;height:640px}
+#leg{position:absolute;left:50px;right:50px;top:1530px;text-align:center;font-size:66px;font-weight:800;line-height:1.35}
 #leg span{display:inline-block;margin:6px 8px;padding:2px 14px;border-radius:14px}
 #leg .on{background:var(--cor);color:var(--tx)}
 #flash{position:absolute;inset:0;background:var(--cor);color:var(--tx);display:none;align-items:center;justify-content:center;
@@ -81,7 +89,8 @@ body.creme #tit .hl{font-family:'Instrument Serif',serif;font-style:italic;font-
 .gh .ch{display:flex;gap:16px;margin-top:22px}
 .pill{padding:12px 28px;border-radius:40px;border:3px solid var(--borda);font-size:36px;font-weight:700}
 .chips{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:30px;align-content:center;justify-content:center}
-.chips .pill{font-size:56px;padding:26px 48px;background:var(--card)}
+.chips .pill{font-size:64px;padding:30px 54px;background:var(--card)}
+.chips.col{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:26px}
 .chips .pill.on{background:var(--cor);color:var(--tx);border-color:var(--cor)}
 .cont{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cont .v{font-size:300px;font-weight:900;color:var(--cor);font-family:'JetBrains Mono',monospace;letter-spacing:-12px;line-height:1}
@@ -159,7 +168,7 @@ body.creme #vivo .bl{opacity:.16}
 </style>
 <body><div id="fundo"></div><div id="vivo"></div><div id="barra"><i></i></div>
 <div id="marca"><img id="av"><span>@dann.tech</span></div><div id="kw"></div>
-<div id="anel"></div><div id="cena"><div id="tit"></div><div id="palco"></div></div><div id="leg"></div><div id="flash"></div><div id="wipe"></div>
+<div id="anel"></div><div id="cena"><div id="passo"></div><div id="tit"></div><div id="palco"></div></div><div id="leg"></div><div id="guia"></div><div id="flash"></div><div id="wipe"></div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
@@ -191,7 +200,7 @@ function legenda(c, t) {
 }
 function palco(c, t, p) {
   const v = c.visual || {}, e = back(t / 0.45);
-  const il = ilustra(v, t, p, c);
+  const il = ilustra2(v, t, p, c) ?? ilustra(v, t, p, c);
   if (il !== null) return il;
   const tr = `style="transform:translateY(${(1 - e) * 220}px) scale(${0.85 + 0.15 * e});opacity:${Math.min(1, t / 0.25)}"`;
   if (v.tipo === "github") {
@@ -202,7 +211,7 @@ function palco(c, t, p) {
   }
   if (v.tipo === "chips") {
     const n = v.itens.length, passo = (c.dur * 0.8) / n;
-    return `<div class="chips">${v.itens.map((x, i) => { const k = back((t - i * passo) / 0.35);
+    return `<div class="chips${n > 2 ? " col" : ""}">${v.itens.map((x, i) => { const k = back((t - i * passo) / 0.35);
       const on = t >= i * passo && t < (i + 1) * passo;
       return `<span class="pill ${on ? "on" : ""}" style="opacity:${Math.min(1, k)};transform:translateY(${14 * Math.sin(G * 2.2 + i * 1.7)}px) scale(${(0.6 + 0.4 * k) * (on ? 1.08 : 1)})">${esc(x)}</span>`; }).join("")}</div>`;
   }
@@ -276,12 +285,16 @@ function quadro(c, i, t, tot, g) {
   $("flash").style.display = fl ? "flex" : "none";
   if (fl) { const k = back(t / 0.35); $("flash").innerHTML = `<div style="position:absolute;inset:-60%;background:repeating-conic-gradient(#0000 0 7deg,#ffffff1f 7deg 14deg);transform:rotate(${G * 22}deg)"></div>
     <div style="position:relative;transform:scale(${(0.7 + 0.3 * k) * (1 + 0.04 * Math.sin(G * 5))})">${esc(c.titulo.replace(/==/g, ""))}</div>`; return; }
-  $("kw").style.display = KW && i > 0 && v.tipo !== "cta" ? "block" : "none";
+  $("kw").style.display = KW && i > 0 && v.tipo !== "cta" && v.tipo !== "perfil" ? "block" : "none";
+  const pa = $("passo"); pa.style.display = c.num ? "flex" : "none";
+  pa.innerHTML = c.num ? `<b>${String(c.num).padStart(2, "0")}/${String(c.total).padStart(2, "0")}</b>${esc(c.rotulo || "")}` : "";
+  const feito = c.num ? c.num - 1 + p : (i === 0 ? 0 : c.total);
+  $("guia").innerHTML = `<div class="lb"><span>GUIA RÁPIDO</span><span>${Math.min(c.total, Math.floor(feito + (c.num ? 1 : 0)))}/${c.total}</span></div><div class="sg">${Array.from({length: c.total}, (_, k) => `<i><u style="width:${Math.max(0, Math.min(1, feito - k)) * 100}%"></u></i>`).join("")}</div>`;
   $("kw").textContent = `Comenta "${KW}" 👇`;
   $("tit").className = i === 0 ? "g" : "";
   $("tit").innerHTML = titulo(c, t);
   const rx = 5 * Math.cos(G * 0.55), ry = 7 * Math.sin(G * 0.7), sh = -100 + 220 * ease((t - 0.45) / 0.9);
-  $("palco").innerHTML = `<div id="cam" style="--sh:${sh}%;transform:rotateX(${rx}deg) rotateY(${ry}deg) translateY(${12 * Math.sin(G * 1.3)}px)">${palco(c, t, p)}</div>`;
+  $("palco").innerHTML = `<div id="cam" style="--sh:${sh}%;transform:rotateX(${rx}deg) rotateY(${ry}deg) translateY(${12 * Math.sin(G * 1.3)}px)">${palco(c, t, p)}${selo(v, p)}</div>`;
   $("leg").innerHTML = legenda(c, t);
 }
 </script>"""
@@ -343,12 +356,16 @@ def capturar(url: str, destino: Path) -> Path:
 
 def preparar_cenas(item: dict) -> list:
     cenas = []
+    total = sum(1 for x in item["cenas"][1:] if (x.get("visual") or {}).get("tipo") not in ("cta", "perfil", "flash"))
     for k, c in enumerate(item["cenas"]):
         v = dict(c.get("visual") or {})
         if v.get("tipo") == "foto":
             arq = capturar(v["url"], ROOT / "saida" / item["id"] / f"print{k}.png") if v.get("url") else ROOT / v["src"]
             v["src"] = rm.imagem_data(arq)
+        conta = k > 0 and v.get("tipo") not in ("cta", "perfil", "flash")
+        num = sum(1 for x in item["cenas"][1:k + 1] if (x.get("visual") or {}).get("tipo") not in ("cta", "perfil", "flash")) if conta else 0
         cenas.append({"tipo": "gancho" if k == 0 else "item", "titulo": c["titulo"], "fala": c["fala"],
+                      "rotulo": c.get("rotulo", ""), "num": num, "total": total,
                       "visual": v, "print": {"tipo": SOM.get(v.get("tipo"), "nada")}})
     return cenas
 
