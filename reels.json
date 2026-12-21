@@ -3484,7 +3484,7 @@
   },
   {
     "id": "N058",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N058.mp4",
     "palavra_chave": "WIN10",
@@ -3601,7 +3601,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18018018191766873",
+    "postado_em": "2026-12-21T20:12:41+00:00"
   },
   {
     "id": "N059",
