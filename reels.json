@@ -3607,7 +3607,7 @@
   },
   {
     "id": "N059",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N059.mp4",
     "palavra_chave": "TRADUZIR",
@@ -3730,7 +3730,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18653480854009611",
+    "postado_em": "2026-12-22T17:58:44+00:00"
   },
   {
     "id": "N060",
