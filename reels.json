@@ -3736,7 +3736,7 @@
   },
   {
     "id": "N060",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N060.mp4",
     "palavra_chave": "DRIVERFALSO",
@@ -3873,7 +3873,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18136894735844275",
+    "postado_em": "2026-12-22T20:53:08+00:00"
   },
   {
     "id": "N049",
