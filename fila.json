@@ -2447,7 +2447,7 @@
   },
   {
     "id": "072",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "PING",
     "promessa": 12,
     "legenda": "Ping alto e lag nos jogos? 12 jeitos de diminuir o ping no PC e no console 👇\n\nComenta \"PING\" que eu te mando o PDF com os 12 no direct.\n\n• Ping alto no jogo\n• Lag na internet\n• Cabo de rede vs Wi-Fi\n• Perda de pacotes\n\nSalva pra não esquecer e compartilha com aquele amigo que culpa a internet toda vez que perde.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#ping #pcgamer #internet #games",
@@ -2506,7 +2506,27 @@
         "titulo": "12/ Tracert",
         "texto": "**tracert** mostra se o atraso está na sua casa ou no caminho até o servidor."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DhQpiG9GTp1/",
+    "media_id": "18137557633667163",
+    "postado_em": "2026-12-22T18:01:59+00:00",
+    "youtube": {
+      "texto": "Ping alto não é FPS baixo.\n\nÉ a distância e a qualidade da sua conexão até o servidor.\n\nAqui estão 7 dos 12 jeitos de baixar:\n\nQuer o PDF completo? Comenta \"PING\" no post do Instagram:\n👉 https://www.instagram.com/p/DhQpiG9GTp1/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/072.pdf"
   },
   {
     "id": "088",
