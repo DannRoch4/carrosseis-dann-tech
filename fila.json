@@ -2530,7 +2530,7 @@
   },
   {
     "id": "088",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "BUG",
     "promessa": 12,
     "legenda": "Driver NVIDIA gravando GB no seu SSD parado? Como conferir o bug do NVDisplay.Container 👇\n\nComenta \"BUG\" que eu te mando o PDF com os 12 no direct.\n\n• Bug do driver NVIDIA 621.14 e 621.24\n• NVDisplay.Container.exe gravando no SSD\n• Como conferir no Monitor de Recursos\n• Saúde do SSD\n\nSalva pra não esquecer e compartilha com aquele amigo que tem placa NVIDIA.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#nvidia #ssd #pcgamer #driver",
@@ -2589,7 +2589,27 @@
         "titulo": "12/ SSD dura muito",
         "texto": "SSDs aguentam centenas de terabytes gravados. O risco é em uso contínuo por muito tempo."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DhWbVXIiYBG/",
+    "media_id": "18139667398739038",
+    "postado_em": "2026-12-24T23:53:17+00:00",
+    "youtube": {
+      "texto": "Usuários relataram que o driver da NVIDIA está gravando no SSD sem parar, com o PC parado.\n\nVeja como conferir no seu.\n\nAqui estão 7 dos 12 passos:\n\nQuer o PDF completo? Comenta \"BUG\" no post do Instagram:\n👉 https://www.instagram.com/p/DhWbVXIiYBG/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-08.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-yt-09.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/088.pdf"
   },
   {
     "id": "091",
