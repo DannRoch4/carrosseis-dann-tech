@@ -1,0 +1,34 @@
+name: Postar Reels no Threads e Facebook
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "id do reels.json (ex.: V001)"
+        required: true
+      redes:
+        description: "redes em JSON (pra repetir só uma: [\"facebook\"])"
+        default: '["threads","facebook"]'
+
+permissions:
+  contents: read
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rede: ${{ fromJSON(inputs.redes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          ID: ${{ inputs.id }}
+        run: python reels_redes.py ${{ matrix.rede }} "$ID"
