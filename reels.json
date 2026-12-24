@@ -1,5 +1,19 @@
 [
   {
+    "id": "V001",
+    "status": "pendente",
+    "fonte": "roteiro",
+    "video": "short-papai-noel-waze.mp4",
+    "titulo": "Papai Noel no Waze",
+    "palavra_chave": "NOEL",
+    "link_dm": {
+      "url": "https://vozesgpspremium.vercel.app/",
+      "botao": "Ver as vozes",
+      "texto": "Pronto, aqui está 👇\n\n🎅 Voz do Papai Noel e mais 33 vozes pro Waze. Dá pra ouvir a prévia grátis antes de comprar.\nOferta de Natal: de R$ 15 por R$ 9,90, pagamento único."
+    },
+    "legenda": "Voz do Papai Noel no Waze: ele fala a rota, avisa do radar e do trânsito 🎅👇\n\n🔗 Link pra comprar: https://vozesgpspremium.vercel.app/\nComenta \"NOEL\" que eu te mando o link no direct.\n\n🎙️ 34 vozes pro Waze, de personagem a humor\n🎧 Prévia grátis no site, antes de comprar\n📱 Android e iPhone com o Waze atualizado\n🎁 Oferta de Natal: de R$ 15 por R$ 9,90, pagamento único\n✅ 7 dias de garantia pela Kiwify\n\nSalva pra instalar depois e compartilha com aquele amigo que vai pegar estrada no Natal.\n\nMais dicas de Android, Windows e PC no canal Dann Tech no YouTube.\n\n#waze #papainoel #natal #android #vozesprowaze"
+  },
+  {
     "id": "M003",
     "status": "postado",
     "fonte": "motion",
