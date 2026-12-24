@@ -4351,7 +4351,7 @@
   },
   {
     "id": "N042",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N042.mp4",
     "tema": "creme",
@@ -4512,7 +4512,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18175213195464678",
+    "postado_em": "2026-12-24T20:52:05+00:00"
   },
   {
     "id": "N043",
@@ -7464,5 +7466,19 @@
     "youtube_id": "K9bUY4KyXX4",
     "titulo": "Jogo travando com FPS alto? Isso é stutter, e o FPS médio esconde 👇 #windows",
     "publicado": "2026-12-18"
+  },
+  {
+    "id": "R82",
+    "status": "rascunho",
+    "youtube_id": "paP5TMArZ8c",
+    "titulo": "Windows 11 lento depois de atualizar? Por que acontece e o que fazer primeiro 👇",
+    "publicado": "2026-12-24"
+  },
+  {
+    "id": "R83",
+    "status": "rascunho",
+    "youtube_id": "wy2hND87tPk",
+    "titulo": "A voz secreta do Papai Noel no Waze 🎅 #waze #natal #segredo",
+    "publicado": "2026-12-24"
   }
 ]
