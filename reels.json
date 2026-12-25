@@ -4518,7 +4518,7 @@
   },
   {
     "id": "N043",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N043.mp4",
     "tema": "verde",
@@ -4657,7 +4657,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18424264585087170",
+    "postado_em": "2026-12-25T17:42:14+00:00"
   },
   {
     "id": "N044",
@@ -7480,5 +7482,12 @@
     "youtube_id": "wy2hND87tPk",
     "titulo": "A voz secreta do Papai Noel no Waze 🎅 #waze #natal #segredo",
     "publicado": "2026-12-24"
+  },
+  {
+    "id": "R84",
+    "status": "rascunho",
+    "youtube_id": "VT_ba8wgwMY",
+    "titulo": "Seu PC está lento? Veja a temperatura e limpe o lixo grátis 🎅",
+    "publicado": "2026-12-25"
   }
 ]
