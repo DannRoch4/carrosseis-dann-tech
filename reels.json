@@ -4868,7 +4868,7 @@
   },
   {
     "id": "N045",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N045.mp4",
     "tema": "rosa",
@@ -5007,7 +5007,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18514784509099477",
+    "postado_em": "2026-12-26T16:52:16+00:00"
   },
   {
     "id": "N046",
