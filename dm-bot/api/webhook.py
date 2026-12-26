@@ -15,11 +15,13 @@ Variáveis de ambiente (Vercel):
   REPO_RAW_URL      https://raw.githubusercontent.com/USUARIO/REPO/main
   PERFIL            dann.tech
 """
+import difflib
 import hashlib
 import hmac
 import json
 import os
 import random
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -81,7 +83,7 @@ _TOKEN_PAGINA: str | None = None
 def _token_pagina() -> str:
     """Token da Página ligada ao IG do bot (a API de perfil do usuário exige token de Página)."""
     global _TOKEN_PAGINA
-    if _TOKEN_PAGINA is None:
+    if not _TOKEN_PAGINA:  # falha não fica guardada: tenta de novo na próxima
         _TOKEN_PAGINA = ""
         contas = _req("GET", "me/accounts", params={"fields": "access_token,instagram_business_account"})
         for p in contas.get("data", []):
@@ -104,13 +106,43 @@ def _normalizar(s: str) -> str:
     return "".join(c for c in s.upper() if c.isalnum() or c.isspace())
 
 
+_LIGACAO = {"DE", "DO", "DA", "O", "A"}
+
+
+def _tem_chave(chave: str, texto: str, tolerante: bool = False) -> bool:
+    """Aceita a chave separada ("modo jogo", "modo de jogo") e, se tolerante, com erro de digitação."""
+    chave = "".join(_normalizar(chave).split())
+    if not chave:
+        return False
+    palavras = _normalizar(texto).split()
+    for lista in (palavras, [p for p in palavras if p not in _LIGACAO]):
+        for i in range(len(lista)):
+            for n in range(1, 5):
+                junto = "".join(lista[i:i + n])
+                if junto == chave:
+                    return True
+                if tolerante and len(chave) >= 6 and difflib.SequenceMatcher(None, junto, chave).ratio() >= 0.85:
+                    return True
+    return False
+
+
+def _baixar(url: str) -> list:
+    for tentativa in range(2):
+        try:
+            with urllib.request.urlopen(url, timeout=8) as r:
+                return json.loads(r.read())
+        except Exception:
+            if tentativa:
+                raise
+            time.sleep(0.5)
+    return []
+
+
 def _fila() -> list:
     base = os.environ["REPO_RAW_URL"].rstrip("/")
-    with urllib.request.urlopen(base + "/fila.json", timeout=15) as r:
-        posts = json.loads(r.read())
+    posts = _baixar(base + "/fila.json")
     try:  # Reels (reels.json): entregam o mesmo que o post do fila.json em "entrega"
-        with urllib.request.urlopen(base + "/reels.json", timeout=15) as r:
-            posts += [x for x in json.loads(r.read()) if x.get("media_id")]
+        posts += [x for x in _baixar(base + "/reels.json") if x.get("media_id")]
     except Exception as e:
         print("reels.json indisponível:", repr(e))
     return posts
@@ -126,8 +158,33 @@ def _pdf_url(post_id: str) -> str:
     return url or f"{os.environ['REPO_RAW_URL'].rstrip('/')}/saida/{post_id}/{post_id}.pdf"
 
 
-def _enviar(destino: dict, mensagem: dict):
-    _req("POST", f"{_meu_id()}/messages", {"recipient": destino, "message": mensagem})
+def _enviar(destino: dict, mensagem: dict) -> bool:
+    """True só se a API aceitou a mensagem."""
+    corpo = {"recipient": destino, "message": mensagem}
+    r = _req("POST", f"{_meu_id()}/messages", corpo)
+    if not r and HOST == "graph.facebook.com" and _token_pagina():
+        r = _req("POST", f"{_meu_id()}/messages", corpo, token=_token_pagina())
+    return bool(r)
+
+
+def _segue(usuario: str) -> bool | None:
+    """True/False = resposta da API; None = não deu pra conferir. Confere 2x: quem acabou de seguir demora a constar."""
+    segue = None
+    for tentativa in range(2):
+        valor = _perfil(usuario).get("is_user_follow_business")
+        if valor:
+            return True
+        if valor is not None:
+            segue = False
+        if not tentativa:
+            time.sleep(2)
+    return segue
+
+
+def _ja_respondi(comentario_id: str) -> bool:
+    """A Meta pode reenviar o mesmo evento: não responder duas vezes."""
+    r = _req("GET", f"{comentario_id}/replies", params={"fields": "from,username"})
+    return any((x.get("from") or {}).get("id") == _meu_id() or x.get("username") == PERFIL for x in r.get("data", []))
 
 
 def _rapida(texto: str, titulo: str, payload: str) -> dict:
@@ -150,23 +207,35 @@ def tratar_comentario(v: dict):
         chave = post.get("palavra_chave")
         if not chave or post.get("media_id") != media_id:
             continue
-        if _normalizar(chave) in texto.split() or _normalizar(chave) in texto:
-            _req("POST", f"{v['id']}/replies", {"message": "Te chamei no direct 📩"})
+        if _normalizar(chave) in texto or _tem_chave(chave, v.get("text", ""), tolerante=True):
+            if _ja_respondi(v["id"]):
+                print("Comentário já respondido", v["id"])
+                return
             if post.get("entrega"):  # Reels: entrega o post do fila.json ligado a ele
                 post = _post_por_id(post["entrega"]) or post
             link = post.get("link_dm") or {}
             urls = [b.get("url", "") for b in (link.get("botoes") or [link])]
             oque = ("o vídeo" if any("youtu" in u for u in urls) else "o link") if link else "o PDF completo"
-            _enviar({"comment_id": v["id"]}, _rapida(
+            foi = _enviar({"comment_id": v["id"]}, _rapida(
                 f"Opa, curtiu o conteúdo? 🙌 Toca no botão aqui embaixo que eu já te mando {oque}!",
                 "Me envie", f"PDF:{post['id']}"))
+            # Só diz que mandou se a DM saiu; senão a pessoa pede a palavra no direct (tratar_dm entrega)
+            aviso = "Te chamei no direct 📩 Se não aparecer, olha em Solicitações" if foi else \
+                f"Me manda \"{chave}\" no direct que eu te envio na hora 📩"
+            # Resposta dentro de uma thread vai no comentário principal
+            ok = _req("POST", f"{v['id']}/replies", {"message": aviso}) or (
+                v.get("parent_id") and _req("POST", f"{v['parent_id']}/replies", {"message": aviso}))
+            print("Comentário", v["id"], post["id"], "DM:", foi, "resposta pública:", bool(ok))
             return
         if not v.get("parent_id"):  # só comentário principal, nunca resposta em thread
             resposta = _resposta_por_regra(v.get("text", ""), texto)
             if resposta:
                 _req("POST", f"{v['id']}/replies", {"message": resposta})
                 print("Resposta automática", post["id"], resposta[:30])
+                return
+        print("Comentário sem palavra-chave", v.get("id"), post["id"])
         return
+    print("Comentário em post fora da fila", v.get("id"), "media", media_id)
 
 
 # Respostas automáticas pra comentário sem palavra-chave. Só texto fixo (grátis, sem IA).
@@ -205,6 +274,12 @@ def _resposta_por_regra(bruto: str, texto: str) -> str:
     return random.choice(_RESPOSTAS[grupo])
 
 
+def _entregar(usuario: str, texto: str, botoes: list) -> bool:
+    """Botão; se o Instagram recusar o botão, manda o link em texto."""
+    return _enviar({"id": usuario}, _botoes(texto, botoes)) or _enviar(
+        {"id": usuario}, {"text": texto + "\n\n" + "\n".join(b["url"] for b in botoes)})
+
+
 def tratar_postback(evento: dict):
     payload = (evento.get("postback") or {}).get("payload") \
         or ((evento.get("message") or {}).get("quick_reply") or {}).get("payload", "")
@@ -212,19 +287,22 @@ def tratar_postback(evento: dict):
         return
     post_id = payload[4:]
     usuario = evento["sender"]["id"]
-    perfil = _perfil(usuario)
-    if perfil.get("is_user_follow_business"):
+    segue = _segue(usuario)
+    if segue is None:  # erro da API não é "não segue"
+        print("Falha ao conferir seguidor", post_id)
+        _enviar({"id": usuario}, _rapida(
+            "Não consegui conferir agora 😅 Espera uns segundos e toca em \"Seguindo\" de novo que eu te mando!",
+            "Seguindo", f"PDF:{post_id}"))
+    elif segue:
         post = _post_por_id(post_id) or {}
         link = post.get("link_dm")  # entrega um link (ex.: vídeo) no lugar do PDF
         if link:
             botoes = link.get("botoes") or [{"url": link["url"], "botao": link.get("botao", "Acessar agora")}]
-            _enviar({"id": usuario}, _botoes(
-                link.get("texto", "Pronto, aqui está! 👇"),
-                [{"type": "web_url", "url": b["url"], "title": b.get("botao", "Acessar agora")[:20]} for b in botoes[:3]]))
+            foi = _entregar(usuario, link.get("texto", "Pronto, aqui está! 👇"),
+                [{"type": "web_url", "url": b["url"], "title": b.get("botao", "Acessar agora")[:20]} for b in botoes[:3]])
         else:
-            _enviar({"id": usuario}, _botoes(
-                "Pronto, aqui está! 📄 O PDF completo com todos os slides 👇",
-                [{"type": "web_url", "url": _pdf_url(post_id), "title": "Acessar agora"}]))
+            foi = _entregar(usuario, "Pronto, aqui está! 📄 O PDF completo com todos os slides 👇",
+                [{"type": "web_url", "url": _pdf_url(post_id), "title": "Acessar agora"}])
         _enviar({"id": usuario}, _botoes(
             "Valeu demais por me seguir aqui! 🙏\n\n"
             "Se puder, me faz uma gentileza: se inscreve no meu canal do YouTube, o Dann Tech. "
@@ -233,8 +311,9 @@ def tratar_postback(evento: dict):
             # /api/yt abre o app do YouTube no celular (fora do navegador do Instagram)
             [{"type": "web_url", "url": "https://dann-tech-dm-bot.vercel.app/api/yt",
               "title": "Inscrever no YouTube"}]))
-        print("PDF enviado", post_id, perfil.get("username"), post.get("palavra_chave"))
+        print("PDF enviado" if foi else "Erro: entrega falhou", post_id, post.get("palavra_chave"))
     else:
+        print("Ainda não segue", post_id)
         _enviar({"id": usuario}, _rapida(
             "Você já me segue? O PDF é liberado só pra seguidores 😉\n\n"
             "👆 Toca no meu nome lá em cima, aqui na conversa, e depois em Seguir.\n\n"
@@ -242,14 +321,19 @@ def tratar_postback(evento: dict):
             "Seguindo", f"PDF:{post_id}"))
 
 
+_DIGITOU_BOTAO = {"ME ENVIE", "SEGUINDO", "JA SIGO", "JA SEGUI", "SEGUI", "TO SEGUINDO", "ESTOU SEGUINDO"}
+
+
 def tratar_dm(evento: dict):
     """Resposta ao story ou DM com a palavra-chave de um post já publicado: entrega igual ao comentário."""
     msg = evento["message"]
-    palavras = _normalizar(msg.get("text", "")).split()
+    texto = msg.get("text", "")
     postados = [p for p in _fila() if p.get("palavra_chave") and p.get("status") == "postado"]
     postados.sort(key=lambda p: p.get("postado_em", ""), reverse=True)  # chave repetida: vale o mais novo
-    post = next((p for p in postados if _normalizar(p["palavra_chave"]) in palavras), None)
+    post = next((p for p in postados if _tem_chave(p["palavra_chave"], texto)), None)
     if not post:
+        if " ".join(_normalizar(texto).split()) in _DIGITOU_BOTAO:  # escreveu em vez de tocar no botão
+            _enviar({"id": evento["sender"]["id"]}, {"text": "Boa! Me escreve aqui a palavra do post que eu confiro e te mando 😉"})
         return  # conversa normal: fica pro dono
     origem = "story" if (msg.get("reply_to") or {}).get("story") else "dm"
     print("Palavra-chave por", origem, post["id"], post["palavra_chave"])
