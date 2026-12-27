@@ -5165,7 +5165,7 @@
   },
   {
     "id": "N047",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N047.mp4",
     "tema": "verde",
@@ -5342,7 +5342,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "17987416347139448",
+    "postado_em": "2026-12-27T17:24:44+00:00"
   },
   {
     "id": "N048",
@@ -7502,5 +7504,12 @@
     "youtube_id": "XgU1VjKO3DY",
     "titulo": "Erro 0x800f081f no Windows 11: atualização travada em 99%",
     "publicado": "2026-12-26"
+  },
+  {
+    "id": "R86",
+    "status": "rascunho",
+    "youtube_id": "b6dme9aOK8A",
+    "titulo": "Driver NVIDIA open source no Windows? Não baixe: ainda não existe",
+    "publicado": "2026-12-27"
   }
 ]
