@@ -5489,7 +5489,7 @@
   },
   {
     "id": "N050",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N050.mp4",
     "tema": "creme",
@@ -5647,7 +5647,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18108892106383859",
+    "postado_em": "2026-12-28T20:52:57+00:00"
   },
   {
     "id": "N051",
