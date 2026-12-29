@@ -5653,7 +5653,7 @@
   },
   {
     "id": "N051",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N051.mp4",
     "tema": "verde",
@@ -5771,7 +5771,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "17955746010360537",
+    "postado_em": "2026-12-29T18:47:02+00:00"
   },
   {
     "id": "N020",
