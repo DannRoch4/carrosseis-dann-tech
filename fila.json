@@ -2613,7 +2613,7 @@
   },
   {
     "id": "091",
-    "status": "pendente",
+    "status": "postado",
     "palavra_chave": "BIOS",
     "promessa": 12,
     "legenda": "Configurações da BIOS que todo PC gamer devia ativar: 12 ajustes (XMP, Resizable BAR e mais) 👇\n\nComenta \"BIOS\" que eu te mando o PDF com os 12 no direct.\n\n• Ativar XMP e EXPO na BIOS\n• Resizable BAR\n• TPM e Secure Boot\n• Ordem de boot\n\nSalva pra não esquecer e compartilha com aquele amigo que nunca entrou na BIOS do próprio PC.\n\nMais dicas de Windows, PC e Android no canal Dann Tech no YouTube.\n\n#bios #pcgamer #hardware #dicasdepc",
@@ -2672,7 +2672,26 @@
         "titulo": "12/ XMP ou EXPO",
         "texto": "Faz a RAM rodar na velocidade da caixa. Sem isso ela fica bem abaixo."
       }
-    ]
+    ],
+    "permalink": "https://www.instagram.com/p/DhjHy30kk5y/",
+    "media_id": "18386207170214019",
+    "postado_em": "2026-12-29T22:12:42+00:00",
+    "youtube": {
+      "texto": "Tem desempenho escondido na BIOS do seu PC.\n\nE vem desligado de fábrica.\n\nAqui estão 6 dos 12 ajustes:\n\nQuer o PDF completo? Comenta \"BIOS\" no post do Instagram:\n👉 https://www.instagram.com/p/DhjHy30kk5y/\n\nComenta lá, não aqui: o direct só responde no Instagram. Segue o @dann.tech pra receber e conta lá o que achou.",
+      "zip": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-youtube.zip",
+      "imagens": [
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-yt-01.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-yt-02.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-yt-03.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-yt-04.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-yt-05.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-yt-06.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-yt-07.jpg",
+        "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-yt-08.jpg"
+      ]
+    },
+    "capa_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091-capa.jpg",
+    "pdf_url": "https://github.com/DannRoch4/carrosseis-dann-tech/releases/download/midia-2026-12/091.pdf"
   },
   {
     "id": "055",
