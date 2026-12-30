@@ -6056,7 +6056,7 @@
   },
   {
     "id": "N009",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N009.mp4",
     "tema": "creme",
@@ -6184,7 +6184,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "17974542510209260",
+    "postado_em": "2026-12-30T20:52:53+00:00"
   },
   {
     "id": "N010",
