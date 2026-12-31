@@ -46,7 +46,34 @@ def responder(comentario, texto):
     print("Respondido:", req("POST", f"{comentario}/replies", message=texto)["id"])
 
 
+def tentar(caminho, **params):
+    """GET que não derruba a listagem (o token pode não ter ads_read)."""
+    j = requests.get(f"{API}/{caminho}", params=params, timeout=30,
+                     headers={"Authorization": f"Bearer {TOKEN}"}).json()
+    if "error" in j:
+        print("Sem acesso:", caminho.split("/")[-1], j["error"].get("code"), j["error"].get("message"))
+    return j.get("data", [])
+
+
+def listar_anuncios():
+    """Anúncio criado no Gerenciador não aparece em /media: busca pela conta de anúncios."""
+    print("\n# Anúncios")
+    vistos = set()
+    for conta in tentar("me/adaccounts", fields="id", limit=20):
+        for ad in tentar(f"{conta['id']}/ads", limit=50,
+                         fields="effective_status,creative{effective_instagram_media_id}"):
+            mid = (ad.get("creative") or {}).get("effective_instagram_media_id")
+            if not mid or mid in vistos:
+                continue
+            vistos.add(mid)
+            print(f"\n## anúncio {ad.get('effective_status')} mídia {mid}")
+            for c in tentar(f"{mid}/comments", limit=50, fields="id,text,timestamp"):
+                print(f"- {c['id']} {c['timestamp'][:16]} {c.get('text', '')!r}")
+    print("mídias de anúncio:", len(vistos))
+
+
 if os.environ.get("MODO") == "responder":
     responder(os.environ.get("COMENTARIO", "").strip(), os.environ.get("TEXTO", ""))
 else:
     listar()
+    listar_anuncios()
