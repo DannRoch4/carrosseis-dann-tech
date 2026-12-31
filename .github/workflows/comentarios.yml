@@ -1,0 +1,36 @@
+name: Comentários do Instagram
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: listar ou responder
+        type: choice
+        options: [listar, responder]
+        default: listar
+      comentario:
+        description: ID do comentário (modo responder)
+        default: ""
+      texto:
+        description: Texto da resposta (modo responder)
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  comentarios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MODO: ${{ inputs.modo }}
+          COMENTARIO: ${{ inputs.comentario }}
+          TEXTO: ${{ inputs.texto }}
+        run: python comentarios.py
