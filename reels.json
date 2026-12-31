@@ -6190,7 +6190,7 @@
   },
   {
     "id": "N010",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N010.mp4",
     "tema": "rosa",
@@ -6307,7 +6307,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18105201197669622",
+    "postado_em": "2026-12-31T18:39:26+00:00"
   },
   {
     "id": "N011",
@@ -7523,5 +7525,12 @@
     "youtube_id": "b6dme9aOK8A",
     "titulo": "Driver NVIDIA open source no Windows? Não baixe: ainda não existe",
     "publicado": "2026-12-27"
+  },
+  {
+    "id": "R87",
+    "status": "rascunho",
+    "youtube_id": "mhDfdfnI_4Q",
+    "titulo": "Tem placa NVIDIA? Confira seu SSD agora 🚨 #shorts",
+    "publicado": "2026-12-31"
   }
 ]
