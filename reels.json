@@ -6455,7 +6455,7 @@
   },
   {
     "id": "N012",
-    "status": "pendente",
+    "status": "postado",
     "fonte": "roteiro",
     "video": "roteiro-N012.mp4",
     "tema": "neon",
@@ -6572,7 +6572,9 @@
           ]
         }
       }
-    ]
+    ],
+    "media_id": "18143938435651434",
+    "postado_em": "2027-01-01T18:50:22+00:00"
   },
   {
     "id": "N013",
